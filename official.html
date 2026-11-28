@@ -1149,6 +1149,7 @@
       requestAnimationFrame(ease);
     })();
 
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) start(); });
     window.addEventListener('resize', function(){ size(); if (still) frame(0); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (still) frame(0); });
   })();
