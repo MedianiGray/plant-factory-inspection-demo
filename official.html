@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#ffffff"/>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <meta property="og:type" content="website"/>
+<meta property="og:image" content="https://medianigray.github.io/plant-factory-inspection-demo/assets/hero-hall.jpg"/>
 <meta property="og:url" content="https://medianigray.github.io/plant-factory-inspection-demo/official.html"/>
 <meta property="og:site_name" content="数智植物工厂 · 固定监测 ＋ 移动复核"/>
 <meta property="og:title" content="数智植物工厂 · 固定监测 ＋ 移动复核"/>
@@ -32,6 +33,9 @@
     --bg:#ffffff; --surface:#fafbfd; --ink:#0c1626; --ink2:#47586f; --dim:#77869b;
     --line:#e6ebf2; --line2:#f1f4f9; --accent:#1257d8; --accent-soft:#eef3ff;
     --ok:#0f7a56; --amber:#a86a14;
+    /* 深色区用这一套 */
+    --deep:#0a1220; --deep2:#0d1727; --deepInk:#e8f0fa; --deepMute:#9db0c6;
+    --deepLine:rgba(255,255,255,.13);
     /* 一套圆角与阴影：只在两处用 */
     --r-card:12px; --r-btn:8px; --r-stage:14px;
     --sh-stage:0 24px 64px -34px rgba(12,22,38,.30);
@@ -77,8 +81,34 @@
   .link:hover{color:var(--accent);border-bottom-color:var(--accent);}
 
   /* ── 首屏：一件事，一句主张 ── */
-  .hero{padding:88px 0 52px;}
-  .hero .grid{display:grid;grid-template-columns:1.06fr .94fr;gap:80px;align-items:start;}
+  .hero{position:relative;padding:104px 0 76px;overflow:hidden;color:var(--deepInk);
+    background:radial-gradient(900px 420px at 82% -12%,rgba(18,87,216,.42),rgba(18,87,216,0) 68%),
+      radial-gradient(700px 380px at 8% 110%,rgba(18,87,216,.16),rgba(18,87,216,0) 70%),
+      linear-gradient(180deg,#0b1526 0%,#0a1220 58%,#080f1b 100%);}
+  .hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(120% 90% at 50% 0,#000 30%,transparent 82%);
+    -webkit-mask-image:radial-gradient(120% 90% at 50% 0,#000 30%,transparent 82%);}
+  .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.14);}
+  .hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:80px;align-items:start;}
+  .hero .eyebrow{color:#79a8ff;}
+  .hero h1{color:#ffffff;font-size:clamp(34px,4.5vw,60px);}
+  .hero .lead{color:#a9bdd3;}
+  .hero .meta{color:#8aa0b8;}
+  .hero .meta b{color:#ffffff;}
+  .hero .btn{background:transparent;border-color:rgba(255,255,255,.26);color:#e9f1fa;}
+  .hero .btn:hover{border-color:#ffffff;background:rgba(255,255,255,.07);color:#fff;}
+  .hero .btn.p{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .hero .btn.p:hover{background:#1b63e8;border-color:#1b63e8;}
+  .hero .link{color:#a4b8cd;border-bottom-color:rgba(255,255,255,.22);}
+  .hero .link:hover{color:#fff;border-bottom-color:#fff;}
+  .hero .idx{border-top-color:rgba(255,255,255,.16);}
+  .hero .idx a{color:#a1b5cb;border-bottom-color:rgba(255,255,255,.09);}
+  .hero .idx a:hover{color:#fff;}
+  .hero .idx a i{color:#6d84a0;}
+  .hero .idx a:hover i{color:#79a8ff;}
   .eyebrow{font-size:10px;letter-spacing:2.8px;color:var(--accent);font-family:Consolas,monospace;}
   .hero h1{margin-top:18px;font-size:clamp(34px,4.2vw,56px);line-height:1.16;letter-spacing:.2px;}
   .hero .lead{margin-top:20px;font-size:15.5px;line-height:2;color:var(--ink2);max-width:520px;}
@@ -95,6 +125,33 @@
 
   /* ── 点位图：全站唯一的图形语言（点阵 + 扫描线） ── */
 
+  /* ── 图片位：三维渲染示意（非现场照片） ── */
+  .hero-shot{margin:0;}
+  .hero-shot img{display:block;width:100%;height:auto;border-radius:12px;
+    border:1px solid rgba(255,255,255,.16);box-shadow:0 44px 96px -54px rgba(0,0,0,.95);}
+  .hero-shot figcaption{margin-top:13px;font-size:10.5px;line-height:1.85;color:#8299b2;}
+  .plate{margin:0;}
+  .plate img{display:block;width:100%;height:auto;border:1px solid var(--line);
+    border-radius:12px;background:#fff;}
+  .plate figcaption{margin-top:12px;font-size:10.5px;line-height:1.85;color:var(--dim);}
+  .plate figcaption b{color:var(--ink2);font-weight:400;}
+  .flowfigs{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:start;margin-top:36px;}
+  #flow .boards figcaption{color:var(--dim);}
+  #flow .boards figcaption b{color:var(--ink2);}
+  #flow .turn span{color:var(--ink2);}
+  @media (max-width:900px){ .flowfigs{grid-template-columns:1fr;gap:30px;} }
+
+  /* ── 图位与说明并排 ── */
+  .panels{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;margin-top:40px;}
+  .stackgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:start;margin-top:38px;}
+  .panel-side .q{margin:0;}
+  .marks{margin:22px 0 0;padding:0;list-style:none;}
+  .marks li{padding:11px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.75;color:var(--ink2);}
+  .marks li b{display:inline-block;min-width:76px;font-weight:500;color:var(--ink);}
+  @media (max-width:900px){
+    .panels,.stackgrid{grid-template-columns:1fr;gap:30px;}
+    .panels .plate{max-width:100%!important;}
+  }
 
   /* ── 数字带：一行，白底，细线分隔 ── */
   .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
@@ -134,7 +191,7 @@
   .sec{padding:104px 0;border-bottom:1px solid var(--line2);}
   .sec-head{display:block;padding-top:22px;border-top:1px solid var(--ink);
     margin-bottom:42px;}
-  .sec-no{display:block;font-size:10px;letter-spacing:1.8px;color:var(--dim);font-family:Consolas,monospace;margin-bottom:9px;}
+  .sec-no{display:inline-block;font-size:10px;letter-spacing:1.8px;color:var(--dim);font-family:Consolas,monospace;margin-bottom:9px;padding:2px 0 2px 9px;border-left:3px solid var(--accent);}
   .sec-head h2{font-size:30px;line-height:1.35;letter-spacing:.2px;}
   .sec-head .hint{display:none;}
   .print-only{display:none;}      /* 只给纸面看的段落：屏幕上不出现 */
@@ -258,13 +315,39 @@
     color:var(--dim);margin-bottom:10px;}
   .fc a{display:block;font-size:12px;color:var(--ink2);padding:6px 0;transition:color .18s;}
   .fc a:hover{color:var(--accent);}
+  /* 收尾：近况 + 页脚连成一块深色，页面不再以白纸结束 */
+  #log{background:linear-gradient(180deg,#0a1220,#0c1728 70%,#0a1220);border-top:none;border-bottom:none;color:var(--deepInk);}
+  #log .sec-head{border-top-color:rgba(255,255,255,.2);}
+  #log .sec-head h2,#log .sec-no{color:#e8f0fa;}
+  #log .sec-no{border-left-color:#4f8dff;color:#8fb0d6;}
+  #log .loglist{border-top-color:rgba(255,255,255,.16);}
+  #log .loglist li{border-bottom-color:rgba(255,255,255,.09);}
+  #log .loglist .d{color:#7590ad;}
+  #log .loglist .t{color:#dbe7f4;}
+  #log .loglist .g{color:#8fa8c2;border-color:rgba(255,255,255,.18);}
+  #log .contact{border-left-color:rgba(255,255,255,.14);}
+  #log .contact h4{color:#ffffff;}
+  #log .contact dt{color:#7590ad;}
+  #log .contact dd{color:#b9c9da;}
+  #log .contact a{color:#79a8ff;}
+  #log .note{color:#8299b2;}
+  body > footer{background:#0a1220;border-top:1px solid rgba(255,255,255,.14);color:#c9d8e7;}
+  body > footer .foot .l b{color:#ffffff;}
+  body > footer .foot .l .sub{color:#7d94ad;}
+  body > footer .foot .l p{color:#8ea5bd;}
+  body > footer .foot .l .sign{color:#8ea5bd;}
+  body > footer .fc b{color:#7d94ad;}
+  body > footer .fc a{color:#b6c8db;}
+  body > footer .fc a:hover{color:#ffffff;}
+  body > footer .foot-base{color:#7d94ad;border-top-color:rgba(255,255,255,.12);}
+
   .foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;
     padding:16px 0 26px;border-top:1px solid var(--line2);font-size:10.5px;color:var(--dim);}
 
   .print-head{display:none;}
 
   /* ── 版式节奏：两条浅色带，把长页切成段 ── */
-  .sec.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .sec.alt{background:linear-gradient(180deg,#f6f8fd 0%,#ffffff 62%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .sec.alt .spec td,.sec.alt .take td{border-bottom-color:var(--line);}
   .spec tbody tr,.take tbody tr{transition:background .16s;}
   .spec tbody tr:hover,.take tbody tr:hover{background:rgba(18,87,216,.035);}
@@ -308,7 +391,7 @@
   /* ── 首屏右侧：两张真实字段的卡，一张告警、一张记录 ── */
   .boards{position:relative;margin:0;transform-origin:50% 60%;will-change:transform;}
   .boards::before{content:'';position:absolute;left:-28px;right:-28px;top:-28px;height:210px;z-index:0;
-    background-image:radial-gradient(circle at 1px 1px,rgba(18,87,216,.13) 1px,transparent 1px);
+    background-image:radial-gradient(circle at 1px 1px,rgba(120,160,255,.28) 1px,transparent 1px);
     background-size:18px 18px;pointer-events:none;}
   .board{position:relative;z-index:1;background:#fff;border:1px solid var(--line);
     border-radius:var(--r-card);padding:20px 22px;}
@@ -325,7 +408,7 @@
   .board .bl span::before{content:'';position:absolute;left:0;top:6px;width:3px;height:3px;background:#c3cddb;}
   .turn{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-left:34px;padding:12px 0;}
   .turn s{width:1px;height:34px;background:linear-gradient(180deg,var(--line),var(--accent));text-decoration:none;}
-  .turn span{font-size:10px;letter-spacing:.8px;color:var(--ink2);}
+  .turn span{font-size:10px;letter-spacing:.8px;color:#9db2c8;}
   .board.front{margin-left:56px;box-shadow:var(--sh-stage);}
   .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:16px;}
   .mgrid i{height:22px;border:1px solid var(--line2);background:#fcfdff;}
@@ -343,8 +426,8 @@
   @media (prefers-reduced-motion: reduce){
     .loadbar i{animation:none;width:100%;background:rgba(18,87,216,.55)}
   }
-  .boards figcaption{margin-top:18px;font-size:10.5px;line-height:1.85;color:var(--dim);}
-  .boards figcaption b{color:var(--ink2);font-weight:400;}
+  .boards figcaption{margin-top:18px;font-size:10.5px;line-height:1.85;color:#8ba0b8;}
+  .boards figcaption b{color:#c6d6e6;font-weight:400;}
 
   @media (max-width:1080px){
     .hero .grid{grid-template-columns:1fr;gap:44px;}
@@ -445,7 +528,14 @@
   @media print{
     @page{size:A4 portrait;margin:16mm 14mm;}
     html,body{background:#fff;}
-    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens,#log{display:none!important;}
+    .hero{background:#fff!important;color:#0c1626!important;padding:0 0 6mm!important;overflow:visible;}
+    .hero::before,.hero::after{display:none!important;}
+    .hero h1{color:#0c1626!important;}
+    .hero .lead{color:#333!important;}
+    body > footer{background:#fff!important;color:#0c1626!important;border-top:1px solid #ddd!important;}
+    body > footer .foot .l b,body > footer .foot .l p,body > footer .foot .l .sign,
+    body > footer .fc a,body > footer .foot-base{color:#0c1626!important;}
+    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens,#log,.plate,.flowfigs,.hero-shot{display:none!important;}
     .wrap{max-width:none;padding:0;}
     .hero{padding:0 0 6mm;}
     .hero .grid{grid-template-columns:1fr;}
@@ -571,21 +661,9 @@
           <a href="#bound"><i>10</i><span>边界</span></a>
         </nav>
       </div>
-      <figure class="boards">
-        <div class="board back">
-          <div class="bh"><span>ALERT · 15:24:22</span><span class="lv">需现场处理</span></div>
-          <h3>09 号点位 · 湿度低于设定阈值</h3>
-          <div class="bl"><span>3 层 5 列</span><span>按设定阈值判定</span><span>派给 AGV-01</span></div>
-        </div>
-        <div class="turn"><s></s><span>3 min 19 s · 到点</span></div>
-        <div class="board front">
-          <div class="bh"><span>RECORD · 15:27:41</span><span class="ok">草稿已写回</span></div>
-          <h3>拍摄 3 张 · 判定「叶面失水」</h3>
-          <div class="mgrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="bl"><span>09-1527-01 … 03</span><span>待人工确认</span></div>
-          <p class="mgcap">3 层 × 5 列，每格一个架位；09 落在第 2 层第 4 格。</p>
-        </div>
-        <figcaption><b>界面示意，不是现场照片。</b> 字段与分级取自《用户操作手册（简化版）》：告警、派单、到点、拍摄、记录草稿；最终判定由人签字。</figcaption>
+      <figure class="hero-shot">
+        <img src="assets/hero-hall.jpg" alt="高架叶菜种植架与移动巡检车的三维渲染示意，不是现场照片" width="2730" height="1536"/>
+        <figcaption><b>三维渲染示意，不是现场照片。</b>多层架体、通道里的巡检车、第 2 层第 4 格的琥珀提示，对应下方 09 号位的讲法。</figcaption>
       </figure>
     </div>
   </section>
@@ -602,7 +680,6 @@
       <div class="cell"><b>8<i>页</i></b><p>整站打印版面，Ctrl+P 直接出纸</p></div>
     </div>
   </div>
-
 
   <section class="lens" id="lens" aria-label="空间示意">
     <canvas id="lenscv" aria-hidden="true"></canvas>
@@ -638,7 +715,21 @@
           <p>人工巡检一天次数有限，夜间与无人时段发现滞后；固定摄像头视角不能移动，对可疑植株做不了近距离特写。</p>
         </div>
       </div>
-      <p class="q" style="margin-top:34px">一台移动车共享给全部固定点位，比每个架位加装一套固定摄像头便宜得多。<br/>点位从 3 个扩到 15 个之后，固定端加了 12 个点位，移动端还是那一台车。</p>
+      <div class="panels">
+        <figure class="plate" style="margin:0">
+          <img src="assets/coverage-gap.jpg" alt="固定摄像头视锥在层间的覆盖空白示意" width="1536" height="1560"/>
+          <figcaption><b>覆盖示意，不是现场照片。</b>架顶固定机位各自往下打一束视锥，蓝色之外就是没有数据的地方。</figcaption>
+        </figure>
+        <div class="panel-side">
+          <p class="q">一台移动车共享给全部固定点位，比每个架位加装一套固定摄像头便宜得多。</p>
+          <ul class="marks">
+            <li><b>架顶机位</b>每层一束视锥，垂直向下</li>
+            <li><b>层间空白</b>两层板之间没有镜头，只有传感器</li>
+            <li><b>层内远端</b>一束光锥打不到架子的最里面</li>
+            <li><b>点位扩容</b>3 → 15 个点位，移动端仍是那一台车</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -727,6 +818,28 @@
         <div class="step"><em>05</em><b>写成记录</b><p>点位、时间、画面、判断口径落到同一条记录。</p></div>
         <div class="step"><em>06</em><b>人工确认</b><p>值班人员核记录、判定处置，结果回写。</p></div>
       </div>
+      <div class="flowfigs">
+        <figure class="plate">
+          <img src="assets/agv-point.jpg" alt="移动巡检车停在架位前做近距离拍摄的三维渲染示意" width="2008" height="1764"/>
+          <figcaption><b>到点复核示意，不是现场照片。</b>车停在架位前、相机正对叶片，取景框角标落在叶面上；记录板只是轮廓，避免暗示已有硬件。</figcaption>
+        </figure>
+<figure class="boards">
+        <div class="board back">
+          <div class="bh"><span>ALERT · 15:24:22</span><span class="lv">需现场处理</span></div>
+          <h3>09 号点位 · 湿度低于设定阈值</h3>
+          <div class="bl"><span>3 层 5 列</span><span>按设定阈值判定</span><span>派给 AGV-01</span></div>
+        </div>
+        <div class="turn"><s></s><span>3 min 19 s · 到点</span></div>
+        <div class="board front">
+          <div class="bh"><span>RECORD · 15:27:41</span><span class="ok">草稿已写回</span></div>
+          <h3>拍摄 3 张 · 判定「叶面失水」</h3>
+          <div class="mgrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="bl"><span>09-1527-01 … 03</span><span>待人工确认</span></div>
+          <p class="mgcap">3 层 × 5 列，每格一个架位；09 落在第 2 层第 4 格。</p>
+        </div>
+        <figcaption><b>界面示意，不是现场照片。</b> 字段与分级取自《用户操作手册（简化版）》：告警、派单、到点、拍摄、记录草稿；最终判定由人签字。</figcaption>
+      </figure>
+      </div>
       <p class="note" style="margin-top:20px">第 5 步只写「疑似」与「依据」，不写结论；结论永远在第 6 步，由人给出。</p>
     </div>
   </section>
@@ -773,6 +886,7 @@
         <span class="sec-no">06</span>
         <h2>技术底座：五层，各层只做各层的事</h2>
       </div>
+      <div class="stackgrid">
       <div class="layers">
         <div class="layer"><div class="k">感知层<i>SENSING</i></div>
           <div class="v">百叶箱四合一、光合有效、EC 与 pH、液温、溶解氧、臭氧、液位；固定摄像头覆盖公共视野。层间与层内远端靠移动端补。</div></div>
@@ -784,6 +898,11 @@
           <div class="v">巡检看板、派单、记录确认；在线与离线两个入口，同一份页面。</div></div>
         <div class="layer"><div class="k">智能体层<i>AGENT</i></div>
           <div class="v"><span>本方案新增。</span>把告警翻译成任务卡、把画面与口径整理成记录草稿；不直接控制任何执行机构，结论由人给出。对应建设方案里「数字孪生」实训模块再往前一步。</div></div>
+      </div>
+      <figure class="plate" style="margin:0;max-width:100%">
+        <img src="assets/stack-five.jpg" alt="五层技术底座的等距剖面示意" width="1424" height="2106"/>
+        <figcaption><b>剖面示意，不是现场照片。</b>自下而上：感知 → 传输 → 平台 → 智能体 → 应用；每层只做各层的事，跨层不越权。</figcaption>
+      </figure>
       </div>
     </div>
   </section>
@@ -897,7 +1016,6 @@
     </div>
   </section>
 </main>
-
 
   <section class="sec alt" id="log">
     <div class="wrap">
@@ -1072,8 +1190,6 @@
     var target = el.getBoundingClientRect().top + window.pageYOffset - 96;
     setTimeout(function(){ if (Math.abs(window.pageYOffset - target) > 200) { try { window.scrollTo({top: target, behavior: 'instant'}); } catch (err) { window.scrollTo(0, target); } } }, 600);
   });
-
-
 
   // 首屏两张卡：随手势微倾一层，边框不动，字不动
   (function(){
