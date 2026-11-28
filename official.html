@@ -281,7 +281,7 @@
   .poster.gone{display:none;}
 
   /* ── 首屏右侧：两张真实字段的卡，一张告警、一张记录 ── */
-  .boards{position:relative;margin:0;}
+  .boards{position:relative;margin:0;transform-origin:50% 60%;will-change:transform;}
   .boards::before{content:'';position:absolute;left:-28px;right:-28px;top:-28px;height:210px;z-index:0;
     background-image:radial-gradient(circle at 1px 1px,rgba(18,87,216,.13) 1px,transparent 1px);
     background-size:18px 18px;pointer-events:none;}
@@ -391,10 +391,20 @@
     .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.hero .meta,.boards{opacity:1!important;transform:none!important;}
   }
 
+  .lens{position:relative;background:#fcfdff;border-bottom:1px solid var(--line);overflow:hidden;}
+  .lens canvas{display:block;width:100%;height:clamp(200px,26vw,320px);}
+  .lens .cap{position:absolute;left:0;right:0;bottom:0;pointer-events:none;}
+  .lens .cap .row{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:0 0 14px;}
+  .lens .cap p{margin:0;font-size:12.5px;line-height:1.5;color:#5d6d82;max-width:52ch;
+    text-shadow:0 1px 0 #fcfdff,0 0 12px #fcfdff;}
+  .lens .cap .k{font-family:Consolas,"SFMono-Regular",monospace;font-size:10.5px;letter-spacing:.9px;
+    text-transform:uppercase;color:#8d9aab;white-space:nowrap;}
+  @media (max-width:720px){ .lens .cap .k{display:none;} .lens .cap p{font-size:11.5px;} }
+
   @media print{
     @page{size:A4 portrait;margin:16mm 14mm;}
     html,body{background:#fff;}
-    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip{display:none!important;}
+    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens{display:none!important;}
     .wrap{max-width:none;padding:0;}
     .hero{padding:0 0 6mm;}
     .hero .grid{grid-template-columns:1fr;}
@@ -546,6 +556,17 @@
       <div class="cell"><b>0<i>项</i></b><p>外部依赖，渲染库整段内嵌</p></div>
     </div>
   </div>
+
+
+  <section class="lens" id="lens" aria-label="空间示意">
+    <canvas id="lenscv" aria-hidden="true"></canvas>
+    <div class="wrap cap">
+      <div class="row">
+        <p><b>三层架位，景深由远近决定。</b>这一段是程序按透视画出来的走廊，鼠标在页面上移动会改变视点；没有一张位图，也没有接摄像头。</p>
+        <span class="k">Canvas 2D · 3 layers · 0 bitmap</span>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" id="gaps">
     <div class="wrap">
@@ -973,6 +994,164 @@
     var target = el.getBoundingClientRect().top + window.pageYOffset - 96;
     setTimeout(function(){ if (Math.abs(window.pageYOffset - target) > 200) { try { window.scrollTo({top: target, behavior: 'instant'}); } catch (err) { window.scrollTo(0, target); } } }, 600);
   });
+
+
+
+  // 首屏两张卡：随手势微倾一层，边框不动，字不动
+  (function(){
+    var fig = document.querySelector('.hero .boards'); if(!fig) return;
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wide = window.matchMedia && window.matchMedia('(min-width: 1000px)').matches;
+    if (rm || !wide) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, on = false;
+    function ease(){
+      cx += (tx - cx) * 0.09; cy += (ty - cy) * 0.09;
+      fig.style.transform = 'perspective(1100px) rotateY(' + (cx * 1.6).toFixed(2) + 'deg) rotateX(' + (-cy * 1.2).toFixed(2) + 'deg) translate3d(' + (cx * 5).toFixed(1) + 'px,' + (cy * 4).toFixed(1) + 'px,0)';
+      if (on) requestAnimationFrame(ease);
+    }
+    window.addEventListener('pointermove', function(e){
+      tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (!on){ on = true; requestAnimationFrame(ease); }
+    }, { passive: true });
+    window.addEventListener('pointerleave', function(){ tx = 0; ty = 0; });
+  })();
+
+  // 空间示意：三层视差走廊。程序绘制，不读任何位图，鼠标移动改变视点。
+  (function(){
+    var cv = document.getElementById('lenscv'); if(!cv) return;
+    var ctx = cv.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, tx = 0, ty = 0, px = 0, py = 0, running = false, raf = 0, t0 = performance.now();
+    var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    function size(){
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    }
+
+    function frame(ts){
+      var el = ts - t0;
+      var vx = W * 0.5 + px * 26;
+      var hy = H * 0.46 + py * 12;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      var steps = 7;
+      var phase = still ? 0 : (el / 1500) % steps;   // 蓝色扫描框由远及近往外推
+      for (var i = 0; i < steps; i++){
+        var t = 0.16 + i * 0.135;                    // 0.16 远 → 0.97 近
+        var depth = i / (steps - 1);                 // 0 远 → 1 近
+        var off = (px * 18 + 0) * depth;             // 越近，视差位移越大
+        var halfW = t * W * 0.58, halfH = t * H * 0.72;
+        var cx = vx + off;
+        var x0 = cx - halfW, x1 = cx + halfW;
+        var y0 = hy - halfH, y1 = hy + halfH;
+
+        var a = 0.10 + depth * 0.42;
+        ctx.save();
+        if (depth < 0.45) ctx.filter = 'blur(' + (2.4 - depth * 5).toFixed(2) + 'px)';
+        ctx.strokeStyle = 'rgba(12,22,38,' + a.toFixed(3) + ')';
+        ctx.lineWidth = 1;
+
+        // 外框
+        ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+        // 三层架位横线
+        for (var r = 1; r < 3; r++){
+          var yy = y0 + (y1 - y0) * (r / 3);
+          ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
+        }
+        // 09 号位：第 2 层第 4 格，琥珀点
+        if (i === 4){
+          var mxx = x0 + (x1 - x0) * (3.5 / 5);
+          var myy = y0 + (y1 - y0) * (1 / 3) + (y1 - y0) * 0.08;
+          var pr = still ? 1 : (0.55 + 0.45 * Math.sin(el / 460));
+          ctx.fillStyle = 'rgba(196,124,18,' + (0.35 + pr * 0.5).toFixed(3) + ')';
+          ctx.fillRect(mxx - 2, myy - 2, 4, 4);
+        }
+        ctx.restore();
+      }
+
+      // 扫描面：沿纵深往外推的一张淡蓝平面，只有两侧边线
+      if (!still){
+        var st2 = (phase / steps);
+        var tt = 0.16 + Math.min(st2, 0.985) * 0.80;
+        var sw = tt * W * 0.58, sh = tt * H * 0.72;
+        var sx = vx - sw, sy = hy - sh;
+        ctx.save();
+        ctx.fillStyle = 'rgba(18,87,216,0.035)';
+        ctx.fillRect(sx, sy, sw * 2, sh * 2);
+        ctx.strokeStyle = 'rgba(18,87,216,0.34)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + sh * 2);
+        ctx.moveTo(sx + sw * 2, sy); ctx.lineTo(sx + sw * 2, sy + sh * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 地面射线：由消失点射向下缘，把纵深立起来
+      ctx.save();
+      for (var g = -5; g <= 5; g++){
+        ctx.strokeStyle = 'rgba(12,22,38,' + (0.16 - Math.abs(g) * 0.014).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(vx + g * 2, hy + 2);
+        ctx.lineTo(vx + g * (W / 5.2) + (px * 8), H);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 地平线（极淡）
+      ctx.save();
+      ctx.strokeStyle = 'rgba(12,22,38,0.10)';
+      ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+      ctx.restore();
+
+      // 边缘渐隐：底边与左右两侧淡出，避免线和图注打架
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      var vb = ctx.createLinearGradient(0, H * 0.58, 0, H);
+      vb.addColorStop(0, 'rgba(0,0,0,0)'); vb.addColorStop(1, 'rgba(0,0,0,0.92)');
+      ctx.fillStyle = vb; ctx.fillRect(0, H * 0.58, W, H * 0.42);
+      var hl = ctx.createLinearGradient(0, 0, W * 0.16, 0);
+      hl.addColorStop(0, 'rgba(0,0,0,0.85)'); hl.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = hl; ctx.fillRect(0, 0, W * 0.16, H);
+      var hr = ctx.createLinearGradient(W * 0.84, 0, W, 0);
+      hr.addColorStop(0, 'rgba(0,0,0,0)'); hr.addColorStop(1, 'rgba(0,0,0,0.85)');
+      ctx.fillStyle = hr; ctx.fillRect(W * 0.84, 0, W * 0.16, H);
+      ctx.restore();
+
+      if (running && !still) raf = requestAnimationFrame(frame);
+    }
+
+    function start(){ if (running) return; running = true; raf = requestAnimationFrame(frame); }
+    function stop(){ running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+    size();
+    if (still){ frame(0); } else {
+      if ('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){
+          es.forEach(function(e){ if (e.isIntersecting) start(); else stop(); });
+        }, { rootMargin: '120px 0px', threshold: 0 }).observe(cv);
+      } else start();
+    }
+
+    window.addEventListener('pointermove', function(e){
+      var rx = (e.clientX / window.innerWidth - 0.5) * 2;
+      var ry = (e.clientY / window.innerHeight - 0.5) * 2;
+      tx = Math.max(-1, Math.min(1, rx)); ty = Math.max(-1, Math.min(1, ry));
+    }, { passive: true });
+
+    // 缓动，别跟手抖
+    if (!still) (function ease(){
+      px += (tx - px) * 0.08; py += (ty - py) * 0.06;
+      requestAnimationFrame(ease);
+    })();
+
+    window.addEventListener('resize', function(){ size(); if (still) frame(0); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (still) frame(0); });
+  })();
 
   // 顶部细线：读到全文的几成
   var prog=document.getElementById('prog');
