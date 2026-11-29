@@ -75,6 +75,12 @@
   .four .c span{display:block;margin-top:.34em;font-size:.76em;color:var(--dim);}
 
   /* 五层 */
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em;margin-top:1.9em;
+    padding-top:1.3em;border-top:1px solid var(--line2);}
+  .nums b{display:block;font-size:1.42em;font-weight:600;letter-spacing:.01em;}
+  .nums span{display:block;margin-top:.3em;font-size:.74em;color:var(--dim);}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin-top:1.5em;}
+  .one{margin:1.4em 0 0;font-size:.98em;line-height:1.6;color:#fff;}
   .five{display:flex;flex-direction:column;gap:0;}
   .five .l{display:flex;gap:1em;align-items:baseline;
     padding:1.02em 0;border-top:1px solid var(--line2);}
@@ -120,10 +126,11 @@
     .slide:last-child{page-break-after:auto;break-after:auto;}
     .deck,.slide,.pic,.plate{background:#fff;}
     .hd{color:#0b6f9e;} .hd .no{color:#999;} .hr{background:#ddd;}
-    .t,.pt b,.four .c b,.five .l b,.toc .r b,.close{color:#111;}
+    .t,.pt b,.four .c b,.five .l b,.toc .r b,.close,.one{color:#111;}
     .sub,.pt span,.toc .r span,.four .c span,.five .l span,.cap,.foot{color:#333;}
     .pt em,.five .l em,.toc .r em{color:#0b6f9e;}
     .pic{border-color:#ccc;height:auto !important;width:auto !important;max-height:76mm;margin:0 !important;background:#fff;}
+    .pic.contain{background:#0a0e14;}
     .pic img{height:auto !important;width:100%;max-height:76mm;object-fit:contain;}
     .pic.contain img{object-fit:contain;}
     .plate{border-color:#ccc;padding:0;}
@@ -245,6 +252,11 @@
         <div class="pt"><em>有</em><div><b>环境与水肥已闭环</b><span>EC / pH 在线，自动配肥补水</span></div></div>
         <div class="pt"><em>有</em><div><b>告警已分两级</b><span>提醒 → 需现场处理</span></div></div>
         <div class="pt"><em>缺</em><div><b>只缺「告警之后」</b><span>谁去、去哪一格、看到什么算完</span></div></div>
+        <div class="nums">
+          <div><b>95 ㎡</b><span>中心面积</span></div>
+          <div><b>3–5×</b><span>空间利用率</span></div>
+          <div><b>25–40 天</b><span>叶菜周期</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -263,6 +275,13 @@
         <div class="l"><em>03</em><b>调度层</b><span>点位表、路网、任务队列</span></div>
         <div class="l"><em>02</em><b>传输层</b><span>4G DTU 与局域网双路</span></div>
         <div class="l"><em>01</em><b>感知层</b><span>环境、水质、液位、视频</span></div>
+        <div class="duo">
+          <div><div class="pic" style="height:9.6em"><img src="assets/sensor-node.jpg" alt="层间传感器节点特写"/></div>
+            <p class="cap">层间传感器节点</p></div>
+          <div><div class="pic" style="height:9.6em"><img src="assets/plc-cabinet.jpg" alt="控制柜正面"/></div>
+            <p class="cap">执行侧控制柜，只读不写</p></div>
+        </div>
+        <p class="one">被换掉的不是这一整套，<br/>只是最上面那一层的人眼。</p>
       </div>
     </div>
   </section>
