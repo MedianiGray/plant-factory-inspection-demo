@@ -66,6 +66,7 @@
     border:1px solid rgba(255,255,255,.16);padding:.3em .56em;white-space:nowrap;}
   .pin.rev{flex-direction:row-reverse;}
   .pin.ch b{font-size:.72em;}
+  .pin.tag b{width:auto;border-radius:1em;padding:0 .62em;font-size:.62em;height:1.6em;}
   .ring{position:absolute;border:1px solid rgba(63,182,232,.85);border-radius:.25em;
     background:rgba(63,182,232,.05);pointer-events:none;}
   .mk{position:absolute;z-index:4;width:1.9em;height:1.9em;border-radius:50%;
@@ -159,6 +160,10 @@
     .pt em,.five .l em,.toc .r em{color:#0b6f9e;}
     .pic{border-color:#ccc;height:auto !important;width:auto !important;max-height:76mm;margin:0 !important;background:#fff;}
     .pic.contain{background:#0a0e14;}
+    .pic.banner{width:fit-content !important;margin:0 auto !important;background:#0a0e14;}
+    .pic.banner img{width:172mm !important;height:auto !important;max-width:none;max-height:none;object-fit:contain;}
+    .four{margin-top:4mm;}
+    .printnote{font-size:2.55mm;color:#444;margin-top:4mm;}
     .pic img{height:auto !important;width:100%;max-height:76mm;object-fit:contain;}
     .pic.contain img{object-fit:contain;}
     .plate{border-color:#ccc;padding:0;}
@@ -342,8 +347,13 @@
     <div class="hr"></div>
     <h2 class="t">一套内容，四个载体</h2>
     <div class="body" style="grid-template-columns:1fr;gap:1em">
-      <div><div class="pic" style="height:23em"><img src="assets/four-carriers-dark.jpg" alt="笔记本、平板、手机与离线包四个载体的三维渲染示意"/></div>
-        <p class="cap">图：四个载体（三维渲染示意，不是现场照片）</p></div>
+      <div><div class="pic banner" style="height:23em">
+          <img src="assets/four-carriers-dark.jpg" alt="笔记本、平板与离线包三个载体的三维渲染示意"/>
+          <div class="pin tag" style="left:8%;top:30%"><b>官网</b></div>
+          <div class="pin tag" style="left:52%;top:22%"><b>展示页</b></div>
+          <div class="pin tag" style="left:86%;top:33%"><b>下载包</b></div>
+        </div>
+        <p class="cap">图：官网、展示页、下载包（三维示意）；手机与平板自适应同一页，第四个载体是这套 PPT 本身。</p></div>
     </div>
     <div class="four">
       <div class="c"><b>官网门面</b><span>深墨蓝首屏，内嵌演示</span></div>
