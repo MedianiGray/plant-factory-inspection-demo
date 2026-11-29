@@ -65,6 +65,7 @@
   .pin span{font-size:.62em;letter-spacing:.1em;color:rgba(255,255,255,.8);background:rgba(6,11,17,.88);
     border:1px solid rgba(255,255,255,.16);padding:.3em .56em;white-space:nowrap;}
   .pin.rev{flex-direction:row-reverse;}
+  .pin.ch b{font-size:.72em;}
   .ring{position:absolute;border:1px solid rgba(63,182,232,.85);border-radius:.25em;
     background:rgba(63,182,232,.05);pointer-events:none;}
   .mk{position:absolute;z-index:4;width:1.9em;height:1.9em;border-radius:50%;
@@ -247,13 +248,18 @@
     <div class="hd"><span>01 · 分工</span><span class="no mono">04 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">固定侧看走势，移动侧看那一格</h2>
-    <div class="body" style="grid-template-columns:1.15fr .85fr">
-      <div><div class="pic" style="height:30em"><img src="assets/dow-dark.jpg" alt="固定侧与移动侧分工示意"/></div>
+    <div class="body" style="grid-template-columns:1.3fr .7fr;gap:2.2em">
+      <div><div class="markbox" style="aspect-ratio:16/9"><img src="assets/dow-dark.jpg" alt="固定侧与移动侧分工示意"/>
+          <div class="pin ch" style="left:26%;top:15%"><b>左</b><span>架顶视锥，看全场走势</span></div>
+          <div class="pin ch" style="left:67%;top:31%"><b>右</b><span>按单到点，拍这一格</span></div>
+          <div class="pin ch" style="left:50.5%;top:87%"><b>界</b><span>只走告警与记录</span></div>
+        </div>
         <p class="cap">图：左固定、右移动，中间虚线为交界（三维渲染示意）</p></div>
       <div class="pts">
         <div class="pt"><em>左</em><div><b>固定侧</b><span>架顶视锥＋层间传感器，看全场走势</span></div></div>
         <div class="pt"><em>右</em><div><b>移动侧</b><span>按单到点，拍这一格的近景</span></div></div>
         <div class="pt"><em>界</em><div><b>交界处</b><span>只走告警与记录，不碰执行机构</span></div></div>
+        <p class="one">两条线各看各的，<br/>只在告警与记录上碰头。</p>
       </div>
     </div>
   </section>
