@@ -292,6 +292,16 @@
   .refs a em{display:block;margin-top:10px;padding-top:9px;border-top:1px solid var(--line2);
     font-style:normal;font-size:10.5px;line-height:1.75;color:var(--ink2);}
 
+  /* ── 纸面两件：与四个载体同一份内容，只在纸上出现 ── */
+  .paper{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin-top:26px;padding-top:20px;
+    border-top:1px solid var(--line2);}
+  .paper .h{grid-column:1/-1;font-size:9.5px;letter-spacing:1.8px;color:var(--dim);
+    margin-bottom:12px;font-family:Consolas,monospace;}
+  .paper div.p{padding:0 0 2px 14px;border-left:2px solid var(--line);}
+  .paper div.p b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:5px;}
+  .paper div.p span{font-size:11.5px;line-height:1.8;color:var(--dim);}
+  @media (max-width:760px){ .paper{grid-template-columns:1fr;gap:14px 0;} }
+
   /* ── 10 边界：两张卡 ── */
   .bound{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);}
   .bound > div{border:1px solid var(--line);border-radius:var(--r-card);padding:26px 28px 28px;}
@@ -942,6 +952,11 @@
         <div class="c"><b>在线演示</b><i>index.html</i><p>可操作的三维巡检：点位、场景编辑、图片与记录面板。</p><a href="index.html" target="_blank" rel="noopener">打开 ↗</a></div>
         <div class="c"><b>离线包</b><i>plant-factory-demo-1.6.0.zip</i><p>1,104,943 字节，解压双击「启动演示.bat」，断网教室可用。</p><a href="download/plant-factory-demo-1.6.0.zip">下载</a></div>
         <div class="c"><b>网页版 PPT</b><i>slides.html · 10 页</i><p>浏览器里翻页投屏，<span class="mono">F</span> 全屏、<span class="mono">N</span> 讲稿、<span class="mono">P</span> 打印；不依赖飞书。</p><a href="slides.html" target="_blank" rel="noopener">打开 ↗</a></div>
+      </div>
+      <div class="paper">
+        <div class="h">纸面两件 · 与上面同一份内容，答辩当天带走</div>
+        <div class="p"><b>十页 A4 打印稿</b><span>一页一屏，图与短段落在上，页脚带三段讲稿（先讲／再补／被问）；断网、断电都能照着念。</span></div>
+        <div class="p"><b>答辩速查卡</b><span>A5 两页、A4 单页两版；10 条「被问就答」加关键词，贴在讲台侧面，卡住时抬头看一眼。</span></div>
       </div>
       <div class="refs">
         <div class="h">参考的五个入口 · 老师提供，原样引用</div>
