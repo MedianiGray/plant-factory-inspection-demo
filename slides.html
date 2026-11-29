@@ -3,102 +3,96 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>网页版 PPT · 五个官网入口，落在同一块面板里</title>
+<title>网页版 PPT · 告警之后，有人到点</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-<meta name="description" content="十页网页版 PPT：五个官网入口分四类，四步走完一个，成品与效果都可当场核对。← → 翻页、F 全屏、N 讲稿、P 打印。"/>
-<meta name="theme-color" content="#101418"/>
+<meta name="description" content="十页网页版 PPT：固定监测看全场，移动巡检补那一格。← → 翻页、F 全屏、N 讲稿、P 打印。"/>
+<meta name="theme-color" content="#0a0e14"/>
 <style>
   :root{
-    --bg:#101418; --ink:#f0f2ef; --body:#b8bcc2; --dim:#7c8792;
-    --cyan:#3fb6e8; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07);
+    --bg:#0a0e14; --ink:#f4f6f8; --body:#aeb6c0; --dim:#7b8590;
+    --cyan:#3fb6e8; --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.07);
   }
   *{box-sizing:border-box;}
   html,body{height:100%;}
-  body{margin:0;background:#07090c;color:var(--ink);overflow:hidden;
+  body{margin:0;background:#05070a;color:var(--ink);overflow:hidden;
     font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;}
   .mono{font-family:Consolas,"SFMono-Regular",monospace;}
 
   .deck{position:relative;margin:0 auto;background:var(--bg);
     width:min(100vw,177.7vh);aspect-ratio:16/9;overflow:hidden;
     font-size:calc(min(100vw,177.7vh) * 0.01);}
-  .slide{position:absolute;inset:0;display:none;padding:5.2em 5.6em 6em;}
-  .slide.on{display:block;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:4.4em 5em 3.4em;}
+  .slide.on{display:flex;}
 
-  .kicker{position:absolute;left:5.6em;top:4.6em;font-size:.82em;letter-spacing:.3em;color:var(--cyan);}
-  .pgno{position:absolute;right:5.6em;top:4.6em;font-size:.78em;letter-spacing:.2em;color:rgba(255,255,255,.42);}
-  .rule{position:absolute;left:5.6em;right:5.6em;top:6.4em;height:1px;background:var(--line);}
+  .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:.8em;letter-spacing:.26em;color:var(--cyan);}
+  .hd .no{letter-spacing:.18em;color:rgba(255,255,255,.4);}
+  .hr{height:1px;background:var(--line);margin-top:1.3em;}
 
-  h1{font-size:3.3em;line-height:1.24;margin:0;font-weight:600;letter-spacing:.02em;}
-  h2{font-size:2.2em;line-height:1.3;margin:0;font-weight:600;}
-  .lead{margin-top:1.1em;font-size:1.02em;line-height:1.85;color:var(--body);max-width:52em;}
-  .micro{margin-top:1em;font-size:.78em;line-height:1.8;color:var(--dim);}
-  .hl{color:var(--cyan);font-style:normal;}
-  .strong{color:#fff;}
+  .t{font-size:2.05em;line-height:1.34;font-weight:600;margin:1.5em 0 0;letter-spacing:.01em;}
+  .sub{margin:.9em 0 0;font-size:.98em;line-height:1.7;color:var(--body);max-width:44em;}
+  .body{flex:1;display:grid;gap:2.4em;margin-top:1.4em;align-content:center;align-items:start;}
+
+  /* 要点：只留一句，短 */
+  .pts{display:flex;flex-direction:column;gap:1.7em;}
+  .pt{display:flex;gap:1em;align-items:baseline;}
+  .pt em{font-style:normal;font-size:1.34em;color:var(--cyan);line-height:1;min-width:2.1em;}
+  .pt b{display:block;font-size:1.22em;font-weight:600;letter-spacing:.01em;}
+  .pt span{display:block;margin-top:.36em;font-size:.86em;line-height:1.6;color:var(--dim);}
+
+  /* 图 */
+  .pic{position:relative;overflow:hidden;background:#070a10;border:1px solid var(--line);}
+  .pic img{display:block;width:100%;height:100%;object-fit:cover;}
+  .pic.contain img{object-fit:contain;}
+  .cap{font-size:.7em;line-height:1.6;color:var(--dim);margin-top:.7em;letter-spacing:.02em;}
+  .plate{background:#f4f6f8;border:1px solid rgba(255,255,255,.16);padding:.9em;}
+  .plate img{display:block;width:100%;height:auto;}
 
   /* 封面 */
-  .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;}
-  .cover-scrim{position:absolute;inset:0;background:
-    linear-gradient(90deg,rgba(16,20,24,.97) 0%,rgba(16,20,24,.9) 42%,rgba(16,20,24,.42) 100%);}
-  .cover-body{position:relative;padding-top:6.2em;}
-  .cover-meta{margin-top:2.4em;font-size:.8em;line-height:1.9;color:rgba(255,255,255,.5);}
+  .cover{padding:0;}
+  .cover .bg{position:absolute;inset:0;}
+  .cover .bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%;opacity:.86;}
+  .cover .scrim{position:absolute;inset:0;background:
+    linear-gradient(100deg,rgba(6,9,13,.96) 0%,rgba(6,9,13,.88) 38%,rgba(6,9,13,.28) 72%,rgba(6,9,13,.55) 100%);}
+  .cover .inner{position:relative;padding:5em 5em 4em;display:flex;flex-direction:column;height:100%;}
+  .cover .kick{font-size:.78em;letter-spacing:.3em;color:var(--cyan);}
+  .cover h1{margin:2.6em 0 0;font-size:3.1em;line-height:1.22;font-weight:600;letter-spacing:.02em;}
+  .cover .say{margin:1.4em 0 0;font-size:1.02em;line-height:1.8;color:#c6ccd4;max-width:30em;}
+  .cover .meta{margin-top:auto;display:flex;gap:2.6em;font-size:.76em;line-height:1.9;color:rgba(255,255,255,.52);}
+  .cover .no{position:absolute;right:5em;top:5em;font-size:.78em;letter-spacing:.18em;color:rgba(255,255,255,.5);}
 
   /* 目录 */
-  .toc{display:grid;grid-template-columns:1fr;gap:.2em;margin-top:2.4em;}
-  .toc-row{display:grid;grid-template-columns:5.5em 1fr;gap:1.2em;padding:1.15em 0;border-top:1px solid var(--line2);align-items:start;}
-  .toc-row:first-child{border-top:none;}
-  .toc-row em{font-style:normal;font-size:2em;color:var(--cyan);line-height:1;}
-  .toc-row b{display:block;font-size:1.15em;font-weight:600;}
-  .toc-row p{margin:.45em 0 0;font-size:.86em;line-height:1.8;color:var(--body);}
+  .toc{display:flex;flex-direction:column;gap:.1em;}
+  .toc .r{display:grid;grid-template-columns:4.2em 1fr;gap:1.1em;padding:1.35em 0;border-top:1px solid var(--line2);align-items:baseline;}
+  .toc .r:first-child{border-top:none;}
+  .toc .r em{font-style:normal;font-size:1.9em;line-height:1;color:var(--cyan);}
+  .toc .r b{font-size:1.1em;font-weight:600;}
+  .toc .r span{display:block;margin-top:.4em;font-size:.82em;color:var(--dim);}
 
-  /* 表格（div 版，便于缩放） */
-  .tbl{display:grid;margin-top:1.8em;border:1px solid var(--line2);}
-  .tbl.h3{grid-template-columns:12em 18em 1fr;}
-  .tbl .th,.tbl .td{padding:.95em 1.1em;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);font-size:.86em;line-height:1.7;}
-  .tbl .th{background:rgba(255,255,255,.06);font-weight:600;}
-  .tbl .td{color:var(--body);}
-  .tbl .td.mono{font-size:.8em;color:#cfe0f2;}
-  .tbl .col1{color:var(--cyan);}
+  /* 四载 */
+  .four{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2em;margin-top:1.9em;}
+  .four .c{border-top:2px solid var(--cyan);padding-top:.9em;}
+  .four .c b{display:block;font-size:1em;}
+  .four .c span{display:block;margin-top:.34em;font-size:.76em;color:var(--dim);}
 
-  /* 四步 */
-  .quart{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6em;margin-top:3.2em;}
-  .q em{font-style:normal;display:block;font-size:2.6em;line-height:1;color:var(--cyan);}
-  .q b{display:block;margin:.8em 0 .5em;font-size:1.06em;}
-  .q p{font-size:.8em;line-height:1.8;color:var(--body);margin:0;}
+  /* 五层 */
+  .five{display:flex;flex-direction:column;gap:0;}
+  .five .l{display:flex;gap:1em;align-items:baseline;
+    padding:1.02em 0;border-top:1px solid var(--line2);}
+  .five .l:first-child{border-top:none;}
+  .five .l em{font-style:normal;color:var(--cyan);font-size:.9em;min-width:1.8em;}
+  .five .l b{font-size:1.06em;font-weight:600;min-width:5.4em;}
+  .five .l span{font-size:.82em;color:var(--dim);}
 
-  /* 图 + 说明 两栏 */
-  .two{display:grid;grid-template-columns:1.08fr .92fr;gap:2.6em;margin-top:2em;align-items:start;}
-  .fig{border:1px solid var(--line);padding:.4em;background:#0b0f13;}
-  .fig img{display:block;width:100%;height:auto;}
-  .figcap{margin-top:.55em;font-size:.72em;color:var(--dim);}
-
-  .blocks{margin-top:.2em;}
-  .blk{padding:.9em 0;border-top:1px solid var(--line2);}
-  .blk:first-child{border-top:none;padding-top:0;}
-  .blk b{display:block;font-size:.96em;}
-  .blk p{margin:.35em 0 0;font-size:.8em;line-height:1.8;color:var(--body);}
-
-  /* 数字 */
-  .kv{margin-top:1.4em;}
-  .kv .row{padding:.85em 0;border-top:1px solid var(--line2);}
-  .kv .row:first-child{border-top:none;}
-  .kv b{display:block;font-size:1.55em;font-weight:600;letter-spacing:.01em;}
-  .kv p{margin:.2em 0 0;font-size:.76em;color:var(--dim);line-height:1.7;}
-
-  /* 边界 */
-  .lists{display:grid;grid-template-columns:1fr 1fr;gap:2.6em;margin-top:1.6em;}
-  .lists b{display:block;font-size:.98em;margin-bottom:.7em;}
-  .lists ul{margin:0;padding-left:1.1em;}
-  .lists li{font-size:.82em;line-height:1.95;color:var(--body);}
-  .quote{margin-top:1.8em;font-size:1.4em;line-height:1.6;color:#fff;}
+  /* 收尾句 */
+  .close{margin-top:2em;font-size:1.5em;line-height:1.6;color:#fff;max-width:32em;}
 
   /* 底部 */
-  .foot{position:absolute;left:5.6em;right:5.6em;bottom:2em;display:flex;justify-content:space-between;
-    gap:1.4em;font-size:.68em;color:var(--dim);line-height:1.7;}
+  .foot{position:absolute;left:5em;right:5em;bottom:1.9em;display:flex;justify-content:space-between;
+    font-size:.66em;color:var(--dim);line-height:1.7;}
 
   /* 控制条 */
   .ui{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:14px;
-    padding:10px 18px;background:linear-gradient(180deg,rgba(7,9,12,0),rgba(7,9,12,.92) 40%);
-    transition:opacity .3s;}
+    padding:10px 18px;background:linear-gradient(180deg,rgba(5,7,10,0),rgba(5,7,10,.92) 40%);transition:opacity .3s;}
   .ui.hide{opacity:0;pointer-events:none;}
   .ui button{background:none;border:1px solid rgba(255,255,255,.18);color:#b8bcc2;font-family:inherit;
     font-size:11px;letter-spacing:1px;padding:7px 12px;cursor:pointer;}
@@ -109,32 +103,42 @@
   .ui .num{font-family:Consolas,monospace;font-size:11px;color:#7c8792;letter-spacing:1px;}
   .ui .num b{color:#fff;font-weight:400;}
 
-  /* 讲稿抽屉 */
   .note{position:fixed;left:0;right:0;bottom:54px;z-index:19;display:none;padding:16px 22px;
     background:rgba(8,12,16,.96);border-top:1px solid rgba(63,182,232,.3);}
   .note.on{display:block;}
   .note b{display:block;font-size:10px;letter-spacing:2px;color:var(--cyan);margin-bottom:8px;}
   .note p{margin:0;font-size:12.5px;line-height:1.9;color:#cfe0f2;max-width:1100px;}
 
-  /* 打印成十页 A4 横版：一页一张，讲稿附在每页页脚 */
   @media print{
     @page{size:A4 landscape;margin:0;}
     html,body{background:#fff;overflow:visible;height:auto;}
     .ui,.note{display:none !important;}
-    .deck{width:100%;aspect-ratio:auto;background:#fff;font-size:3.1mm;}
-    .slide{position:static;display:block !important;page-break-after:always;break-after:page;
-      width:100%;height:210mm;padding:14mm 16mm 16mm;background:#fff;color:#111;
+    .deck{width:100%;aspect-ratio:auto;background:#fff;font-size:3.05mm;}
+    .slide{position:static;display:flex !important;page-break-after:always;break-after:page;
+      width:100%;height:210mm;padding:12mm 14mm 13mm;background:#fff;color:#111;
       -webkit-print-color-adjust:exact;print-color-adjust:exact;}
     .slide:last-child{page-break-after:auto;break-after:auto;}
-    .kicker{color:#0b6f9e;} .pgno{color:#888;} .rule{background:#ddd;}
-    .lead,.micro,.toc-row p,.q p,.tbl .td,.blk p,.kv p,.lists li,.take,.figcap{color:#333;}
-    .quote{color:#000;}
-    .hl{color:#0b6f9e;}
-    .fig{border-color:#ccc;}
-    .tbl .th{background:#f2f5f8;color:#111;}
-    .cover-img,.cover-scrim{display:none;} .cover-body{padding-top:0;}
-    .slide .printnote{display:block;margin-top:8mm;padding-top:2.5mm;border-top:1px solid #ddd;
-      font-size:8.5pt;line-height:1.7;color:#555;}
+    .deck,.slide,.pic,.plate{background:#fff;}
+    .hd{color:#0b6f9e;} .hd .no{color:#999;} .hr{background:#ddd;}
+    .t,.pt b,.four .c b,.five .l b,.toc .r b,.close{color:#111;}
+    .sub,.pt span,.toc .r span,.four .c span,.five .l span,.cap,.foot{color:#333;}
+    .pt em,.five .l em,.toc .r em{color:#0b6f9e;}
+    .pic{border-color:#ccc;height:auto !important;width:auto !important;max-height:76mm;margin:0 !important;background:#fff;}
+    .pic img{height:auto !important;width:100%;max-height:76mm;object-fit:contain;}
+    .pic.contain img{object-fit:contain;}
+    .plate{border-color:#ccc;padding:0;}
+    .cover{padding:14mm 16mm !important;}
+    .cover .bg{display:block;position:static;order:2;height:60mm;margin-top:9mm;overflow:hidden;}
+    .cover .bg img{height:100%;width:100%;object-fit:cover;opacity:1;}
+    .cover .inner{order:1;}
+    .cover .printnote{order:3;}
+    .cover .scrim{display:none;}
+    .cover .inner,.cover h1,.cover .say,.cover .meta,.cover .kick,.cover .no{color:#111;position:static;}
+    .cover .no{display:none;}
+    .cover .inner{padding:0;height:auto;}
+    .cover h1{margin-top:6mm;font-size:9mm;color:#111;}
+    .cover .say{color:#333;margin-top:3mm;}
+    .cover .meta{color:#555;margin-top:10mm;}
   }
 </style>
 </head>
@@ -143,331 +147,272 @@
 <div class="deck" id="deck">
 
   <!-- 01 封面 -->
-  <section class="slide on" data-note="开场：这一份不是把链接贴进 PPT，而是把五个入口做成页面里能点开的面板。今天讲的是这套动作怎么走。">
-    <img class="cover-img" src="assets/hero-hall.jpg" alt="高架叶菜种植架与移动巡检车的三维渲染示意"/>
-    <div class="cover-scrim"></div>
-    <div class="cover-body">
-      <div class="kicker">课程汇报 · 植物工厂巡检展示页 · 2026-11-28</div>
-      <h1>五个官网入口，<br/>落在同一块面板里</h1>
-      <p class="lead">从老师推荐的官网，到可当场点开的展示页 <span class="mono hl">v1.6.0</span>：<br/>
-        页面能操作，包能下载，面板能打开。</p>
-      <div class="cover-meta">
-        覃祖悦 · 网络工程技术（本）2502 · 广西农业职业技术大学信息工程学院<br/>
-        展示页 2,438,509 字节 · 演示包 1,104,943 字节 · 两块面板（官方资料 / 汇报材料）都能点开<br/>
-        封面为三维渲染示意；官网页首屏已改版为深墨蓝 + 五张渲染示意图
+  <section class="slide cover on" data-note="开场一句：这份东西只解决一件事——平台告诉你有异常之后，谁去、去哪一格、看到什么算处理完。">
+    <div class="bg"><img src="assets/hero-hall.jpg" alt="高架叶菜种植架与移动巡检车的三维渲染示意"/></div>
+    <div class="scrim"></div>
+    <div class="inner">
+      <div class="kick">课程汇报 · 数智植物工厂巡检 · 2026-11-28</div>
+      <h1>告警之后，<br/>有人到点。</h1>
+      <p class="say">固定监测看全场，守不住层间与层内远端。<br/>移动巡检补的就是这一眼：按单到点，拍照留底。</p>
+      <div class="meta">
+        <div>覃祖悦 · 网络工程技术（本）2502<br/>广西农业职业技术大学信息工程学院</div>
+        <div>五个入口分四类 · 一套内容四个载体<br/>页面可点、包可下、数字可复核</div>
       </div>
     </div>
-    <div class="pgno mono">01 / 10</div>
+    <div class="no mono">01 / 10</div>
   </section>
 
   <!-- 02 目录 -->
-  <section class="slide" data-note="三块：入口怎么读、成品是什么、效果怎么验。每块都能在页面上当场对上。">
-    <div class="kicker">目录 · 三块内容</div>
-    <div class="pgno mono">02 / 10</div>
-    <div class="rule"></div>
-    <div style="padding-top:2.2em">
-      <h2>入口怎么读、成品是什么、效果怎么验</h2>
+  <section class="slide" data-note="三块：为什么补、怎么补、怎么验。今天只讲这十条，不铺开。">
+    <div class="hd"><span>目录 · 三块</span><span class="no mono">02 / 10</span></div>
+    <div class="hr"></div>
+    <h2 class="t">为什么补、怎么补、怎么验</h2>
+    <div class="body" style="grid-template-columns:1fr 1fr;align-items:start">
       <div class="toc">
-        <div class="toc-row"><em>01</em><div><b>模式 · 五个入口分四类，四步走完一个</b>
-          <p>设备厂商、开源系统、行业方案、实拍视频，处理动作各不相同；认厂商、读参数、对场景、落模块。</p></div></div>
-        <div class="toc-row"><em>02</em><div><b>成品 · 官网页、展示页、下载包、PPT 同源</b>
-          <p>一套内容几个载体：官网页做门面且内嵌演示，展示页给人现场操作，下载包给断网的教室，网页版 PPT 讲这套动作怎么复用。</p></div></div>
-        <div class="toc-row"><em>03</em><div><b>效果 · 截图、线上状态、真实字节数</b>
-          <p>面板能打开、包能下载、数字能复核，不靠口头描述。</p></div></div>
+        <div class="r"><em>01</em><div><b>缺口 · 三个看不到</b><span>点位、确认、时间</span></div></div>
+        <div class="r"><em>02</em><div><b>补法 · 固定＋移动</b><span>一台车共享给全部点位</span></div></div>
+        <div class="r"><em>03</em><div><b>成品 · 四个载体</b><span>官网、展示页、包、这套 PPT</span></div></div>
       </div>
-      <p class="micro">来源：曾恒老师 2026-11-26 群内转发的官网与视频号链接 · 处理结果见展示页 v1.6.0</p>
+      <div><div class="pic" style="height:26em"><img src="assets/led-rack.jpg" alt="多层叶菜架与 LED 补光的三维渲染示意"/></div>
+        <p class="cap">图：多层叶菜架与顶部全光谱 LED（三维渲染示意，不是现场照片）</p></div>
     </div>
   </section>
 
-  <!-- 03 四类入口 -->
-  <section class="slide" data-note="五个链接其实是四类：查参数、看系统能力、找落地参照、对真实运行。先分类，再决定读什么。">
-    <div class="kicker">01 · 模式</div>
-    <div class="pgno mono">03 / 10</div>
-    <div class="rule"></div>
-    <div style="padding-top:2.2em">
-      <h2>老师给的五个入口，其实是四类资料</h2>
-      <p class="lead">同一批链接，动作不同：查参数、看系统能力、找落地参照、对真实运行。先分类，再决定读什么。</p>
-      <div class="tbl h3">
-        <div class="th">类别</div><div class="th">入口</div><div class="th">这里读什么</div>
-        <div class="td col1">设备厂商</div><div class="td mono">elephantrobotics.com</div>
-        <div class="td">看 myAGV 的形态、负载、接口；页面里的车按它外形比例与轴距建模</div>
-        <div class="td col1">开源系统</div><div class="td mono">openharmony.cn</div>
-        <div class="td">设备侧系统与分布式能力，对应「终端 — 边缘 — 云」的前两层</div>
-        <div class="td col1">行业方案</div><div class="td mono">kaihong.com</div>
-        <div class="td">国产化系统与边缘盒落地方式，讲信创环节时的参照</div>
-        <div class="td col1">实拍演示</div><div class="td mono">视频号（一）·（二）</div>
-        <div class="td">真机运行流程，与三维场景逐段对照看</div>
+  <!-- 03 三个缺口 -->
+  <section class="slide" data-note="三个缺口是本项目存在的理由：探头按点位装，层间和层内远端拍不到；告警只说数不对，不说哪一格；夜里没人，异常到天亮才知道。">
+    <div class="hd"><span>01 · 缺口</span><span class="no mono">03 / 10</span></div>
+    <div class="hr"></div>
+    <h2 class="t">固定侧看不到的，是「这一格」</h2>
+    <div class="body" style="grid-template-columns:.92fr 1.08fr">
+      <div class="pts">
+        <div class="pt"><em>01</em><div><b>点位盲区</b><span>探头按点位装，层间与层内远端覆盖不到</span></div></div>
+        <div class="pt"><em>02</em><div><b>确认盲区</b><span>告警只说「数值异常」，不说哪一格、什么长相</span></div></div>
+        <div class="pt"><em>03</em><div><b>时间盲区</b><span>夜间与无人时段，异常到天亮才被发现</span></div></div>
       </div>
-      <p class="micro">四个类别已在展示页「官方资料」面板中逐条对应，域名与视频链接可当场点开核对。</p>
-    </div>
-  </section>
-
-  <!-- 04 四步 -->
-  <section class="slide" data-note="四步：认厂商、读参数、对场景、落模块。前三步自己判断，第四步才交给 AI；顺序反过来，页面就只剩好看的壳。">
-    <div class="kicker">01 · 模式</div>
-    <div class="pgno mono">04 / 10</div>
-    <div class="rule"></div>
-    <div style="padding-top:2.2em">
-      <h2>一个入口走完四步：认厂商、读参数、对场景、落模块</h2>
-      <p class="lead">前三步靠判断，第四步才交给 AI 实现；顺序反过来，页面就只剩好看的壳。</p>
-      <div class="quart">
-        <div class="q"><em>01</em><b>认厂商</b><p>先看首页的定位句与产品线，判断它是设备商、系统方，还是行业方案商。</p></div>
-        <div class="q"><em>02</em><b>读参数</b><p>负载、轴距、续航、接口，只取与巡检动作有关的那几项，其余不往页面里抄。</p></div>
-        <div class="q"><em>03</em><b>对场景</b><p>挑两条这条巡检线真用得上的能力写进流程，用不上的明确标成「本项目未使用」。</p></div>
-        <div class="q"><em>04</em><b>落模块</b><p>五条入口、两块成果、三句说明，写成一块面板；AI 出界面，自己逐条验收。</p></div>
-      </div>
-      <p class="quote">判断错了，AI 只会把错的东西做得更漂亮：前三步定对错，第四步定快慢。</p>
-      <div class="foot"><span>这套四步是可复用的：换一个入口，动作不变，只换判据</span><span class="mono">v1.6.0</span></div>
-    </div>
-  </section>
-
-  <!-- 05 大象机器人三处 -->
-  <section class="slide" data-note="大象机器人这一步，只有三处落进页面：外形轴距、动作流程、命名面板。官网是参照，不是素材库。">
-    <div class="kicker">01 · 模式</div>
-    <div class="pgno mono">05 / 10</div>
-    <div class="rule"></div>
-    <div style="padding-top:2.2em">
-      <h2>大象机器人这一步，只有三处落进了页面</h2>
-      <p class="lead">官网能读的很多，落进三维场景的只有外形、动作、命名；其余参数只在讲方案时口头补。</p>
-      <div class="two">
-        <div>
-          <div class="blocks">
-            <div class="blk"><b>一 · 外形与轴距</b><p>车体比例、轮距、举升高度按产品页形态建模，不放大。</p></div>
-            <div class="blk"><b>二 · 动作与流程</b><p>到点 — 拍照 — 回传 — 告警，对应巡检路线与告警联动。</p></div>
-            <div class="blk"><b>三 · 命名与面板</b><p>型号、配件名、端侧系统名沿用官网叫法，不自造新词。</p></div>
-          </div>
-          <p class="quote" style="font-size:1.15em;margin-top:1.4em">官网是参照，不是素材库：能借的只有叫法与比例，判断还得自己做。</p>
-        </div>
-        <div class="fig"><img src="screenshots/02-recognize.png" alt="展示页巡检视图"/>
-          <div class="figcap">图 1 · 到点复核：车体、路线、识别记录（1600×900 实际截图）</div></div>
+      <div>
+        <div class="pic contain" style="height:30em;width:30em;margin-left:auto"><img src="assets/coverage-gap-dark.jpg" alt="架顶机位视锥覆盖与层间留白的示意"/></div>
+        <p class="cap">图：架顶三点位向下打视锥，层间与层内远端留白（示意）</p>
       </div>
     </div>
   </section>
 
-  <!-- 06 方案对照 -->
-  <section class="slide" data-note="手册和建设方案已经把环境、水肥、环控做完了。缺的是告警之后那一段：谁去、去哪、怎么算处理完。这页补的就是这一段。">
-    <div class="kicker">01 · 模式 · 与真实方案对照</div>
-    <div class="pgno mono">06 / 10</div>
-    <div class="rule"></div>
-    <div style="padding-top:2.2em">
-      <h2>真实方案把设备和联动做完了，缺的是「告警之后」</h2>
-      <p class="lead">读完实训室手册与《数智植物工厂》建设方案，页面里能站住的只剩一段：把「需现场处理」翻成一次到点确认。其余不重复造。</p>
-      <div class="two">
-        <div>
-          <div class="blocks">
-            <div class="blk"><b>平台里已有</b><p>场景联动：设备或定时触发，执行开关、属性下发，或指定摄像头抓拍；告警分等级走「提醒 → 需现场处理」。</p></div>
-            <div class="blk"><b>卡在哪一步</b><p>「需现场处理」只写结果，不写谁去、先去哪个架位、看到什么才算处理完。</p></div>
-            <div class="blk"><b>这页多走的</b><p>告警 → 任务卡（点位、动作、顺序）→ 车到点拍一张 → 记录写成草稿 → 最后一步仍回到人。</p></div>
-          </div>
-          <p class="quote" style="font-size:1.1em;margin-top:1.4em">方案里「数字孪生」那一栏到「看」为止；我们把这辆车放进去，让它按派单跑一遍。</p>
-        </div>
-        <div>
-          <div class="blocks">
-            <div class="blk"><b>容量与周期</b><p>约 100 ㎡；NFT 浅液流多层立体，空间利用率 3–5 倍；叶菜 25–40 天。</p></div>
-            <div class="blk"><b>结构与光</b><p>叶菜模组全光谱 LED 无级调光；茄果模组单层净高 ≥1.7 m，顶光加侧补光。</p></div>
-            <div class="blk"><b>环控与水肥</b><p>变频多联空调、臭氧、除湿加湿；EC / pH 在线，自动配肥补水与酸碱中和，闭环循环。</p></div>
-            <div class="blk"><b>模块定位</b><p>八大实训模块含数字孪生；这页是那一栏的雏形，不另立门户。</p></div>
-          </div>
-        </div>
-      </div>
-      <p class="micro">口径来源：实训室《用户操作手册（简化版）》29 页 ·《7 楼部分实训室介绍》·《数智植物工厂》建设方案 21 页。数字是材料里原有的，不是估的；材料里没写进这一页的内部细节，也不拿来撑场面。</p>
-    </div>
-  </section>
-
-  <!-- 07 三载体 -->
-  <section class="slide" data-note="同一套内容几个载体：官网页做门面并内嵌演示，展示页给人操作，下载包给断网教室，网页版 PPT 讲这套动作怎么复用。">
-    <div class="kicker">02 · 成品</div>
-    <div class="pgno mono">07 / 10</div>
-    <div class="rule"></div>
-    <div style="padding-top:2.2em">
-      <h2>同一套内容，几个载体，都能当场打开</h2>
-      <p class="lead">官网页做门面且内嵌演示，展示页给人操作，下载包给断网的教室，网页版 PPT 讲复用；几处说的是同一件事。</p>
-      <div class="tbl h3">
-        <div class="th">载体</div><div class="th">形态</div><div class="th">可核验的点</div>
-        <div class="td col1">官网页</div><div class="td mono">official.html</div>
-        <div class="td">内嵌展示页那块的 16:9 框能直接操作，下方另有「新窗口打开」兜底</div>
-        <div class="td col1">在线展示页</div><div class="td mono">index.html · Pages</div>
-        <div class="td">首页 200，2,438,509 字节，底栏「官方资料」「汇报材料」两块都能开</div>
-        <div class="td col1">本地演示包</div><div class="td mono">plant-factory-demo-1.6.0.zip</div>
-        <div class="td">1,104,943 字节，解压双击「启动演示.bat」，断网可跑</div>
-        <div class="td col1">网页版 PPT</div><div class="td mono">slides.html · 10 页</div>
-        <div class="td">不需要飞书，浏览器里直接投屏翻页；这个文件就是</div>
-      </div>
-      <p class="micro">几件同源：面板里加一条入口，官网页、展示页、下载包、这份 PPT 一起改。字节数为 2026-11-28 复核值。</p>
-    </div>
-  </section>
-
-  <!-- 07 效果①：两块面板 -->
-  <section class="slide" data-note="两块面板：官方资料给证据（七条目三块），汇报材料给模式、PPT 与截图，还带一个六页的演讲模式。">
-    <div class="kicker">03 · 效果</div>
-    <div class="pgno mono">08 / 10</div>
-    <div class="rule"></div>
-    <div style="padding-top:2.2em">
-      <h2>两块面板：一块给证据，一块给讲法</h2>
-      <p class="lead">底栏两个按钮，盖在三维场景上的一层，不跳页、不刷新；点遮罩或 Esc 就关掉。</p>
-      <div class="two">
-        <div class="fig"><img src="screenshots/06-official.png" alt="官方资料面板"/>
-          <div class="figcap">图 2 · 官方资料面板，7 个条目、3 块结构，1600×900 实际截图</div></div>
-        <div>
-          <div class="blocks">
-            <div class="blk"><b>01 设备与平台 · 五条入口</b><p>域名用等宽字右对齐，点开即走，不落到本页。</p></div>
-            <div class="blk"><b>02 本项目成果 · 页面与下载包</b><p>都挂真实地址，能当场下。</p></div>
-            <div class="blk"><b>03 关于 AI 辅助 · 三句话</b><p>同一个 AI，不同人用出来不一样：判断在提示词里。</p></div>
-            <div class="blk"><b>汇报材料 · 三页讲解器</b><p>模式四步可点选、PPT 页序对照、效果三图带「证明什么」；另有一键全屏、六页大字的演讲模式。</p></div>
-          </div>
-        </div>
+  <!-- 04 分工 -->
+  <section class="slide" data-note="固定侧负责全场走势，移动侧负责这一格的近景，两边只在告警与记录上碰头，谁都不碰执行机构。">
+    <div class="hd"><span>01 · 分工</span><span class="no mono">04 / 10</span></div>
+    <div class="hr"></div>
+    <h2 class="t">固定侧看走势，移动侧看那一格</h2>
+    <div class="body" style="grid-template-columns:1.15fr .85fr">
+      <div><div class="pic" style="height:30em"><img src="assets/dow-dark.jpg" alt="固定侧与移动侧分工示意"/></div>
+        <p class="cap">图：左固定、右移动，中间虚线为交界（三维渲染示意）</p></div>
+      <div class="pts">
+        <div class="pt"><em>左</em><div><b>固定侧</b><span>架顶视锥＋层间传感器，看全场走势</span></div></div>
+        <div class="pt"><em>右</em><div><b>移动侧</b><span>按单到点，拍这一格的近景</span></div></div>
+        <div class="pt"><em>界</em><div><b>交界处</b><span>只走告警与记录，不碰执行机构</span></div></div>
       </div>
     </div>
   </section>
 
-  <!-- 08 效果②：线上实测 -->
-  <section class="slide" data-note="线上实测：首页 200、包能下、面板 0 报错。数字由浏览器自报，不写死。">
-    <div class="kicker">03 · 效果</div>
-    <div class="pgno mono">09 / 10</div>
-    <div class="rule"></div>
-    <div style="padding-top:2.2em">
-      <h2>线上已跑通：首页 200、包能下、面板 0 报错</h2>
-      <p class="lead">2026-11-28 复核，请求线上地址实测，不用「已上线」四个字代替。</p>
-      <div class="two">
-        <div class="fig"><img src="screenshots/03-scene-editor.png" alt="场景编辑面板"/>
-          <div class="figcap">图 3 · 场景编辑：架体、配件、模板一屏可调（1600×900 实际截图）</div></div>
-        <div>
-          <div class="kv">
-            <div class="row"><b class="mono">2,438,509 字节</b><p>index.html 首页响应，含内嵌 three.js 与两组截图</p></div>
-            <div class="row"><b class="mono">1,104,943 字节</b><p>演示包 v1.6.0，解压双击「启动演示.bat」即用</p></div>
-            <div class="row"><b>2 块面板 · 0 报错</b><p>两块面板打开后计数：条目 7、截图 3、控制台报错 0</p></div>
-          </div>
-          <p class="micro">复核方式：playwright-core 驱动 Edge，1600×900，请求线上地址后点开面板取值。</p>
-        </div>
+  <!-- 05 六步 -->
+  <section class="slide" data-note="一个告警进来怎么走完：派单带点位与顺序，车走到架位前停下，拍三张，生成记录草稿，最后一步仍由人决定。">
+    <div class="hd"><span>02 · 补法</span><span class="no mono">05 / 10</span></div>
+    <div class="hr"></div>
+    <h2 class="t">一个告警，走完这四步</h2>
+    <div class="body" style="grid-template-columns:1fr 1fr">
+      <div class="pts">
+        <div class="pt"><em>01</em><div><b>派单</b><span>告警带点位、动作与顺序</span></div></div>
+        <div class="pt"><em>02</em><div><b>到位</b><span>走到架位前停稳，取景框对上</span></div></div>
+        <div class="pt"><em>03</em><div><b>拍照</b><span>三张：正面、叶面、根部</span></div></div>
+        <div class="pt"><em>04</em><div><b>写记录</b><span>自动成草稿，判定仍由人给</span></div></div>
       </div>
-      <div class="foot"><span class="mono">medianigray.github.io/plant-factory-inspection-demo</span><span class="mono">08 / 09</span></div>
+      <div>
+        <div class="pic" style="height:30em"><img src="assets/agv-dark.jpg" alt="巡检车停在架位前近距拍摄的三维渲染示意"/></div>
+        <p class="cap">图：平板车停在架位前，云台抬头取景（示意）</p>
+      </div>
     </div>
   </section>
 
-  <!-- 09 边界 -->
-  <section class="slide" data-note="收尾：哪些是真的、哪些是模拟写清楚，别人才知道这套东西能不能搬走、搬走要改哪几处。">
-    <div class="kicker">边界 · 下一步</div>
-    <div class="pgno mono">10 / 10</div>
-    <div class="rule"></div>
-    <div style="padding-top:2.2em">
-      <h2>哪些是真的、哪些是模拟，写清楚再收尾</h2>
-      <p class="lead">边界写明白了，别人才知道这套东西能不能直接搬走、搬走要改哪几处。</p>
-      <div class="lists">
-        <div><b>已经成立</b>
-          <ul>
-            <li>页面、面板、下载包都在线上，可当场打开</li>
-            <li>五个入口逐一对应，域名与视频链接可核对</li>
-            <li>三维场景、十类配件、告警联动由提示词驱动完成</li>
-            <li>四步处理法是走完的，不是总结出来的</li>
-          </ul>
-        </div>
-        <div><b>仍是模拟</b>
-          <ul>
-            <li>巡检路线与告警是脚本演示，没接真机</li>
-            <li>环境数值与置信度为模拟值，不代表实测</li>
-            <li>现场光照与布局按照片近似，不是测绘</li>
-            <li>本页不是 Gazebo 仿真：仿真走 ROS2 + Gazebo</li>
-          </ul>
-        </div>
+  <!-- 06 平台已有 -->
+  <section class="slide" data-note="把话说清楚：环境、水肥、环控平台已经闭环，告警也分了两级。我们不重造，只补告警之后那一段。">
+    <div class="hd"><span>02 · 边界内</span><span class="no mono">06 / 10</span></div>
+    <div class="hr"></div>
+    <h2 class="t">平台把前面做完了，缺的是「之后」</h2>
+    <div class="body" style="grid-template-columns:1.08fr .92fr">
+      <div>
+        <div class="pic" style="height:29em"><img src="assets/nft-trough.jpg" alt="NFT 浅液流栽培槽近景的三维渲染示意"/></div>
+        <p class="cap">图：NFT 浅液流，薄薄一层营养液流过根系（示意）</p>
       </div>
-      <p class="quote" style="margin-top:1.2em">AI 把页面做出来，判断和验收还是自己的活。</p>
-      <div class="foot"><span>展示页 v1.6.0 · 覃祖悦 · 网络工程技术（本）2502 · 2026-11-28</span><span class="mono">09 / 09</span></div>
+      <div class="pts">
+        <div class="pt"><em>有</em><div><b>环境与水肥已闭环</b><span>EC / pH 在线，自动配肥补水</span></div></div>
+        <div class="pt"><em>有</em><div><b>告警已分两级</b><span>提醒 → 需现场处理</span></div></div>
+        <div class="pt"><em>缺</em><div><b>只缺「告警之后」</b><span>谁去、去哪一格、看到什么算完</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 五层 -->
+  <section class="slide" data-note="五层从感知到记录，一层不缺；真正被换掉的只有最上一层的人眼。">
+    <div class="hd"><span>02 · 底座</span><span class="no mono">07 / 10</span></div>
+    <div class="hr"></div>
+    <h2 class="t">五层底座，只换最上面那一层</h2>
+    <div class="body" style="grid-template-columns:.72fr 1.28fr">
+      <div><div class="pic contain" style="height:34em;width:23em"><img src="assets/stack-five-dark.jpg" alt="五层结构爆炸视图"/></div>
+        <p class="cap">图：五层爆炸视图（示意）</p></div>
+      <div class="five">
+        <div class="l"><em>05</em><b>交互层</b><span>官网、展示页、平板、手机</span></div>
+        <div class="l"><em>04</em><b>决策层</b><span>告警分级与派单顺序</span></div>
+        <div class="l"><em>03</em><b>调度层</b><span>点位表、路网、任务队列</span></div>
+        <div class="l"><em>02</em><b>传输层</b><span>4G DTU 与局域网双路</span></div>
+        <div class="l"><em>01</em><b>感知层</b><span>环境、水质、液位、视频</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 四个载体 -->
+  <section class="slide" data-note="一套内容放四个地方：官网做门面，展示页给人上手，下载包给断网的教室，这套 PPT 讲怎么复用。">
+    <div class="hd"><span>03 · 成品</span><span class="no mono">08 / 10</span></div>
+    <div class="hr"></div>
+    <h2 class="t">一套内容，四个载体</h2>
+    <div class="body" style="grid-template-columns:1fr;gap:1em">
+      <div><div class="pic" style="height:23em"><img src="assets/four-carriers-dark.jpg" alt="笔记本、平板、手机与离线包四个载体的三维渲染示意"/></div>
+        <p class="cap">图：四个载体（三维渲染示意，不是现场照片）</p></div>
+    </div>
+    <div class="four">
+      <div class="c"><b>官网门面</b><span>深墨蓝首屏，内嵌演示</span></div>
+      <div class="c"><b>现场展示页</b><span>能点能走，给人上手</span></div>
+      <div class="c"><b>断网下载包</b><span>1.6.0，解压即跑</span></div>
+      <div class="c"><b>这套 PPT</b><span>讲这套动作怎么复用</span></div>
+    </div>
+  </section>
+
+  <!-- 09 效果 -->
+  <section class="slide" data-note="效果不靠口头：三维场景能点，面板能开，字节数能在线上复核。">
+    <div class="hd"><span>03 · 效果</span><span class="no mono">09 / 10</span></div>
+    <div class="hr"></div>
+    <h2 class="t">现场三件事，都能当场对上</h2>
+    <div class="body" style="grid-template-columns:1.3fr 1.3fr;gap:1.6em">
+      <div><div class="pic" style="height:25em"><img src="screenshots/02-recognize.png" alt="到点复核界面截图"/></div>
+        <p class="cap">图：到点复核，取景框与判定</p></div>
+      <div><div class="pic" style="height:25em"><img src="screenshots/06-official.png" alt="官方资料面板截图"/></div>
+        <p class="cap">图：官方资料面板，七个条目三块结构</p></div>
+    </div>
+    <div class="four" style="grid-template-columns:repeat(3,1fr)">
+      <div class="c"><b>三维场景能点</b><span>分层、报警、切换视角</span></div>
+      <div class="c"><b>两块面板能开</b><span>官方资料 / 汇报材料</span></div>
+      <div class="c"><b>数字能复核</b><span>线上字节数与包大小一致</span></div>
+    </div>
+  </section>
+
+  <!-- 10 边界 -->
+  <section class="slide" data-note="边界讲前面：不替代人的判断，不接执行机构，换棚只改三张表。最后一句话收住。">
+    <div class="hd"><span>03 · 边界</span><span class="no mono">10 / 10</span></div>
+    <div class="hr"></div>
+    <h2 class="t">三条边界，先说在前面</h2>
+    <div class="body" style="grid-template-columns:1.02fr .98fr">
+      <div class="pts">
+        <div class="pt"><em>01</em><div><b>不替代人判断</b><span>只递证据，处置仍由人决定</span></div></div>
+        <div class="pt"><em>02</em><div><b>不接执行机构</b><span>不碰水泵、阀门、LED 与空调</span></div></div>
+        <div class="pt"><em>03</em><div><b>换棚只改三张表</b><span>点位、阈值、记录字段</span></div></div>
+        <p class="close">先让告警有人到点，<br/>再谈自动化。</p>
+      </div>
+      <div>
+        <div class="pic" style="height:30em"><img src="assets/plc-cabinet.jpg" alt="工业控制柜正面的三维渲染示意"/></div>
+        <p class="cap">图：控制柜与执行侧，我们只读不写（示意）</p>
+      </div>
     </div>
   </section>
 
 </div>
-
-<div class="note" id="note"><b>讲稿</b><p id="note-txt"></p></div>
 
 <div class="ui" id="ui">
-  <button id="prev">← 上一页</button>
-  <button id="next">下一页 →</button>
+  <button id="prev">←</button>
+  <button id="next">→</button>
   <div class="dots" id="dots"></div>
-  <div class="num mono"><b id="cur">1</b> / 9</div>
-  <button id="btn-note" aria-label="显示或隐藏讲稿">讲稿 N</button>
-  <button id="btn-print" aria-label="打印成十页 A4 横版">打印 P</button>
-  <button id="btn-full" aria-label="全屏">全屏 F</button>
-  <button id="btn-site" aria-label="回到官网门面">官网</button>
-  <button id="btn-demo" aria-label="打开展示页">展示页</button>
+  <div class="num"><b id="cur">01</b> / 10</div>
+  <button id="note">N 讲稿</button>
+  <button id="full">F 全屏</button>
+  <button id="print">P 打印</button>
 </div>
+<div class="note" id="notebox"><b>讲稿</b><p id="notetext"></p></div>
 
 <script>
-(function () {
-  const slides = [...document.querySelectorAll('.slide')];
-  const dots = document.getElementById('dots');
-  let i = 0;
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = document.getElementById('dots');
+  var cur = document.getElementById('cur');
+  var notebox = document.getElementById('notebox');
+  var notetext = document.getElementById('notetext');
+  var i = 0, total = slides.length;
 
-  slides.forEach((s, n) => {
-    const d = document.createElement('i');
-    d.onclick = () => go(n);
+  slides.forEach(function(_, n){
+    var d = document.createElement('i');
+    d.addEventListener('click', function(){ go(n); });
     dots.appendChild(d);
-
-    /* 打印时每页页脚带讲稿与页码，交给老师的就是十张 A4 横版 */
-    const pn = document.createElement('div');
-    pn.className = 'printnote';
-    pn.textContent = '讲稿 · ' + (s.dataset.note || '') + '　　' + (n + 1) + ' / ' + slides.length;
-    s.appendChild(pn);
   });
+  var bars = Array.prototype.slice.call(dots.children);
 
-  function paint() {
-    slides.forEach((s, n) => s.classList.toggle('on', n === i));
-    [...dots.children].forEach((d, n) => d.classList.toggle('on', n === i));
-    document.getElementById('cur').textContent = i + 1;
-    document.getElementById('note-txt').textContent = slides[i].dataset.note || '';
+  function pad(n){ return (n < 9 ? '0' : '') + (n + 1); }
+
+  function go(n){
+    if(n < 0) n = 0;
+    if(n > total - 1) n = total - 1;
+    i = n;
+    slides.forEach(function(s, k){ s.classList.toggle('on', k === n); });
+    bars.forEach(function(b, k){ b.classList.toggle('on', k === n); });
+    cur.textContent = pad(n);
+    var note = slides[n].getAttribute('data-note') || '';
+    notetext.textContent = note;
+    if(history.replaceState) history.replaceState(null, '', '#' + (n + 1));
   }
-  function go(n) {
-    if (n < 0 || n >= slides.length) return;
-    i = n; paint();
-    history.replaceState(null, '', '#' + (i + 1));
-  }
-  const next = () => go(i + 1);
-  const prev = () => go(i - 1);
 
-  document.getElementById('next').onclick = next;
-  document.getElementById('prev').onclick = prev;
-  document.getElementById('btn-site').onclick = () => { location.href = 'official.html'; };
-  document.getElementById('btn-demo').onclick = () => { window.open('index.html', '_blank'); };
-  document.getElementById('btn-note').onclick = () => document.getElementById('note').classList.toggle('on');
-  document.getElementById('btn-print').onclick = () => window.print();
-  document.getElementById('btn-full').onclick = () => {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else document.documentElement.requestFullscreen();
-  };
+  document.getElementById('prev').addEventListener('click', function(){ go(i - 1); });
+  document.getElementById('next').addEventListener('click', function(){ go(i + 1); });
+  document.getElementById('note').addEventListener('click', function(){ notebox.classList.toggle('on'); });
+  document.getElementById('full').addEventListener('click', function(){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') { next(); e.preventDefault(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { prev(); e.preventDefault(); }
-    else if (e.key === 'Home') go(0);
-    else if (e.key === 'End') go(slides.length - 1);
-    else if (e.key === 'f' || e.key === 'F') document.getElementById('btn-full').click();
-    else if (e.key === 'n' || e.key === 'N') document.getElementById('note').classList.toggle('on');
-    else if (e.key === 'p' || e.key === 'P') window.print();
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { go(i + 1); e.preventDefault(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp') { go(i - 1); e.preventDefault(); }
+    else if(e.key === 'Home') go(0);
+    else if(e.key === 'End') go(total - 1);
+    else if(e.key === 'n' || e.key === 'N') notebox.classList.toggle('on');
+    else if(e.key === 'f' || e.key === 'F') document.getElementById('full').click();
+    else if(e.key === 'p' || e.key === 'P') window.print();
   });
 
-  /* 触屏与点击翻页：右侧三分之二下一页，左侧三分之一上一页 */
-  document.getElementById('deck').addEventListener('click', (e) => {
-    if (e.target.closest('.ui, .note')) return;
-    (e.clientX > window.innerWidth * 0.34) ? next() : prev();
-  });
-  let sx = null;
-  document.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
-  document.addEventListener('touchend', (e) => {
-    if (sx === null) return;
-    const dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+  // 触控板横滑 / 鼠标拖拽
+  var sx = null;
+  document.addEventListener('mousedown', function(e){ sx = e.clientX; });
+  document.addEventListener('mouseup', function(e){
+    if(sx === null) return;
+    var dx = e.clientX - sx;
+    if(Math.abs(dx) > 80) go(i + (dx < 0 ? 1 : -1));
     sx = null;
-  }, { passive: true });
+  });
 
-  /* 控制条自动淡出 */
-  let hideT = null;
-  const ui = document.getElementById('ui');
-  const wake = () => { ui.classList.remove('hide'); clearTimeout(hideT); hideT = setTimeout(() => ui.classList.add('hide'), 2600); };
-  ['mousemove', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, wake, { passive: true }));
+  // 鼠标静止三秒收起控制条
+  var ui = document.getElementById('ui'), timer;
+  function wake(){ ui.classList.remove('hide'); clearTimeout(timer); timer = setTimeout(function(){ ui.classList.add('hide'); }, 3000); }
+  document.addEventListener('mousemove', wake);
+  document.addEventListener('keydown', wake);
   wake();
 
-  const h = parseInt((location.hash || '#1').slice(1), 10);
-  if (h >= 1 && h <= slides.length) i = h - 1;
-  paint();
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  go(isNaN(h) ? 0 : h - 1);
+
+  // 打印时展开讲稿到页脚
+  window.addEventListener('beforeprint', function(){
+    slides.forEach(function(s){
+      var txt = s.getAttribute('data-note');
+      if(!txt) return;
+      var ex = s.querySelector('.printnote');
+      if(!ex){ ex = document.createElement('div'); ex.className = 'printnote'; s.appendChild(ex); }
+      ex.textContent = '讲稿：' + txt;
+    });
+  });
 })();
 </script>
 </body>
