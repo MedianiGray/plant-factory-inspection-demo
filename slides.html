@@ -55,6 +55,16 @@
   .shot.a{left:0;top:0;width:50em;aspect-ratio:16/9;z-index:1;}
   .shot.b{right:0;bottom:0;width:34em;aspect-ratio:790/686;z-index:3;border-color:rgba(63,182,232,.5);}
   .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8em;}
+
+  /* 图上标注：蓝底编号 + 一行小签 */
+  .markbox{position:relative;overflow:hidden;background:#070a10;border:1px solid var(--line);}
+  .markbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+  .pin{position:absolute;display:flex;align-items:center;gap:.45em;transform:translate(-50%,-50%);z-index:2;}
+  .pin b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;font-size:.6em;font-weight:700;
+    color:#04080d;background:var(--cyan);box-shadow:0 0 .6em rgba(63,182,232,.55);}
+  .pin span{font-size:.62em;letter-spacing:.1em;color:rgba(255,255,255,.8);background:rgba(6,11,17,.88);
+    border:1px solid rgba(255,255,255,.16);padding:.3em .56em;white-space:nowrap;}
+  .pin.rev{flex-direction:row-reverse;}
   .ring{position:absolute;border:1px solid rgba(63,182,232,.85);border-radius:.25em;
     background:rgba(63,182,232,.05);pointer-events:none;}
   .mk{position:absolute;z-index:4;width:1.9em;height:1.9em;border-radius:50%;
@@ -153,7 +163,9 @@
     .stack{height:auto !important;display:flex;gap:6mm;align-items:flex-start;}
     .shot{position:static !important;width:auto !important;box-shadow:none;border-color:#ccc;flex:0 0 auto;}
     .shot img{max-height:62mm;width:auto;object-fit:contain;}
-    .ring,.mk,.lid{display:none !important;}
+    .ring,.mk,.lid,.pin{display:none !important;}
+    .markbox{width:fit-content !important;max-width:100%;border-color:#ccc;background:#0a0e14;}
+    .markbox img{position:static;height:76mm;width:auto;max-height:none;max-width:none;}
     .cover{padding:14mm 16mm !important;}
     .cover .bg{display:block;position:static;order:2;height:60mm;margin-top:9mm;overflow:hidden;}
     .cover .bg img{height:100%;width:100%;object-fit:cover;opacity:1;}
@@ -211,13 +223,19 @@
     <div class="hr"></div>
     <h2 class="t">固定侧看不到的，是「这一格」</h2>
     <div class="body" style="grid-template-columns:.92fr 1.08fr">
-      <div class="pts">
+      <div class="pts" style="gap:2.2em">
         <div class="pt"><em>01</em><div><b>点位盲区</b><span>探头按点位装，层间与层内远端覆盖不到</span></div></div>
         <div class="pt"><em>02</em><div><b>确认盲区</b><span>告警只说「数值异常」，不说哪一格、什么长相</span></div></div>
         <div class="pt"><em>03</em><div><b>时间盲区</b><span>夜间与无人时段，异常到天亮才被发现</span></div></div>
+        <p class="one">所以补的不是探头，<br/>是「这一格」的证据。</p>
       </div>
       <div>
-        <div class="pic contain" style="height:30em;width:30em;margin-left:auto"><img src="assets/coverage-gap-dark.jpg" alt="架顶机位视锥覆盖与层间留白的示意"/></div>
+        <div class="markbox" style="height:33em;width:33em;margin-left:auto">
+          <img src="assets/coverage-gap-dark.jpg" alt="架顶机位视锥覆盖与层间留白的示意"/>
+          <div class="pin" style="left:13%;top:72%"><b>01</b><span>层间留白</span></div>
+          <div class="pin" style="left:63%;top:27%"><b>02</b><span>无点位编号</span></div>
+          <div class="pin" style="left:45%;top:86%"><b>03</b><span>夜间无人</span></div>
+        </div>
         <p class="cap">图：架顶三点位向下打视锥，层间与层内远端留白（示意）</p>
       </div>
     </div>
