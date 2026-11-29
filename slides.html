@@ -173,6 +173,7 @@
     .ring,.mk,.lid,.pin{display:none !important;}
     .markbox{width:fit-content !important;max-width:100%;border-color:#ccc;background:#0a0e14;}
     .markbox img{position:static;height:76mm;width:auto;max-height:none;max-width:none;}
+    .markbox.big img{height:96mm;}
     .cover{padding:14mm 16mm !important;}
     .cover .bg{display:block;position:static;order:2;height:60mm;margin-top:9mm;overflow:hidden;}
     .cover .bg img{height:100%;width:100%;object-fit:cover;opacity:1;}
@@ -213,13 +214,18 @@
     <div class="hd"><span>目录 · 三块</span><span class="no mono">02 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">为什么补、怎么补、怎么验</h2>
-    <div class="body" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div class="body" style="grid-template-columns:.56fr 1.44fr;gap:2.4em;align-items:center">
       <div class="toc">
         <div class="r"><em>01</em><div><b>缺口 · 三个看不到</b><span>点位、确认、时间</span></div></div>
         <div class="r"><em>02</em><div><b>补法 · 固定＋移动</b><span>一台车共享给全部点位</span></div></div>
         <div class="r"><em>03</em><div><b>成品 · 四个载体</b><span>官网、展示页、包、这套 PPT</span></div></div>
       </div>
-      <div><div class="pic" style="height:26em"><img src="assets/led-rack.jpg" alt="多层叶菜架与 LED 补光的三维渲染示意"/></div>
+      <div>
+        <div class="markbox big" style="aspect-ratio:16/9">
+          <img src="assets/led-rack.jpg" alt="多层叶菜架与 LED 补光的三维渲染示意"/>
+          <div class="pin ch" style="left:27%;top:11%"><b>灯</b><span>全光谱，亮度无级调</span></div>
+          <div class="pin ch" style="left:22%;top:34%"><b>层</b><span>层间留白，探头拍不到</span></div>
+        </div>
         <p class="cap">图：多层叶菜架与顶部全光谱 LED（三维渲染示意，不是现场照片）</p></div>
     </div>
   </section>
