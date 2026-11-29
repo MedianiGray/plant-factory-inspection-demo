@@ -138,11 +138,13 @@
   .ui .num{font-family:Consolas,monospace;font-size:11px;color:#7c8792;letter-spacing:1px;}
   .ui .num b{color:#fff;font-weight:400;}
 
-  .note{position:fixed;left:0;right:0;bottom:54px;z-index:19;display:none;padding:16px 22px;
-    background:rgba(8,12,16,.96);border-top:1px solid rgba(63,182,232,.3);}
+  .note{position:fixed;left:0;right:0;bottom:46px;z-index:19;display:none;padding:12px 22px 14px;
+    background:rgba(8,12,16,.97);border-top:1px solid rgba(63,182,232,.3);box-shadow:0 -14px 40px rgba(0,0,0,.55);}
   .note.on{display:block;}
-  .note b{display:block;font-size:10px;letter-spacing:2px;color:var(--cyan);margin-bottom:8px;}
-  .note p{margin:0;font-size:12.5px;line-height:1.9;color:#cfe0f2;max-width:1100px;}
+  .note b{display:block;font-size:10px;letter-spacing:2px;color:var(--cyan);margin-bottom:6px;}
+  .note p{margin:0;font-size:12px;line-height:1.72;color:#cfe0f2;max-width:1180px;}
+  .note p i{font-style:normal;color:var(--cyan);letter-spacing:.12em;margin-right:.5em;}
+  .note p br{margin-bottom:2px;}
 
   @media print{
     @page{size:A4 landscape;margin:0;}
@@ -194,7 +196,9 @@
 <div class="deck" id="deck">
 
   <!-- 01 封面 -->
-  <section class="slide cover on" data-note="开场一句：这份东西只解决一件事——平台告诉你有异常之后，谁去、去哪一格、看到什么算处理完。">
+  <section class="slide cover on" data-note="先讲：平台能告诉你「数值不对」，但不会告诉你「哪一格长什么样」；这份东西补的就是这一眼。
+再补：十页只讲一条链路——告警之后谁去、去哪一格、看到什么算处理完。
+被问：为什么不叫监控？监控是固定机位持续看；巡检是按单到点、到点留证，动作不一样。">
     <div class="bg"><img src="assets/hero-hall.jpg" alt="高架叶菜种植架与移动巡检车的三维渲染示意"/></div>
     <div class="scrim"></div>
     <div class="inner">
@@ -210,7 +214,9 @@
   </section>
 
   <!-- 02 目录 -->
-  <section class="slide" data-note="三块：为什么补、怎么补、怎么验。今天只讲这十条，不铺开。">
+  <section class="slide" data-note="先讲：三块——缺口、补法、成品。十页，不铺开。
+再补：先记两个词：顶部全光谱灯、层间留白，第 3 页马上要用。
+被问：十页够吗？汇报要的是链路闭合；细节都在官网和下载包里，评委现场能点开。">
     <div class="hd"><span>目录 · 三块</span><span class="no mono">02 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">为什么补、怎么补、怎么验</h2>
@@ -231,7 +237,9 @@
   </section>
 
   <!-- 03 三个缺口 -->
-  <section class="slide" data-note="三个缺口是本项目存在的理由：探头按点位装，层间和层内远端拍不到；告警只说数不对，不说哪一格；夜里没人，异常到天亮才知道。">
+  <section class="slide" data-note="先讲：三个看不到——点位（层间与层内远端拍不到）、确认（告警只说数不对）、时间（夜里没人，到天亮才知道）。
+再补：图上三枚标签就是这三条：01 层间留白、02 没有点位编号、03 夜间无人。
+被问：多装探头不行吗？每层每格都装，成本和布线先翻几倍；一台车共享全部点位，才是更省的解法。">
     <div class="hd"><span>01 · 缺口</span><span class="no mono">03 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">固定侧看不到的，是「这一格」</h2>
@@ -255,7 +263,9 @@
   </section>
 
   <!-- 04 分工 -->
-  <section class="slide" data-note="固定侧负责全场走势，移动侧负责这一格的近景，两边只在告警与记录上碰头，谁都不碰执行机构。">
+  <section class="slide" data-note="先讲：两侧看的东西不一样——固定侧用架顶三个视锥看全场走势，移动侧按单到点拍这一格的近景。
+再补：两边只在告警和记录上碰头；水泵、阀门、LED、空调，一条线都不接。
+被问：车为什么不一直绕场拍？耗电、挡通道、数据冗余；固定侧已经看趋势，车只在要证明「这一格」时才动。">
     <div class="hd"><span>01 · 分工</span><span class="no mono">04 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">固定侧看走势，移动侧看那一格</h2>
@@ -276,7 +286,9 @@
   </section>
 
   <!-- 05 六步 -->
-  <section class="slide" data-note="一个告警进来怎么走完：派单带点位与顺序，车走到架位前停下，拍三张，生成记录草稿，最后一步仍由人决定。">
+  <section class="slide" data-note="先讲：一个告警走四步——派单（带点位、动作、顺序）、到位（停稳、取景框对上）、拍照（正面、叶面、根部）、写记录（自动成草稿）。
+再补：四步都是机器走，最后一句判定仍由人签。
+被问：为什么正好三张？正面看整体、叶面看病斑、根部看烂根；少一张就说不清到底是什么问题。">
     <div class="hd"><span>02 · 补法</span><span class="no mono">05 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">一个告警，走完这四步</h2>
@@ -300,7 +312,9 @@
   </section>
 
   <!-- 06 平台已有 -->
-  <section class="slide" data-note="把话说清楚：环境、水肥、环控平台已经闭环，告警也分了两级。我们不重造，只补告警之后那一段。">
+  <section class="slide" data-note="先讲：先把边界说清——环境与水肥已闭环（EC/pH 在线、自动配肥补水），告警也分了两级（提醒→需现场处理）。
+再补：三个数都出自建设方案：95 ㎡、空间利用率 3–5 倍、叶菜 25–40 天；这一层是 NFT 浅液流。
+被问：平台都有了，你们做的算什么？平台管「数对不对」，我们管「哪一格长什么样、谁去看、看完怎么留证」。">
     <div class="hd"><span>02 · 边界内</span><span class="no mono">06 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">平台把前面做完了，缺的是「之后」</h2>
@@ -324,7 +338,9 @@
   </section>
 
   <!-- 07 五层 -->
-  <section class="slide" data-note="五层从感知到记录，一层不缺；真正被换掉的只有最上一层的人眼。">
+  <section class="slide" data-note="先讲：五层从下往上——感知（环境、水质、液位、视频）、传输（4G DTU 与局域网双路）、调度（点位表、路网、任务队列）、决策（告警分级与派单）、交互（官网、展示页、平板、手机）。
+再补：只换最上面那层「人眼」：把人走到架前看一眼，换成车到点拍三张。
+被问：为什么不动下面四层？它们已有稳定方案，动就等于重造平台，成本和风险都不划算。">
     <div class="hd"><span>02 · 底座</span><span class="no mono">07 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">五层底座，只换最上面那一层</h2>
@@ -349,7 +365,9 @@
   </section>
 
   <!-- 08 四个载体 -->
-  <section class="slide" data-note="一套内容放四个地方：官网做门面，展示页给人上手，下载包给断网的教室，这套 PPT 讲怎么复用。">
+  <section class="slide" data-note="先讲：一套内容放四个地方——官网做门面（深墨蓝首屏、内嵌三维演示）、展示页给人上手、下载包给断网教室、这套 PPT 讲怎么复用。
+再补：手机和平板是同一套页自适应，不算第五个载体；PPT 是第四个。
+被问：为什么不只做一个网页？教室断网、评委现场点、答辩要带走，三个场景对同一个内容的要求不一样。">
     <div class="hd"><span>03 · 成品</span><span class="no mono">08 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">一套内容，四个载体</h2>
@@ -371,7 +389,9 @@
   </section>
 
   <!-- 09 效果 -->
-  <section class="slide" data-note="效果不靠口头：三维场景能点，面板能开，字节数能在线上复核。">
+  <section class="slide" data-note="先讲：三件事当场能对上——场景能点（圈内就是告警那一格）、面板能开（官方资料七条入口点开是原站）、数字能复核（页面与下载包都在线上，字节当场比）。
+再补：截图是演示数据，点位与阈值以实训室为准，讲的时候要说这句话。
+被问：字节怎么比？看页面与压缩包的文件大小，和文档里写的数对上；同一个包下两次应当完全一致。">
     <div class="hd"><span>03 · 效果</span><span class="no mono">09 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">现场三件事，都能当场对上</h2>
@@ -404,7 +424,9 @@
   </section>
 
   <!-- 10 边界 -->
-  <section class="slide" data-note="边界讲前面：不替代人的判断，不接执行机构，换棚只改三张表。最后一句话收住。">
+  <section class="slide" data-note="先讲：三条边界先说——不替代人的判断（只递证据）、不接执行机构（水泵、阀门、LED、空调）、换棚只改三张表（点位、阈值、记录字段）。
+再补：所以第一步不是自动化，是让告警有人到点；这句是全篇的落点。
+被问：不接执行机构，那这套有什么价值？价值在证据和闭环记录；这一步跑顺了，接不接执行是下一步的选择题。">
     <div class="hd"><span>03 · 边界</span><span class="no mono">10 / 10</span></div>
     <div class="hr"></div>
     <h2 class="t">三条边界，先说在前面</h2>
@@ -448,6 +470,18 @@
   var notetext = document.getElementById('notetext');
   var i = 0, total = slides.length;
 
+  function esc(t){
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function noteHTML(txt){
+    return txt.split('\n').map(function(l){
+      var m = l.match(/^\s*([^：:]{1,4})[：:]\s*(.*)$/);
+      if(m) return '<i>' + esc(m[1]) + '</i>' + esc(m[2]);
+      var p = l.match(/^(\s*)(.*)$/);
+      return esc(p[2]);
+    }).join('<br>');
+  }
+
   slides.forEach(function(_, n){
     var d = document.createElement('i');
     d.addEventListener('click', function(){ go(n); });
@@ -465,7 +499,7 @@
     bars.forEach(function(b, k){ b.classList.toggle('on', k === n); });
     cur.textContent = pad(n);
     var note = slides[n].getAttribute('data-note') || '';
-    notetext.textContent = note;
+    notetext.innerHTML = noteHTML(note);
     if(history.replaceState) history.replaceState(null, '', '#' + (n + 1));
   }
 
@@ -515,7 +549,7 @@
       if(!txt) return;
       var ex = s.querySelector('.printnote');
       if(!ex){ ex = document.createElement('div'); ex.className = 'printnote'; s.appendChild(ex); }
-      ex.textContent = '讲稿：' + txt;
+      ex.textContent = '讲稿：' + txt.split('\n').map(function(l){ return l.replace(/\s+/g, ' ').trim(); }).join('　');
     });
   });
 })();
