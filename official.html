@@ -4,16 +4,22 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>数智植物工厂 · 固定监测 ＋ 移动复核</title>
-<meta name="description" content="高架叶菜植物工厂的巡检方案：固定监测持续盯着，一台移动车补上「到点确认」。演示在本页直接运行，参数标注出处。"/>
-<meta name="theme-color" content="#ffffff"/>
+<meta name="description" content="95 ㎡ 高架叶菜植物工厂的巡检方案：15 个固定点位盯常态，1 台巡检车在告警后到点拍照留证，6 步落成可核对的记录。三维演示在本页直接运行，参数逐条标出处，断网也能开。"/>
+<meta name="theme-color" content="#0a1220"/>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <meta property="og:type" content="website"/>
-<meta property="og:image" content="https://medianigray.github.io/plant-factory-inspection-demo/assets/hero-hall.jpg"/>
+<meta property="og:image" content="https://medianigray.github.io/plant-factory-inspection-demo/assets/opt/hero-hall.jpg"/>
+<meta property="og:image:width" content="1800"/>
+<meta property="og:image:height" content="1013"/>
+<meta property="og:image:alt" content="高架叶菜种植架与移动巡检车的三维渲染示意"/>
 <meta property="og:url" content="https://medianigray.github.io/plant-factory-inspection-demo/official.html"/>
 <meta property="og:site_name" content="数智植物工厂 · 固定监测 ＋ 移动复核"/>
 <meta property="og:title" content="数智植物工厂 · 固定监测 ＋ 移动复核"/>
-<meta property="og:description" content="告警之后，有人到点。演示在本页直接运行。"/>
-<meta name="twitter:card" content="summary"/>
+<meta property="og:description" content="95 ㎡ 高架叶菜棚：15 个固定点位盯常态，1 台巡检车告警后到点拍照留证，6 步闭环。演示在本页直接运行，断网也能开。"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="数智植物工厂 · 固定监测 ＋ 移动复核"/>
+<meta name="twitter:description" content="95 ㎡ 高架叶菜棚：15 个固定点位 + 1 台巡检车，6 步闭环；演示在页内直接跑，断网也能开。"/>
+<meta name="twitter:image" content="https://medianigray.github.io/plant-factory-inspection-demo/assets/opt/hero-hall.jpg"/>
 <link rel="canonical" href="https://medianigray.github.io/plant-factory-inspection-demo/official.html"/>
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "WebSite",
@@ -22,17 +28,40 @@
   "inLanguage": "zh-CN",
   "description": "高架叶菜植物工厂的巡检方案：固定监测持续盯着，一台移动车补上到点确认。演示在本页直接运行，参数标注出处。",
   "author": { "@type": "Person", "name": "覃祖悦",
-    "affiliation": { "@type": "CollegeOrUniversity", "name": "广西农业职业技术大学 信息工程学院" } },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "广西农业职业技术大学 信息工程学院" },
+    "sameAs": [ "https://github.com/MedianiGray" ] },
   "isPartOf": { "@type": "WebSite", "name": "数智植物工厂巡检演示", "url": "https://medianigray.github.io/plant-factory-inspection-demo/" } }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    { "@type": "Question",
+      "name": "固定监测够用吗，为什么还要一台巡检车？",
+      "acceptedAnswer": { "@type": "Answer",
+        "text": "15 个固定点位按 3 行 5 列布，量到的是棚里的均值。层与层之间、层内最里面，固定机位看不见，机位也不会转。巡检车补的就是这一段：按派单到点、做特写、留下带时间与点位的记录，处置仍由人决定。" } },
+    { "@type": "Question",
+      "name": "演示里的数字，哪些能当真？",
+      "acceptedAnswer": { "@type": "Answer",
+        "text": "页面体积、下载包体积、15 个点位、6 步流程、五层底座是可运行、可当场核对的部分。巡检车与路线、点位编号、告警阈值是按方案设定的，未接实训车、未接平台，第 10 节逐项列出。" } },
+    { "@type": "Question",
+      "name": "断网还能不能演示？",
+      "acceptedAnswer": { "@type": "Answer",
+        "text": "能。官网页与三维演示都是单文件，渲染库整段内嵌，外部依赖 0 项。离线包解开后双击 index.html 即可运行，与本页内嵌的是同一份。" } },
+    { "@type": "Question",
+      "name": "换一个棚要不要重做一遍？",
+      "acceptedAnswer": { "@type": "Answer",
+        "text": "不用重写系统。点位、阈值、记录字段各是一张表，换掉就能跑；要重做的只有三维场景，它得按新棚的架体尺寸重搭一次。" } }
+  ] }
 </script>
 <style>
   :root{
     /* 一套 4 档间距 */
     --s1:10px; --s2:18px; --s3:34px; --s4:64px; --s5:96px;
-    /* 一套颜色：1 主色（青）+ 3 中性（深底） */
-    --bg:#080d14; --surface:#101823; --ink:#eef4fb; --ink2:#a8bcd1; --dim:#76889e;
-    --line:#1d2a3b; --line2:#151f2c; --accent:#3fb6e8; --accent-soft:rgba(63,182,232,.10);
-    --ok:#3ad39a; --amber:#e2a94a;
+    /* 一套颜色：1 主色 + 3 中性 */
+    --bg:#ffffff; --surface:#fafbfd; --ink:#0c1626; --ink2:#47586f; --dim:#5f6f85;
+    --line:#e6ebf2; --line2:#f1f4f9; --accent:#1257d8; --accent-soft:#eef3ff;
+    --ok:#0f7a56; --amber:#a86a14;
     /* 深色区用这一套 */
     --deep:#0a1220; --deep2:#0d1727; --deepInk:#e8f0fa; --deepMute:#9db0c6;
     --deepLine:rgba(255,255,255,.13);
@@ -52,11 +81,11 @@
   h1,h2,h3{margin:0;font-weight:600;}
   section{scroll-margin-top:96px;}
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
-  .skip{position:absolute;left:16px;top:-52px;z-index:60;background:var(--surface);color:var(--ink);padding:9px 16px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;transition:top .2s;}
+  .skip{position:absolute;left:16px;top:-52px;z-index:60;background:#fff;color:var(--ink);padding:9px 16px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;transition:top .2s;}
   .skip:focus{top:14px;}
 
   /* ── 顶栏：一层，五个入口 ── */
-  header{position:sticky;top:0;z-index:30;background:rgba(8,13,20,.86);
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);
     backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
   .nav{display:flex;align-items:center;gap:36px;height:74px;}
   .brand{display:flex;align-items:center;gap:11px;}
@@ -71,19 +100,19 @@
   .clock{font-size:11px;color:var(--dim);letter-spacing:.6px;}
 
   .btn{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 20px;font-size:13.5px;
-    border:1px solid var(--line);border-radius:var(--r-btn);color:var(--ink);background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r-btn);color:var(--ink);background:#fff;
     cursor:pointer;transition:border-color .18s,color .18s,background .18s;}
-  .btn:hover{border-color:#31445c;color:var(--ink);}
-  .btn.p{background:var(--accent);border-color:var(--accent);color:#06131d;}
-  .btn.p:hover{background:#5ec9f3;border-color:#5ec9f3;color:#06131d;}
+  .btn:hover{border-color:#c9d4e3;color:var(--ink);}
+  .btn.p{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn.p:hover{background:#0d47b8;border-color:#0d47b8;color:#fff;}
   .btn.s{height:34px;padding:0 14px;font-size:12.5px;}
   .link{font-size:13.5px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:3px;}
   .link:hover{color:var(--accent);border-bottom-color:var(--accent);}
 
   /* ── 首屏：一件事，一句主张 ── */
   .hero{position:relative;padding:104px 0 76px;overflow:hidden;color:var(--deepInk);
-    background:radial-gradient(900px 420px at 82% -12%,rgba(63,182,232,.30),rgba(18,87,216,0) 68%),
-      radial-gradient(700px 380px at 8% 110%,rgba(63,182,232,.13),rgba(18,87,216,0) 70%),
+    background:radial-gradient(900px 420px at 82% -12%,rgba(18,87,216,.42),rgba(18,87,216,0) 68%),
+      radial-gradient(700px 380px at 8% 110%,rgba(18,87,216,.16),rgba(18,87,216,0) 70%),
       linear-gradient(180deg,#0b1526 0%,#0a1220 58%,#080f1b 100%);}
   .hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
     background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
@@ -93,28 +122,32 @@
     -webkit-mask-image:radial-gradient(120% 90% at 50% 0,#000 30%,transparent 82%);}
   .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.14);}
   .hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:80px;align-items:start;}
-  .hero .eyebrow{color:#7fd4f5;}
+  .hero .eyebrow{color:#79a8ff;}
   .hero h1{color:#ffffff;font-size:clamp(34px,4.5vw,60px);}
   .hero .lead{color:#a9bdd3;}
   .hero .meta{color:#8aa0b8;}
   .hero .meta b{color:#ffffff;}
   .hero .btn{background:transparent;border-color:rgba(255,255,255,.26);color:#e9f1fa;}
   .hero .btn:hover{border-color:#ffffff;background:rgba(255,255,255,.07);color:#fff;}
-  .hero .btn.p{background:var(--accent);border-color:var(--accent);color:#06131d;}
-  .hero .btn.p:hover{background:#5ec9f3;border-color:#5ec9f3;}
+  .hero .btn.p{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .hero .btn.p:hover{background:#1b63e8;border-color:#1b63e8;}
   .hero .link{color:#a4b8cd;border-bottom-color:rgba(255,255,255,.22);}
   .hero .link:hover{color:#fff;border-bottom-color:#fff;}
   .hero .idx{border-top-color:rgba(255,255,255,.16);}
   .hero .idx a{color:#a1b5cb;border-bottom-color:rgba(255,255,255,.09);}
   .hero .idx a:hover{color:#fff;}
   .hero .idx a i{color:#6d84a0;}
-  .hero .idx a:hover i{color:#7fd4f5;}
+  .hero .idx a:hover i{color:#79a8ff;}
   .eyebrow{font-size:10px;letter-spacing:2.8px;color:var(--accent);font-family:Consolas,monospace;}
   .hero h1{margin-top:18px;font-size:clamp(34px,4.2vw,56px);line-height:1.16;letter-spacing:.2px;}
-  .hero .lead{margin-top:20px;font-size:15.5px;line-height:2;color:var(--ink2);max-width:520px;}
+  .hero .lead{margin-top:20px;font-size:15.5px;line-height:2;color:#a9bdd3;max-width:520px;}
   .hero .acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
-  .hero .meta{margin-top:24px;display:flex;gap:22px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);}
-  .hero .meta b{color:var(--ink);font-size:12px;margin-right:5px;}
+  .hero .say{margin-top:14px;font-size:16px;line-height:1.9;color:#dbe7f5;max-width:548px;}
+  .hero .say b{font-weight:600;color:#fff;box-shadow:inset 0 -1px 0 rgba(63,182,232,.50);}
+  .hero .trust{margin-top:13px;font-size:11px;line-height:1.7;color:#7f93a9;letter-spacing:.2px;}
+  .hero .meta{margin-top:24px;display:flex;gap:22px;flex-wrap:wrap;font-size:11.5px;color:#8aa0b8;}
+  .hero .meta b{color:#ffffff;font-size:12px;margin-right:5px;}
+  .hero .idx a i{color:#8299b2;}
   .idx{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);
     display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px;max-width:560px;}
   .idx a{display:flex;align-items:baseline;gap:11px;padding:8px 0;border-bottom:1px solid var(--line2);
@@ -125,6 +158,7 @@
 
   /* ── 点位图：全站唯一的图形语言（点阵 + 扫描线） ── */
 
+
   /* ── 图片位：三维渲染示意（非现场照片） ── */
   .hero-shot{margin:0;}
   .hero-shot img{display:block;width:100%;height:auto;border-radius:12px;
@@ -132,7 +166,7 @@
   .hero-shot figcaption{margin-top:13px;font-size:10.5px;line-height:1.85;color:#8299b2;}
   .plate{margin:0;}
   .plate img{display:block;width:100%;height:auto;border:1px solid var(--line);
-    border-radius:12px;background:var(--surface);}
+    border-radius:12px;background:#fff;}
   .plate figcaption{margin-top:12px;font-size:10.5px;line-height:1.85;color:var(--dim);}
   .plate figcaption b{color:var(--ink2);font-weight:400;}
   .flowfigs{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:start;margin-top:36px;}
@@ -167,6 +201,22 @@
   .loglist .t{font-size:14.5px;line-height:1.65;color:var(--ink);}
   .loglist .g{font-family:Consolas,"SFMono-Regular",monospace;font-size:10.5px;color:#7b8899;
     border:1px solid var(--line);border-radius:4px;padding:2px 7px;white-space:nowrap;}
+  /* ── 留资卡：3 个字段，生成一条仓库需求 ── */
+  .ask{margin:0 0 26px;padding:20px 20px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);}
+  .ask h5{margin:0 0 6px;font-size:13.5px;font-weight:600;color:#ffffff;letter-spacing:.3px;}
+  .ask p{font-size:12px;line-height:1.8;color:#a9bdd3;max-width:44ch;}
+  .ask form{margin-top:14px;display:grid;gap:9px;}
+  .ask input{width:100%;height:36px;padding:0 11px;font:inherit;font-size:12.5px;color:#e8f0fa;
+    background:#0b1420;border:1px solid rgba(255,255,255,.22);border-radius:8px;}
+  .ask input::placeholder{color:#74869b;}
+  .ask input:focus{outline:none;border-color:var(--accent);}
+  .ask .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .ask .send{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:4px;}
+  .ask .send .btn{cursor:pointer;font:inherit;}
+  .ask .tip{font-size:11px;color:#8299b2;line-height:1.7;}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  @media (min-width:901px){ #faq .rows{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .ask .row2{grid-template-columns:1fr;} }
   .contact{border-left:1px solid var(--line);padding-left:34px;}
   .contact h4{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.6px;color:var(--ink);}
   .contact dl{margin:0;display:grid;grid-template-columns:76px 1fr;row-gap:12px;column-gap:14px;font-size:13px;}
@@ -201,14 +251,14 @@
 
   /* ── 01 缺口：统一成卡片 ── */
   .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);border:none;}
-  .grow{display:block;border:1px solid var(--line);border-radius:var(--r-card);padding:28px 26px 30px;background:var(--surface);}
+  .grow{display:block;border:1px solid var(--line);border-radius:var(--r-card);padding:28px 26px 30px;background:#fff;}
   .grow .tag{font-size:9.5px;letter-spacing:2px;color:var(--dim);font-family:Consolas,monospace;}
   .grow b{display:block;margin:14px 0 10px;font-size:17px;letter-spacing:.4px;}
   .grow p{font-size:13.5px;line-height:1.95;color:var(--ink2);}
 
   /* ── 02 做／不做：一张卡，两个栏 ── */
   .dodont{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;}
-  .dodont .col{padding:30px 32px 32px;background:var(--surface);}
+  .dodont .col{padding:30px 32px 32px;background:#fff;}
   .dodont .col + .col{border-left:1px solid var(--line);}
   .dodont .col h3{font-size:10px;letter-spacing:2px;font-family:Consolas,monospace;margin-bottom:18px;}
   .dodont .col h3.y{color:var(--accent);}
@@ -271,7 +321,7 @@
   .res,.moves{display:grid;gap:var(--s2);}
   .res{grid-template-columns:repeat(4,1fr);}
   .moves{grid-template-columns:repeat(3,1fr);}
-  .res .c,.moves .m{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-card);padding:26px 24px 28px;background:var(--surface);}
+  .res .c,.moves .m{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-card);padding:26px 24px 28px;background:#fff;}
   .res b,.moves b{display:block;font-size:14.5px;}
   .res i{display:block;font-style:normal;font-size:9px;color:var(--dim);letter-spacing:.4px;margin:8px 0 12px;font-family:Consolas,monospace;}
   .res p,.moves p{font-size:12.5px;line-height:1.9;color:var(--ink2);}
@@ -291,23 +341,6 @@
   .refs a span{font-size:9.5px;color:var(--dim);}
   .refs a em{display:block;margin-top:10px;padding-top:9px;border-top:1px solid var(--line2);
     font-style:normal;font-size:10.5px;line-height:1.75;color:var(--ink2);}
-
-  /* ── 纸面两件：与四个载体同一份内容，只在纸上出现 ── */
-  .paper{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin-top:26px;padding-top:20px;
-    border-top:1px solid var(--line2);}
-  .paper .h{grid-column:1/-1;font-size:9.5px;letter-spacing:1.8px;color:var(--dim);
-    margin-bottom:12px;font-family:Consolas,monospace;}
-  .paper div.p{padding:0 0 2px 14px;border-left:2px solid var(--line);}
-  .paper div.p b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:5px;}
-  .paper div.p span{font-size:11.5px;line-height:1.8;color:var(--ink2);}
-  .paper div.p .dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-  .paper div.p .dls a.dl{margin-top:0;}
-  .paper div.p a.dl{display:inline-flex;align-items:center;gap:7px;margin-top:10px;
-    font-family:Consolas,monospace;font-size:10.5px;letter-spacing:.6px;color:var(--accent);
-    border:1px solid var(--line);padding:5px 9px;transition:border-color .18s,color .18s;}
-  .paper div.p a.dl:hover{border-color:var(--accent);color:var(--ink);}
-  .paper div.p a.dl s{text-decoration:none;font-size:11px;}
-  @media (max-width:760px){ .paper{grid-template-columns:1fr;gap:14px 0;} }
 
   /* ── 10 边界：两张卡 ── */
   .bound{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);}
@@ -346,7 +379,7 @@
   #log .contact h4{color:#ffffff;}
   #log .contact dt{color:#7590ad;}
   #log .contact dd{color:#b9c9da;}
-  #log .contact a{color:#7fd4f5;}
+  #log .contact a{color:#79a8ff;}
   #log .note{color:#8299b2;}
   body > footer{background:#0a1220;border-top:1px solid rgba(255,255,255,.14);color:#c9d8e7;}
   body > footer .foot .l b{color:#ffffff;}
@@ -364,7 +397,7 @@
   .print-head{display:none;}
 
   /* ── 版式节奏：两条浅色带，把长页切成段 ── */
-  .sec.alt{background:linear-gradient(180deg,#0d1420 0%,#0a111a 62%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .sec.alt{background:linear-gradient(180deg,#f6f8fd 0%,#ffffff 62%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .sec.alt .spec td,.sec.alt .take td{border-bottom-color:var(--line);}
   .spec tbody tr,.take tbody tr{transition:background .16s;}
   .spec tbody tr:hover,.take tbody tr:hover{background:rgba(18,87,216,.035);}
@@ -402,7 +435,7 @@
   .poster p{font-size:11.5px;line-height:1.9;color:#93a6bd;}
   .poster .btn{height:36px;padding:0 16px;font-size:12.5px;background:transparent;color:#dfe9f4;border-color:rgba(255,255,255,.28);}
   .poster .btn:hover{border-color:#fff;color:#fff;}
-  .poster .btn.p{background:var(--accent);border-color:var(--accent);color:#06131d;}
+  .poster .btn.p{background:var(--accent);border-color:var(--accent);color:#fff;}
   .poster.gone{display:none;}
 
   /* ── 首屏右侧：两张真实字段的卡，一张告警、一张记录 ── */
@@ -410,27 +443,27 @@
   .boards::before{content:'';position:absolute;left:-28px;right:-28px;top:-28px;height:210px;z-index:0;
     background-image:radial-gradient(circle at 1px 1px,rgba(120,160,255,.28) 1px,transparent 1px);
     background-size:18px 18px;pointer-events:none;}
-  .board{position:relative;z-index:1;background:var(--surface);border:1px solid var(--line);
+  .board{position:relative;z-index:1;background:#fff;border:1px solid var(--line);
     border-radius:var(--r-card);padding:20px 22px;}
   .board.back{margin-right:56px;background:var(--surface);}
   .board .bh{display:flex;align-items:center;justify-content:space-between;gap:12px;
     font-family:Consolas,"SFMono-Regular",monospace;font-size:9.5px;letter-spacing:1.5px;color:var(--dim);}
-  .board .bh .lv{font-size:10.5px;letter-spacing:0;color:var(--amber);background:rgba(226,169,74,.12);
-    border:1px solid rgba(226,169,74,.4);padding:2px 8px;border-radius:4px;}
+  .board .bh .lv{font-size:10.5px;letter-spacing:0;color:var(--amber);background:#fdf6ea;
+    border:1px solid #e8cf9f;padding:2px 8px;border-radius:4px;}
   .board .bh .ok{font-size:10.5px;letter-spacing:0;color:var(--ok);}
   .board h3{margin:12px 0 0;font-size:16px;line-height:1.55;letter-spacing:.4px;}
   .board .bl{margin-top:14px;padding-top:13px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;
     gap:6px 16px;font-size:11px;color:var(--dim);}
   .board .bl span{position:relative;padding-left:9px;}
-  .board .bl span::before{content:'';position:absolute;left:0;top:6px;width:3px;height:3px;background:#4a6076;}
+  .board .bl span::before{content:'';position:absolute;left:0;top:6px;width:3px;height:3px;background:#c3cddb;}
   .turn{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-left:34px;padding:12px 0;}
   .turn s{width:1px;height:34px;background:linear-gradient(180deg,var(--line),var(--accent));text-decoration:none;}
   .turn span{font-size:10px;letter-spacing:.8px;color:#9db2c8;}
   .board.front{margin-left:56px;box-shadow:var(--sh-stage);}
   .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:16px;}
-  .mgrid i{height:22px;border:1px solid var(--line2);background:#0d1521;}
+  .mgrid i{height:22px;border:1px solid var(--line2);background:#fcfdff;}
   .mgcap{margin-top:12px;font-size:10.5px;line-height:1.8;color:var(--dim);}
-  .mgrid i.hit{border-color:rgba(226,169,74,.55);background:rgba(226,169,74,.14);}
+  .mgrid i.hit{border-color:#e0be86;background:#fdf6ea;}
 
   /* 载入期的不确定进度线：只说在动，不报百分比 */
   .loadbar{position:relative;height:2px;margin:0 6px 8px;background:rgba(255,255,255,.18);
@@ -532,7 +565,7 @@
     .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.hero .meta,.boards{opacity:1!important;transform:none!important;}
   }
 
-  .lens{position:relative;background:#0d1521;border-bottom:1px solid var(--line);overflow:hidden;}
+  .lens{position:relative;background:#fcfdff;border-bottom:1px solid var(--line);overflow:hidden;}
   .lens canvas{display:block;width:100%;height:clamp(200px,26vw,320px);}
   .lens .cap{position:absolute;left:0;right:0;bottom:0;pointer-events:none;}
   .lens .cap .row{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:0 0 14px;}
@@ -543,13 +576,8 @@
   @media (max-width:640px){ .lens .cap .k{display:none;} .lens .cap p{font-size:11.5px;} }
 
   @media print{
-    :root{--bg:#ffffff; --surface:#fafbfd; --ink:#0c1626; --ink2:#47586f; --dim:#77869b;
-    --line:#e6ebf2; --line2:#f1f4f9; --accent:#1257d8; --accent-soft:#eef3ff;
-    --ok:#0f7a56; --amber:#a86a14;}
-    
     @page{size:A4 portrait;margin:16mm 14mm;}
     html,body{background:#fff;}
-    .hero .eyebrow{color:#1257d8!important;}
     .hero{background:#fff!important;color:#0c1626!important;padding:0 0 6mm!important;overflow:visible;}
     .hero::before,.hero::after{display:none!important;}
     .hero h1{color:#0c1626!important;}
@@ -627,6 +655,10 @@
     footer{page-break-inside:avoid;break-inside:avoid;margin-top:5mm;padding-top:4mm;}
     /* 末节与署名同页收尾，不单留一行署名页 */
     #bound{page-break-before:always;break-before:page;}
+    /* 纸面不印输入框：联系卡只留标题与说明 */
+    .ask form,.ask .send,.ask .tip{display:none;}
+    /* 常问只在线上：纸面仍是八页 */
+    #faq{display:none;}
   }
 </style>
 </head>
@@ -661,16 +693,19 @@
       <div>
         <div class="eyebrow">高架叶菜 · FIXED MONITORING ＋ MOBILE VERIFY</div>
         <h1>告警之后，有人到点。</h1>
+        <p class="say">95 ㎡ 高架叶菜棚：<b>15 个固定点位</b>盯常态，<b>1 台巡检车</b>在告警后到点拍照留证，<b>6 步</b>落成可核对的记录。</p>
         <p class="lead">固定监测一直看，但守不住层间与层内远端。移动巡检补的就是这一眼：按派单到点、拍照留底、写成可核对的记录；处置仍由人决定。</p>
         <div class="acts">
           <a class="btn p" href="#demo">进入在线演示 ↓</a>
+          <a class="btn" href="#contact">要方案 / 约参观 →</a>
           <a class="btn" href="slides.html" target="_blank" rel="noopener">看十页 PPT ↗</a>
           <a class="link" href="download/plant-factory-demo-1.6.0.zip">下载离线包</a>
         </div>
+        <p class="trust">参数逐条标出处 · 断网可演示 · 单文件，无第三方统计与追踪</p>
         <div class="meta">
           <span><b>15</b> 固定点位</span><span><b>1</b> 台移动车</span><span><b>6</b> 步闭环</span><span><b>0</b> 外部依赖</span>
         </div>
-        <nav class="idx" aria-label="本页十节">
+        <nav class="idx" aria-label="本页十一节">
           <a href="#gaps"><i>01</i><span>三个缺口</span></a>
           <a href="#role"><i>02</i><span>做与不做</span></a>
           <a href="#demo"><i>03</i><span>在线演示</span></a>
@@ -681,10 +716,11 @@
           <a href="#move"><i>08</i><span>怎么搬</span></a>
           <a href="#take"><i>09</i><span>取与不取</span></a>
           <a href="#bound"><i>10</i><span>边界</span></a>
+          <a href="#faq"><i>11</i><span>常问</span></a>
         </nav>
       </div>
       <figure class="hero-shot">
-        <img src="assets/hero-hall.jpg" alt="高架叶菜种植架与移动巡检车的三维渲染示意，不是现场照片" width="2730" height="1536"/>
+        <img src="assets/opt/hero-hall.jpg" alt="高架叶菜种植架与移动巡检车的三维渲染示意，不是现场照片" width="1800" height="1013" fetchpriority="high" decoding="async"/>
         <figcaption><b>三维渲染示意，不是现场照片。</b>多层架体、通道里的巡检车、第 2 层第 4 格的琥珀提示，对应下方 09 号位的讲法。</figcaption>
       </figure>
     </div>
@@ -702,6 +738,7 @@
       <div class="cell"><b>8<i>页</i></b><p>整站打印版面，Ctrl+P 直接出纸</p></div>
     </div>
   </div>
+
 
   <section class="lens" id="lens" aria-label="空间示意">
     <canvas id="lenscv" aria-hidden="true"></canvas>
@@ -739,7 +776,7 @@
       </div>
       <div class="panels">
         <figure class="plate" style="margin:0">
-          <img src="assets/coverage-gap-dark.jpg" alt="固定摄像头视锥在层间的覆盖空白示意" width="1536" height="1560"/>
+          <img src="assets/opt/coverage-gap.jpg" alt="固定摄像头视锥在层间的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
           <figcaption><b>覆盖示意，不是现场照片。</b>架顶固定机位各自往下打一束视锥，蓝色之外就是没有数据的地方。</figcaption>
         </figure>
         <div class="panel-side">
@@ -783,20 +820,6 @@
           </ul>
         </div>
       </div>
-      <div class="panels" style="margin-top:44px">
-        <figure class="plate" style="margin:0">
-          <img src="assets/dow-dark.jpg" alt="固定侧与移动侧分工示意" width="1846" height="1276"/>
-          <figcaption><b>分工示意，不是现场照片。</b>左边是固定侧：架顶机位与层间传感器一直在看；右边是移动侧：一台车，只有被派到才出现。</figcaption>
-        </figure>
-        <div class="panel-side">
-          <p class="q">左边这套一直在看，右边这台车只在需要的时候出现。</p>
-          <ul class="marks">
-            <li><b>固定侧</b>传感器与机位，持续记录环境与公共视野</li>
-            <li><b>移动侧</b>一台车，共享给全部点位，按单出发</li>
-            <li><b>交界处</b>只走告警与记录，不碰执行机构</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -834,7 +857,7 @@
       </div>
       <div class="stage-foot">
         <p class="note">可以点、可以拖、可以切到场景编辑。<b>演示里的巡检车与路线是三维模拟</b>，没有接实训车；点位编号、告警分级、图片与记录结构取自实训室手册。</p>
-        <p class="note" id="stage-size">体积 <span class="mono">2,438,509 字节</span>，单文件，离线包同源。</p>
+        <p class="note" id="stage-size">体积 <span class="mono">2,438,509 字节</span>，单文件，离线包同源。<b>断网也能跑：</b>解开离线包双击 <span class="mono">index.html</span>，与页内嵌的是同一份。</p>
       </div>
     </div>
   </section>
@@ -856,7 +879,7 @@
       </div>
       <div class="flowfigs">
         <figure class="plate">
-          <img src="assets/agv-dark.jpg" alt="移动巡检车停在架位前做近距离拍摄的三维渲染示意" width="2008" height="1764"/>
+          <img src="assets/opt/agv-point.jpg" alt="移动巡检车停在架位前做近距离拍摄的三维渲染示意" width="1800" height="1581" loading="lazy" decoding="async"/>
           <figcaption><b>到点复核示意，不是现场照片。</b>车停在架位前、相机正对叶片，取景框角标落在叶面上；记录板只是轮廓，避免暗示已有硬件。</figcaption>
         </figure>
 <figure class="boards">
@@ -936,12 +959,13 @@
           <div class="v"><span>本方案新增。</span>把告警翻译成任务卡、把画面与口径整理成记录草稿；不直接控制任何执行机构，结论由人给出。对应建设方案里「数字孪生」实训模块再往前一步。</div></div>
       </div>
       <figure class="plate" style="margin:0;max-width:100%">
-        <img src="assets/stack-five-dark.jpg" alt="五层技术底座的等距剖面示意" width="1424" height="2106"/>
+        <img src="assets/opt/stack-five.jpg" alt="五层技术底座的等距剖面示意" width="1424" height="2106" loading="lazy" decoding="async"/>
         <figcaption><b>剖面示意，不是现场照片。</b>自下而上：感知 → 传输 → 平台 → 智能体 → 应用；每层只做各层的事，跨层不越权。</figcaption>
       </figure>
       </div>
     </div>
   </section>
+
 
   <section class="sec" id="res">
     <div class="wrap">
@@ -950,25 +974,11 @@
         <h2>四个载体，同一份内容</h2>
         <span class="hint">都能当场打开<br/>不需要装任何软件</span>
       </div>
-      <figure class="plate" style="margin:0 0 34px">
-        <img src="assets/four-carriers-dark.jpg" alt="官网页、在线演示、手机与离线包四个载体的示意" width="2352" height="915"/>
-        <figcaption><b>载体示意，不是屏幕截图。</b>同一份内容摆在四种载体上：笔记本上的官网页、平板上的三维演示、手机上的竖屏视图、盒装的离线包。</figcaption>
-      </figure>
       <div class="res">
         <div class="c"><b>官网页</b><i>official.html</i><p>你正在看的这页。门面与内嵌演示放在一起，参数标出处。</p><a href="official.html">当前页面</a></div>
         <div class="c"><b>在线演示</b><i>index.html</i><p>可操作的三维巡检：点位、场景编辑、图片与记录面板。</p><a href="index.html" target="_blank" rel="noopener">打开 ↗</a></div>
         <div class="c"><b>离线包</b><i>plant-factory-demo-1.6.0.zip</i><p>1,104,943 字节，解压双击「启动演示.bat」，断网教室可用。</p><a href="download/plant-factory-demo-1.6.0.zip">下载</a></div>
         <div class="c"><b>网页版 PPT</b><i>slides.html · 10 页</i><p>浏览器里翻页投屏，<span class="mono">F</span> 全屏、<span class="mono">N</span> 讲稿、<span class="mono">P</span> 打印；不依赖飞书。</p><a href="slides.html" target="_blank" rel="noopener">打开 ↗</a></div>
-      </div>
-      <div class="paper">
-        <div class="h">纸面两件 · 同一份内容的纸上版，不计入上面四个载体 · 答辩当天带走</div>
-        <div class="p"><b>十页 A4 打印稿</b><span>一页一屏，图与短段落在上，页脚带三段讲稿（先讲／再补／被问）；断网、断电都能照着念。</span>
-          <a class="dl" href="print/inspect-ten-pages-a4.pdf">下载 PDF <s>↓</s> 4.3 MB</a></div>
-        <div class="p"><b>答辩速查卡</b><span>A5 两页、A4 单页两版；10 条「被问就答」加关键词，贴在讲台侧面，卡住时抬头看一眼。</span>
-          <div class="dls">
-            <a class="dl" href="print/cheatsheet-a5.pdf">A5 两页 <s>↓</s> 105 KB</a>
-            <a class="dl" href="print/cheatsheet-a4.pdf">A4 单页 <s>↓</s> 104 KB</a>
-          </div></div>
       </div>
       <div class="refs">
         <div class="h">参考的五个入口 · 老师提供，原样引用</div>
@@ -1065,7 +1075,41 @@
       </div>
     </div>
   </section>
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">11</span>
+        <h2>四个常问，直接答</h2>
+        <span class="hint">问的人最多的四条<br/>答完再谈要不要做</span>
+      </div>
+      <div class="rows">
+        <div class="grow">
+          <div class="tag">Q1</div>
+          <b>固定监测够用吗，为什么还要一台车？</b>
+          <p>15 个固定点位按 3 行 5 列布，量到的是「棚里的均值」。层与层之间、层内最里面，它看不见；机位也不会转。车补的就是这一段：按派单到点、做特写、留下带时间与点位的记录。它不替人判断。</p>
+        </div>
+        <div class="grow">
+          <div class="tag">Q2</div>
+          <b>演示里的数字，哪些能当真？</b>
+          <p>页面体积、下载包体积、15 个点位、6 步流程、五层底座都是可运行、可当场核对的部分。巡检车与路线、点位编号、告警阈值是按方案设定的，没接实训车、没接平台。这一条在第 10 节逐项列了。</p>
+        </div>
+        <div class="grow">
+          <div class="tag">Q3</div>
+          <b>断网还能不能演示？</b>
+          <p>能。官网页与三维演示都是单文件，渲染库整段内嵌，外部依赖 0 项。离线包解开后双击 index.html 就跑，与本页内嵌的是同一份。</p>
+        </div>
+        <div class="grow">
+          <div class="tag">Q4</div>
+          <b>换个棚要不要重做一遍？</b>
+          <p>不用重写系统。点位、阈值、记录字段各是一张表，换掉就能跑；真正要重做的只有三维场景——它得按新棚的架体尺寸重搭一次。第 08 节写了搬的时候哪几样动、哪几样不动。</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:26px">还有别的问题，写在 <a href="#contact" style="color:var(--accent)">下面的联系卡</a>里，连同你的棚型一起发过来。</p>
+    </div>
+  </section>
+
 </main>
+
 
   <section class="sec alt" id="log">
     <div class="wrap">
@@ -1075,6 +1119,8 @@
       </div>
       <div class="log">
         <ol class="loglist">
+          <li><span class="d">2026-12-01</span><span class="t">四张图压到 1.34 MB（省 571 KB），补尺寸标注与懒加载；表单加无障碍标签；社交卡片改大图并指向压后图</span><span class="g">性能</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">首屏补一句规格直述；新增第 11 节「四个常问」与 FAQ 结构化数据；联系卡改为三项生成一条需求</span><span class="g">转化</span></li>
           <li><span class="d">2026-11-29</span><span class="t">门面补上站点图标、404 页、robots 与 sitemap，站点文件齐了</span><span class="g">站点</span></li>
           <li><span class="d">2026-11-29</span><span class="t">首屏之后加入程序生成的景深走廊：三层视差、扫描面、零位图</span><span class="g">视觉</span></li>
           <li><span class="d">2026-11-28</span><span class="t">官网页改为白底十节，演示直接嵌在页内，不再依赖飞书幻灯片</span><span class="g">结构</span></li>
@@ -1082,15 +1128,34 @@
           <li><span class="d">2026-11-26</span><span class="t">三维演示页升级到 v1.6.0，底栏收进官方资料与汇报两块面板</span><span class="g">演示</span></li>
           <li><span class="d">2026-11-25</span><span class="t">四份实训室材料逐条解析，参数表每一行都标了出处与页码</span><span class="g">资料</span></li>
         </ol>
-        <div class="contact">
+        <div class="contact" id="contact">
           <h4>项目与联系</h4>
+          <div class="ask">
+            <h5>要方案 / 要报价 / 约现场参观</h5>
+            <p>现在能给的是一页方案、每个数字的出处、一次现场演示。填三项生成一条需求，我按你的棚型算点位。</p>
+            <form id="askform" aria-label="要方案登记表">
+              <label class="sr" for="f-name">怎么称呼你</label>
+              <label class="sr" for="f-contact">联系方式：邮箱或微信</label>
+              <label class="sr" for="f-spec">棚型：几层、多少 ㎡、种什么</label>
+              <div class="row2">
+                <input id="f-name" type="text" placeholder="怎么称呼你" autocomplete="name" required/>
+                <input id="f-contact" type="text" placeholder="邮箱或微信" autocomplete="email" inputmode="email" required/>
+              </div>
+              <input id="f-spec" type="text" placeholder="棚型：几层、多少 ㎡、种什么" required/>
+              <div class="send">
+                <button class="btn p" type="submit">生成需求 →</button>
+                <button class="btn s" type="button" id="copy-ask">复制这段文字</button>
+              </div>
+              <span class="tip" id="ask-tip">只填这三项；内容写进你点开的那条链接，本页不收集、不统计。</span>
+            </form>
+          </div>
           <dl>
             <dt>单位</dt><dd>广西农业职业技术大学 · 信息工程学院</dd>
             <dt>专业</dt><dd>网络工程技术（本）2502</dd>
             <dt>作者</dt><dd>覃祖悦 · 学习委员</dd>
             <dt>场景</dt><dd>数字农业创新实训中心 · 95 ㎡ · 高架叶菜 NFT</dd>
             <dt>源码</dt><dd><a href="https://github.com/MedianiGray/plant-factory-inspection-demo" target="_blank" rel="noopener">github.com/MedianiGray/plant-factory-inspection-demo ↗</a></dd>
-            <dt>更新</dt><dd><span class="mono" id="log-date">2026-11-29</span></dd>
+            <dt>更新</dt><dd><span class="mono" id="log-date">2026-12-01</span></dd>
           </dl>
           <p class="note" style="margin-top:20px;max-width:34ch">课程学习与交流用途。页内图示为示意图；现场照片不含在官网页里。</p>
         </div>
@@ -1240,6 +1305,8 @@
     var target = el.getBoundingClientRect().top + window.pageYOffset - 96;
     setTimeout(function(){ if (Math.abs(window.pageYOffset - target) > 200) { try { window.scrollTo({top: target, behavior: 'instant'}); } catch (err) { window.scrollTo(0, target); } } }, 600);
   });
+
+
 
   // 首屏两张卡：随手势微倾一层，边框不动，字不动
   (function(){
@@ -1442,6 +1509,49 @@
   });
   window.addEventListener('afterprint', function(){
     document.body.classList.remove('print-spec');
+  });
+})();
+</script>
+<script>
+/* 联系卡：三项 → 一条仓库需求，不经过任何第三方表单服务 */
+(function(){
+  var f = document.getElementById('askform');
+  if (!f) return;
+  var elName = document.getElementById('f-name'),
+      elCont = document.getElementById('f-contact'),
+      elSpec = document.getElementById('f-spec'),
+      tip = document.getElementById('ask-tip');
+  function build(){
+    var body = '称呼：' + elName.value.trim()
+             + '\n联系方式：' + elCont.value.trim()
+             + '\n棚型：' + elSpec.value.trim()
+             + '\n\n（来自官网页联系卡）';
+    var url = 'https://github.com/MedianiGray/plant-factory-inspection-demo/issues/new'
+            + '?title=' + encodeURIComponent('要方案：' + elSpec.value.trim().slice(0, 28))
+            + '&body=' + encodeURIComponent(body);
+    return { url: url, body: body };
+  }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!elName.value.trim() || !elCont.value.trim() || !elSpec.value.trim()){
+      tip.textContent = '三项都填一下：称呼、联系方式、棚型。'; return;
+    }
+    window.open(build().url, '_blank', 'noopener');
+    tip.textContent = '已打开仓库页，点 Submit 就发出去；不想提交就复制文字走别的渠道。';
+  });
+  document.getElementById('copy-ask').addEventListener('click', function(){
+    var text = build().body;
+    function done(){ tip.textContent = '文字已复制，粘到聊天窗口发给作者即可。'; }
+    function fallback(){
+      var t = document.createElement('textarea');
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); }
+      catch (err){ tip.textContent = '复制失败，请手动选中下面的文字。'; }
+      t.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
   });
 })();
 </script>
