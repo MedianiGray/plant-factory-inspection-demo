@@ -182,6 +182,16 @@ robots.txt            抓取规则，指向 sitemap
 sitemap.xml           三个页面的站点地图
 ```
 
+## 怎么发布
+
+仓库已配好 SSH 远端（`git@github.com:MedianiGray/plant-factory-inspection-demo.git`），推线上不需要 PAT：
+
+```bash
+git add -A && git commit -m "说明" && git push origin main
+```
+
+Pages 约 1–2 分钟重构建；验证用 `curl -s <页面地址> -o /tmp/live.html` 后比 `md5sum` 与本地文件，一致即生效。若改动了 `assets/` 下的图，记得把压好的版本一并提交，否则线上会 404。
+
 ## 作者
 
 覃祖悦 · 网络工程技术（本）2502 · 广西农业职业技术大学 信息工程学院
