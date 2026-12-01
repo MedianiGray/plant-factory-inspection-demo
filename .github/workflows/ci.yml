@@ -21,6 +21,8 @@ jobs:
         run: python3 scripts/site_audit.py
       - name: 线上体检脚本自测（本地静态服务，不联网）
         run: python3 scripts/live_audit.py --serve --skip-404
+      - name: 飞书推送脚本单测（假 webhook，不联网）
+        run: python3 scripts/test_notify.py
 
   a11y:
     name: 无障碍门禁（axe）

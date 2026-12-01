@@ -52,6 +52,24 @@ def fetch(url, retries=4, timeout=25, delay=0.2):
     return last
 
 
+def head(url, retries=2, timeout=20):
+    """只要可达性与类型，不拉正文——快速模式用，几十个资源十几秒跑完。"""
+    for i in range(retries):
+        try:
+            req = urllib.request.Request(url, method='HEAD',
+                                         headers={'User-Agent': 'plant-factory-live-audit'})
+            r = urllib.request.urlopen(req, timeout=timeout)
+            hh = dict(r.headers)
+            return r.status, hh, int(hh.get('Content-Length') or 0)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and i + 1 < retries:
+                time.sleep(1.2 * (i + 1)); continue
+            return e.code, dict(e.headers), 0
+        except Exception:
+            time.sleep(1.2 * (i + 1))
+    return 0, {}, 0
+
+
 def ctype(h):
     for k, v in h.items():                 # 头名大小写不稳定，逐个比
         if k.lower() == 'content-type':
@@ -91,6 +109,8 @@ def main():
     ap.add_argument('--pause', type=float, default=0.2, help='每个请求之间的间隔，避免把边缘节点打限流')
     ap.add_argument('--skip-404', action='store_true', help='本地静态服务没有自定义 404 页时跳过这项')
     ap.add_argument('--serve', action='store_true', help='自己起静态服务跑（CI 用，不依赖线上）')
+    ap.add_argument('--quick', action='store_true',
+                    help='快速模式：只探可达性与类型（HEAD），不拉正文、不比对大小，约十几秒')
     ap.add_argument('--port', type=int, default=8796)
     a = ap.parse_args()
     if a.serve:
@@ -124,6 +144,7 @@ def main():
 
     print('二、每个被引用的资源都取得到')
     seen, checked, ref_fail = set(), 0, 0
+    items = []
     for page, body in src.items():
         refs = re.findall(r'(?:href|src)="([^"]+)"', body)
         for ss in re.findall(r'srcset="([^"]+)"', body):
@@ -136,23 +157,39 @@ def main():
             url = urljoin(base + page, r)
             if urlparse(url).netloc != urlparse(base).netloc:
                 continue
-            time.sleep(a.pause)
-            st, h, b = fetch(url, a.retries)
-            ext = os.path.splitext(urlparse(url).path)[1].lower()
-            if st != 200:
-                hint = '（疑似边缘抖动，已重试仍失败，稍后重跑一次再判）' if st in (429, 503) else ''
-                bad(f'{r} → {st}{hint}'); ref_fail += 1
-                continue
-            if ext in TYPE_OK and ctype(h) not in TYPE_OK[ext]:
-                bad(f'{r} 类型 {ctype(h)}，应为 {TYPE_OK[ext][0]}'); ref_fail += 1
-                continue
-            lp = local_path(base, url)
-            if os.path.isfile(lp) and ext in ('.pdf', '.zip', '.jpg', '.png', '.webp', '.svg'):
-                lsz = os.path.getsize(lp)
-                if abs(lsz - len(b)) > max(4096, lsz * 0.02):
-                    bad(f'{r} 线上 {len(b)} B ≠ 本地 {lsz} B', '可能漏传或被替换'); ref_fail += 1
-                    continue
+            items.append((r, url, os.path.splitext(urlparse(url).path)[1].lower()))
+
+    def probe_one(it):
+        r, url, ext = it
+        if a.quick:
+            st, h, size = head(url)
+            return r, url, ext, st, h, size, None
+        time.sleep(a.pause)
+        st, h, body = fetch(url, a.retries)
+        return r, url, ext, st, h, len(body), body
+
+    if a.quick:                                   # 快速模式并发探活，几十个资源几十秒内跑完
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(probe_one, items))
+    else:
+        results = [probe_one(it) for it in items]
+
+    for r, url, ext, st, h, size, _ in results:
+        if st != 200:
+            hint = '（疑似边缘抖动，已重试仍失败，稍后重跑一次再判）' if st in (429, 503) else ''
+            bad(f'{r} → {st}{hint}'); ref_fail += 1
+            continue
+        if ext in TYPE_OK and ctype(h) not in TYPE_OK[ext]:
+            bad(f'{r} 类型 {ctype(h)}，应为 {TYPE_OK[ext][0]}'); ref_fail += 1
+            continue
+        lp = local_path(base, url)
+        if not a.quick and os.path.isfile(lp) and ext in ('.pdf', '.zip', '.jpg', '.png', '.webp', '.svg'):
+            lsz = os.path.getsize(lp)
+            if abs(lsz - size) > max(4096, lsz * 0.02):
+                bad(f'{r} 线上 {size} B ≠ 本地 {lsz} B', '可能漏传或被替换'); ref_fail += 1
     if ref_fail: bad(f'{checked} 个引用里有 {ref_fail} 个取不到或不对')
+    elif a.quick: ok(f'{checked} 个引用全部可达、类型正确（快速模式，未比对大小）')
     else: ok(f'{checked} 个引用全部 200、类型正确、大小与本地一致')
 
     print('三、结构化数据与分享卡')

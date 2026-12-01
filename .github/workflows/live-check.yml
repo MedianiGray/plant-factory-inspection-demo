@@ -1,12 +1,17 @@
 name: Live Site Check
 
 # 每周自动对线上站点做一次黑盒体检：四个页面、69 个被引用资源、JSON-LD、OG 分享卡、sitemap、
-# robots、自定义 404。失败就自动开一条 issue，不让问题躺在一个没人看的日志里。
-# 也可以手动触发（Actions → Live Site Check → Run workflow）。
+# robots、自定义 404。失败就自动开一条 issue（配了 FEISHU_WEBHOOK 还会往飞书推一条），
+# 不让问题躺在一个没人看的日志里。也可以手动触发（Actions → Live Site Check → Run workflow）。
 on:
   schedule:
     - cron: '0 1 * * 1'      # 每周一 01:00 UTC（北京时间 09:00）
   workflow_dispatch:
+    inputs:
+      quick:
+        description: '快速模式（只探可达性，约 1 分钟）'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,7 +37,9 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p .verify
-          python3 scripts/live_audit.py 2>&1 | tee .verify/live-audit.log
+          extra=""
+          if [ "${{ inputs.quick }}" = "true" ]; then extra="--quick"; fi
+          python3 scripts/live_audit.py $extra 2>&1 | tee .verify/live-audit.log
           exit "${PIPESTATUS[0]}"
 
       - name: 把结论写进 job 摘要
@@ -51,19 +58,28 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           gh label create site-health --color B60205 --description "线上体检自动开出" 2>/dev/null || true
           body=$(tail -n 45 .verify/live-audit.log)
           existing=$(gh issue list --label site-health --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
           if [ -n "$existing" ]; then
-            printf '%s\n' "又失败了一次（$(date -u +%FT%TZ)）：" '' '```' "$body" '```' \
+            printf '%s\n' "又失败了一次（$(date -u +%FT%TZ)）：" '' '```' "$body" '```' '' "$RUN_URL" \
               | gh issue comment "$existing" --body-file -
             echo "已追加到 #$existing"
           else
-            printf '%s\n' "线上体检失败，逐条结论见下。" '' '```' "$body" '```' \
-              '' "复跑：Actions → Live Site Check → Run workflow；本地：\`python3 scripts/live_audit.py\`" \
+            printf '%s\n' "线上体检失败，逐条结论见下。" '' '```' "$body" '```' '' "$RUN_URL" \
+              '' "本地复跑：\`python3 scripts/live_audit.py\`" \
               | gh issue create --title "线上体检失败 $(date -u +%F)" --label site-health --body-file -
           fi
+
+      - name: 失败时推一条到飞书（配了 FEISHU_WEBHOOK 才发）
+        if: steps.audit.outcome == 'failure'
+        shell: bash
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/notify_feishu.sh .verify/live-audit.log "线上体检失败（$(date -u +%F)）"
 
       - name: 恢复后自动收尾
         if: steps.audit.outcome == 'success'
