@@ -18,8 +18,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  preflight:
+    name: 部署前置体检
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 配置与文件形状（不需要凭据）
+        run: python3 cloud/preflight.py --shape
+      - name: 凭据与权限
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::缺少 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID。按 cloud/GET-CREDENTIALS.md 的 A 路三步拿凭据，配进 Secrets 后重跑。"
+            echo "::notice::不想建账号也能先看效果：bash cloud/tunnel-dev.sh（演示级通道）"
+            exit 1
+          fi
+          python3 cloud/preflight.py --live
+
   deploy:
     name: 部署 Worker + 远端 D1 迁移
+    needs: preflight
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,17 +51,6 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: cloud/package-lock.json
-
-      - name: 检查凭据
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
-            echo "::error::缺少 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID，无法部署。见 cloud/README.md「部署」一节。"
-            exit 1
-          fi
-          echo "凭据齐备"
 
       - name: 安装依赖
         working-directory: cloud

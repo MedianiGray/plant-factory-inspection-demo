@@ -54,7 +54,8 @@ bash cloud/tunnel-dev.sh          # 起 Worker + 自动挑一家免注册隧道�
 
 ## 部署（需要 Cloudflare 账号，这一步绕不开）
 
-完整点击路径见 [DEPLOY.md](DEPLOY.md)，含 Token 权限选择理由与回滚办法。
+从零拿凭据的分步（含免费额度、报错对照表、浏览器授权备选）：**[GET-CREDENTIALS.md](GET-CREDENTIALS.md)**；
+上线清单与回滚：[DEPLOY.md](DEPLOY.md)。部署前可先跑 `python3 cloud/preflight.py --shape`（不用凭据）。
 
 两种方式，二选一。
 
@@ -64,8 +65,8 @@ bash cloud/tunnel-dev.sh          # 起 Worker + 自动挑一家免注册隧道�
 
 | 名称 | 内容 | 必填 |
 | --- | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | dash.cloudflare.com → My Profile → API Tokens → 模板 “Edit Cloudflare Workers” | 是 |
-| `CLOUDFLARE_ACCOUNT_ID` | 同一页面右侧 Account ID | 是 |
+| `CLOUDFLARE_API_TOKEN` | 自定义 Token：`Account → Workers Scripts → Edit` + `Account → D1 → Edit`（官方模板 Edit Cloudflare Workers **不含 D1**，用它建库会 403） | 是 |
+| `CLOUDFLARE_ACCOUNT_ID` | Workers 概览页右栏，或地址栏 `dash.cloudflare.com/<ID>` | 是 |
 | `ADMIN_TOKEN` | 自己定的长随机串，用于读列表/导出 CSV | 否（不填则列表接口恒 401） |
 
 然后 Actions → **Deploy Cloud API** → Run workflow。它会依次：建库（已存在就跳过）→ 把真实 `database_id` 写进 `wrangler.toml` → 远端迁移 → 部署 → 健康检查/入参校验/跨域白名单三项断言 → 自动把 Worker 地址写回 `official.html` 并提交。勾 `dry_run` 则只做建库与迁移。

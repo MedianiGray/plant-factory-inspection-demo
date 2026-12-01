@@ -6,14 +6,18 @@
 ## 1. 建一个 API Token（不是全局 Key）
 
 1. 打开 <https://dash.cloudflare.com/profile/api-tokens> → **Create Token**
-2. 选模板 **Edit Cloudflare Workers**（自带 Workers 脚本、D1 编辑权限）
-3. Account Resources 选你自己的账号；Zone Resources 选 All zones（这个项目不用 zone 也行）
-4. Create → 页面只显示一次，复制那串 40 位字符
+2. 选 **Create Custom Token**（官方模板 *Edit Cloudflare Workers* **不含 D1 编辑权**，用它建库会 403）
+3. Permissions 只加两行：`Account → Workers Scripts → Edit`、`Account → D1 → Edit`
+4. Account Resources 选 `Include` → 你自己的账号；Zone Resources 留空
+5. Create → 页面只显示一次，复制那串 40 位字符
 
 > 为什么不用 Global API Key：Global Key 等于账号全权限，泄露就是全部资源失守；
 > 这个 Token 只能改 Workers/D1，泄露损失面小得多，且随时可吊销。
 
-同时在该页右上角记下 **Account ID**（32 位十六进制，在 Workers 概览页右侧栏也能看到）。
+**Account ID** 在 Workers 概览页 <https://dash.cloudflare.com/?to=/:account/workers-and-pages>
+右侧栏，也可从浏览器地址栏 `dash.cloudflare.com/<这一串>/...` 直接复制。
+
+> 更细的分步（含报错对照表、免费额度说明、B 路浏览器授权）：见 [`GET-CREDENTIALS.md`](GET-CREDENTIALS.md)。
 
 ## 2. 灌进仓库 Secrets
 
@@ -27,6 +31,16 @@
 
 `ADMIN_TOKEN` 是后台 `/admin` 和 `/api/inquiries` 的唯一钥匙；不填流水线会跳过，
 填了才会自动写入 Worker 的 Secret。
+
+## 2.5 先自己体检（可选，30 秒）
+
+```bash
+python3 cloud/preflight.py --shape     # 不需要凭据：配置、迁移幂等性、页面绑定往返
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... python3 cloud/preflight.py --live
+```
+
+`--live` 只读不写：它会把“Token 有效吗、账号 ID 对吗、D1 与 Workers 权限够不够”逐条报出来，
+缺哪项照着补。流水线里也内置了同一套体检，缺凭据会在第一步就停，不会跑到建库才炸。
 
 ## 3. 点一次部署
 

@@ -70,10 +70,27 @@ jobs:
         run: npm ci
       - name: 跑接口用例
         run: python3 scripts/cloud_test.py
+      - name: 打包校验（不需要账号）
+        working-directory: cloud
+        run: |
+          npx wrangler deploy --dry-run --outdir /tmp/wd 2>&1 | tee /tmp/wd.log
+          size=$(stat -c%s /tmp/wd/worker.js)
+          if [ "$size" -gt 262144 ]; then echo "打包产物 $size 字节，超预算"; exit 1; fi
+          echo "打包 $size 字节"
+          grep -q 'env.DB (plant_factory)' /tmp/wd.log || { echo "D1 绑定没进包"; exit 1; }
+          grep -q 'ALLOWED_ORIGINS' /tmp/wd.log || { echo "CORS 白名单变量没进包"; exit 1; }
+      - name: 部署前置体检（离线）
+        run: python3 cloud/preflight.py --shape
       - name: 部署脚本语法与自检
         run: |
           bash -n cloud/deploy.sh
           bash -n cloud/tunnel-dev.sh
+          grep -q "preflight.py --live" cloud/deploy.sh || \
+            { echo "deploy.sh 没有部署前体检"; exit 1; }
+          for k in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID ADMIN_TOKEN \
+                   GET-CREDENTIALS preflight.py 1000 6003; do
+            grep -q "$k" cloud/GET-CREDENTIALS.md || { echo "凭据手册缺 $k"; exit 1; }
+          done
           for k in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID ADMIN_TOKEN; do
             grep -q "$k" cloud/DEPLOY.md || { echo "DEPLOY.md 缺 $k"; exit 1; }
           done
