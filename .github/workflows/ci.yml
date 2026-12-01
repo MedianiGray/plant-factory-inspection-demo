@@ -87,8 +87,8 @@ jobs:
           bash -n cloud/tunnel-dev.sh
           grep -q "preflight.py --live" cloud/deploy.sh || \
             { echo "deploy.sh 没有部署前体检"; exit 1; }
-          for k in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID ADMIN_TOKEN \
-                   GET-CREDENTIALS preflight.py 1000 6003; do
+          for k in "Create Custom Token" "Workers Scripts" "D1" "Account ID" \
+                   "preflight.py --live" "6003" "no credit card"; do
             grep -q "$k" cloud/GET-CREDENTIALS.md || { echo "凭据手册缺 $k"; exit 1; }
           done
           for k in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID ADMIN_TOKEN; do
