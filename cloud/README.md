@@ -33,21 +33,31 @@ npx wrangler dev --local --port 8788
 
 ## 部署（需要 Cloudflare 账号，这一步绕不开）
 
+两种方式，二选一。
+
+### A. 全自动（推荐）：GitHub Actions
+
+在仓库 Settings → Secrets and variables → Actions 加两个 Secret：
+
+| 名称 | 内容 | 必填 |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | dash.cloudflare.com → My Profile → API Tokens → 模板 “Edit Cloudflare Workers” | 是 |
+| `CLOUDFLARE_ACCOUNT_ID` | 同一页面右侧 Account ID | 是 |
+| `ADMIN_TOKEN` | 自己定的长随机串，用于读列表/导出 CSV | 否（不填则列表接口恒 401） |
+
+然后 Actions → **Deploy Cloud API** → Run workflow。它会依次：建库（已存在就跳过）→ 把真实 `database_id` 写进 `wrangler.toml` → 远端迁移 → 部署 → 健康检查/入参校验/跨域白名单三项断言 → 自动把 Worker 地址写回 `official.html` 并提交。勾 `dry_run` 则只做建库与迁移。
+
+### B. 本地一条命令
+
 ```bash
-npx wrangler login                      # 或设置 CLOUDFLARE_API_TOKEN
-npx wrangler d1 create plant_factory    # 拿到 database_id，填进 wrangler.toml
-npx wrangler d1 execute plant_factory --remote --file=migrations/0001_init.sql
-npx wrangler secret put ADMIN_TOKEN     # 列表接口用
-npx wrangler secret put IP_SALT         # 换掉开发盐
-npx wrangler deploy
+bash cloud/deploy.sh          # 首次弹浏览器授权，之后 SKIP_LOGIN=1 复用登录态
 ```
 
-部署后把返回的 `https://plant-factory-inquiry.<子域>.workers.dev` 填到 `official.html` 里的：
+脚本做的事与 A 相同（登录 → 建库 → 迁移 → 部署 → 探活 → 写回官网页），最后提示你提交页面改动。
 
-```js
-var CLOUD = '';   // ← 填这里
-```
+### 凭据与安全
+
+- `IP_SALT` 目前写在 `wrangler.toml` 的 `vars`（开发盐）。正式用请在 Cloudflare 后台改成 secret：`npx wrangler secret put IP_SALT`。
+- `ALLOWED_ORIGINS` 只放 `https://medianigray.github.io` 与本地调试地址；**已移除 `null`**，避免任意 `file://` 页面或沙箱 iframe 借空来源绕过白名单。
 
 页面逻辑：`CLOUD` 为空 → 保持原状（跳 GitHub Issue，无需任何后端）；填了 → 先 POST 到接口，成功显示「已收到」，失败自动回落到 Issue 通道，不会出现“点了没反应”。
-
-同时把 `wrangler.toml` 里 `ALLOWED_ORIGINS` 保留 `https://medianigray.github.io` 即可。

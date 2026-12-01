@@ -10,7 +10,7 @@ migrations_dir = "migrations"
 
 [vars]
 IP_SALT = "salt-b"
-ALLOWED_ORIGINS = "https://medianigray.github.io,https://www.medianigray.github.io,http://127.0.0.1:8788,http://localhost:8788,null"
+ALLOWED_ORIGINS = "https://medianigray.github.io,http://127.0.0.1:8788,http://localhost:8788"
 
 [triggers]
 crons = ["0 3 * * *"]
