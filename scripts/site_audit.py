@@ -124,5 +124,18 @@ for b in blocks:
         pass
 need(len(blocks) == 2 and len(parsed) == 2, '官网页 2 段 JSON-LD 均可解析', len(blocks))
 
+
+# 10) 离线包下载通道与校验值：文件换过而页面没更新，是很容易漏的一类不一致
+import hashlib
+ohtml = open(os.path.join(ROOT, 'official.html'), encoding='utf-8').read()
+zpath = os.path.join(ROOT, 'download', 'plant-factory-demo-1.6.0.zip')
+zsha = hashlib.sha256(open(zpath, 'rb').read()).hexdigest()
+zhead = ' '.join(zsha[i:i + 4] for i in range(0, 16, 4))
+
+need(zhead in ohtml, f'离线包校验值 {zhead} 与页面一致')
+need('raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip' in ohtml,
+     '离线包主按钮走仓库镜像（直链被边缘限流时不至于下坏）')
+need('download/plant-factory-demo-1.6.0.zip' in ohtml, '本站直链仍保留（镜像被墙时还有一条路）')
+
 print('\n结果：' + ('通过' if not fails else f'{len(fails)} 项失败'))
 sys.exit(0 if not fails else 1)
