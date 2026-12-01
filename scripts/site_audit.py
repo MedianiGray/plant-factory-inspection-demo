@@ -133,9 +133,9 @@ zsha = hashlib.sha256(open(zpath, 'rb').read()).hexdigest()
 zhead = ' '.join(zsha[i:i + 4] for i in range(0, 16, 4))
 
 need(zhead in ohtml, f'离线包校验值 {zhead} 与页面一致')
+need('download/plant-factory-demo-1.6.0.zip' in ohtml, '离线包主通道是本站直链（发版即时生效）')
 need('raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip' in ohtml,
-     '离线包主按钮走仓库镜像（直链被边缘限流时不至于下坏）')
-need('download/plant-factory-demo-1.6.0.zip' in ohtml, '本站直链仍保留（镜像被墙时还有一条路）')
+     '仓库镜像作为备用通道保留（直链被边缘限流时还有一条路）')
 
 # 下载要先核对哈希：页面 JS 里的期望值、每个入口挂的通道列表，都得跟真实文件对齐
 need(f"var SHA='{zsha}'" in ohtml, '页面核对逻辑里的 SHA-256 与离线包真实哈希一致')
