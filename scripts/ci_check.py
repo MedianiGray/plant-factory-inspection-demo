@@ -56,15 +56,25 @@ budget = 130_000
 if size <= budget: ok(f'页面 {size} B（预算 {budget}）')
 else: bad(f'页面 {size} B 超预算 {budget}')
 opt = os.path.join(ROOT, 'assets', 'opt')
-ka = {}
-for f in os.listdir(opt):
-    ka.setdefault(os.path.splitext(f)[1], 0)
-    ka[os.path.splitext(f)[1]] += os.path.getsize(os.path.join(opt, f))
-# 浏览器实际取 webp；jpg 仅作回退，两条线各自设预算
-if ka.get('.webp', 0) <= 1000 * 1024: ok(f'webp 实取 {ka.get(".webp", 0) // 1024} KB（预算 1000 KB）')
-else: bad(f'webp {ka.get(".webp", 0) // 1024} KB 超预算')
-if ka.get('.jpg', 0) <= 1600 * 1024: ok(f'jpg 回退 {ka.get(".jpg", 0) // 1024} KB（预算 1600 KB）')
-else: bad(f'jpg 回退 {ka.get(".jpg", 0) // 1024} KB 超预算')
+# 预算按“一次访问真正下载的量”算：每组 srcset 只取一档，分别看最重档与最轻档
+groups = {}
+for srcset in re.findall(r'srcset="([^"]*assets/opt/[^"]+)"', src):
+    for part in srcset.split(','):
+        fn = part.strip().split()[0]
+        path = os.path.join(ROOT, fn)
+        if not os.path.exists(path):
+            bad(f'srcset 指向的文件不存在：{fn}'); continue
+        ext = os.path.splitext(fn)[1]
+        groups.setdefault((ext, srcset), []).append((fn, os.path.getsize(path)))
+for ext, limit_heavy, limit_light in (('.webp', 950, 200), ('.jpg', 1450, 260)):
+    sets = [v for (e, _), v in groups.items() if e == ext]
+    if not sets: continue
+    heavy = sum(max(sz for _, sz in g) for g in sets) // 1024
+    light = sum(min(sz for _, sz in g) for g in sets) // 1024
+    if heavy <= limit_heavy: ok(f'{ext} 最大档合计 {heavy} KB（预算 {limit_heavy} KB）')
+    else: bad(f'{ext} 最大档合计 {heavy} KB 超预算 {limit_heavy} KB')
+    if light <= limit_light: ok(f'{ext} 最小档合计 {light} KB（手机档预算 {limit_light} KB）')
+    else: bad(f'{ext} 最小档合计 {light} KB 超预算 {limit_light} KB')
 
 # 6 外链
 for u in sorted(set(re.findall(r'href="(https?://[^"]+)"', src))):
