@@ -1,0 +1,84 @@
+name: Live Site Check
+
+# 每周自动对线上站点做一次黑盒体检：四个页面、69 个被引用资源、JSON-LD、OG 分享卡、sitemap、
+# robots、自定义 404。失败就自动开一条 issue，不让问题躺在一个没人看的日志里。
+# 也可以手动触发（Actions → Live Site Check → Run workflow）。
+on:
+  schedule:
+    - cron: '0 1 * * 1'      # 每周一 01:00 UTC（北京时间 09:00）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: live-check
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: 线上站点体检
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 爬一遍线上站点
+        id: audit
+        shell: bash
+        continue-on-error: true
+        run: |
+          mkdir -p .verify
+          python3 scripts/live_audit.py 2>&1 | tee .verify/live-audit.log
+          exit "${PIPESTATUS[0]}"
+
+      - name: 把结论写进 job 摘要
+        if: always()
+        run: |
+          {
+            echo '## 线上体检结论'
+            echo ''
+            echo '```'
+            tail -n 30 .verify/live-audit.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 失败时开一条 issue
+        if: steps.audit.outcome == 'failure'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create site-health --color B60205 --description "线上体检自动开出" 2>/dev/null || true
+          body=$(tail -n 45 .verify/live-audit.log)
+          existing=$(gh issue list --label site-health --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
+          if [ -n "$existing" ]; then
+            printf '%s\n' "又失败了一次（$(date -u +%FT%TZ)）：" '' '```' "$body" '```' \
+              | gh issue comment "$existing" --body-file -
+            echo "已追加到 #$existing"
+          else
+            printf '%s\n' "线上体检失败，逐条结论见下。" '' '```' "$body" '```' \
+              '' "复跑：Actions → Live Site Check → Run workflow；本地：\`python3 scripts/live_audit.py\`" \
+              | gh issue create --title "线上体检失败 $(date -u +%F)" --label site-health --body-file -
+          fi
+
+      - name: 恢复后自动收尾
+        if: steps.audit.outcome == 'success'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --label site-health --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
+          if [ -n "$existing" ]; then
+            printf '本次体检全部通过（%s），此条关闭。\n' "$(date -u +%FT%TZ)" | gh issue comment "$existing" --body-file -
+            gh issue close "$existing"
+          else
+            echo "没有待关闭的体检 issue"
+          fi
+
+      - name: 体检没过就让本作业红
+        if: steps.audit.outcome == 'failure'
+        run: exit 1

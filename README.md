@@ -192,6 +192,16 @@ git add -A && git commit -m "说明" && git push origin main
 
 Pages 约 1–2 分钟重构建；验证用 `curl -s <页面地址> -o /tmp/live.html` 后比 `md5sum` 与本地文件，一致即生效。若改动了 `assets/` 下的图，记得把压好的版本一并提交，否则线上会 404。
 
+### 发布后怎么确认真的上线了
+
+```bash
+python3 scripts/site_audit.py        # 本地：仓库里承诺的东西齐不齐（不联网）
+python3 scripts/live_audit.py        # 线上：逐个抓页面、69 个引用、JSON-LD、OG、sitemap、404
+```
+
+`live_audit.py` 会把线上每个被引用的资源真的取一遍，比对类型与大小：漏传文件、大小写不符、边缘 503、
+资源被替换都能看出来。它每周一早上自动跑一次，失败就自动开一条带结论的 issue；恢复后自动关闭。
+
 ## 作者
 
 覃祖悦 · 网络工程技术（本）2502 · 广西农业职业技术大学 信息工程学院
