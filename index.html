@@ -55032,5 +55032,16 @@ setTimeout(() => {
   setTimeout(() => b.remove(), 520);
 }, 700);
 </script>
+<script>
+/* 通知外层官网页：演示被键盘聚焦/失焦，用于显示可见描边 */
+(function(){var on=false;function post(v){if(v===on)return;on=v;
+ try{parent.postMessage({type:'pf-focus',on:v},'*');}catch(e){}}
+ window.addEventListener('focus',function(){post(true);});
+ window.addEventListener('blur',function(){post(false);});
+ document.addEventListener('focusin',function(){post(true);});
+ document.addEventListener('focusout',function(){setTimeout(function(){if(!document.hasFocus())post(false);},0);});
+ if(document.hasFocus())post(true);
+})();
+</script>
 </body>
 </html>

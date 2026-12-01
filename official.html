@@ -84,6 +84,8 @@
   h1,h2,h3{margin:0;font-weight:600;}
   section{scroll-margin-top:96px;}
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  .stage.kb-focus{outline:2px solid var(--accent);outline-offset:3px;}
+  .stage.kb-focus .demo-bar{background:#eef3ff;}
   .skip{position:absolute;left:16px;top:-52px;z-index:60;background:#fff;color:var(--ink);padding:9px 16px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;transition:top .2s;}
   .skip:focus{top:14px;}
 
@@ -213,7 +215,7 @@
   .ask input{width:100%;height:36px;padding:0 11px;font:inherit;font-size:12.5px;color:#e8f0fa;
     background:#0b1420;border:1px solid rgba(255,255,255,.22);border-radius:8px;}
   .ask input::placeholder{color:#74869b;}
-  .ask input:focus{outline:none;border-color:var(--accent);}
+  .ask input:focus{outline:2px solid #7db3ff;outline-offset:2px;border-color:var(--accent);}
   .ask .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
   .ask .send{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:4px;}
   .ask .send .btn{cursor:pointer;font:inherit;}
@@ -1533,6 +1535,14 @@
     document.body.classList.remove('print-spec');
   });
 })();
+</script>
+<script>
+/* 内嵌演示被键盘聚焦时，外层给一圈可见描边（iframe 的 :focus 在外层文档不生效） */
+window.addEventListener('message', function(e){
+  if (!e.data || e.data.type !== 'pf-focus') return;
+  var st = document.querySelector('.stage');
+  if (st) st.classList.toggle('kb-focus', !!e.data.on);
+});
 </script>
 <script>
 /* 联系卡：三项 → 一条仓库需求，不经过任何第三方表单服务 */

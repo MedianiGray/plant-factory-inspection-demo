@@ -53,6 +53,44 @@ try:
             'violations:r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length}))}))')
     res = call('Runtime.evaluate', {'expression': expr, 'awaitPromise': True, 'returnByValue': True})
     data = json.loads(res['result']['result']['value'])
+
+    # 键盘焦点可见性：逐个 Tab，要求每个可聚焦元素都有 >=2px 描边
+    badfocus = []
+    saw_iframe = False
+    for _ in range(49):
+        for t in ('keyDown', 'keyUp'):
+            call('Input.dispatchKeyEvent', {'type': t, 'key': 'Tab', 'code': 'Tab',
+                                            'windowsVirtualKeyCode': 9, 'nativeVirtualKeyCode': 9})
+        time.sleep(0.12)
+        probe = ('(()=>{const a=document.activeElement;if(!a||a===document.body)return "BODY";'
+                 'const cs=getComputedStyle(a);const w=parseFloat(cs.outlineWidth)||0;'
+                 'const st=document.querySelector(".stage");'
+                 'const ring=!!(st&&st.classList.contains("kb-focus"));'
+                 'return (w>=2?1:0)+"~"+a.tagName+"~"+(a.id||"")+"~"+(ring?1:0);})()')
+        r2 = call('Runtime.evaluate', {'expression': probe, 'returnByValue': True})
+        val = r2['result']['result']['value']
+        if val == 'BODY':
+            continue
+        parts = val.split('~')
+        if parts[1] == 'IFRAME':
+            # iframe 的焦点在外层文档不触发 :focus，改由内层 postMessage 点亮 .stage
+            saw_iframe = True
+            ring = parts[3]
+            for _try in range(10):   # postMessage 异步回传，最多等 3 秒
+                if ring == '1':
+                    break
+                time.sleep(0.3)
+                r3 = call('Runtime.evaluate', {'expression': probe, 'returnByValue': True})
+                ring = r3['result']['result']['value'].split('~')[3]
+            if ring != '1':
+                badfocus.append('IFRAME(no stage ring)')
+            continue
+        if parts[0] == '0':
+            badfocus.append(f'{parts[1]}#{parts[2]}')
+    if badfocus:
+        print(f'✗ 焦点不可见 {len(badfocus)} 处：{badfocus[:6]}')
+        sys.exit(1)
+    print('✓ 键盘 49 次 Tab，焦点全部可见（>=2px 描边）')
     ws.close()
 
     print(json.dumps(data, ensure_ascii=False, indent=1))
