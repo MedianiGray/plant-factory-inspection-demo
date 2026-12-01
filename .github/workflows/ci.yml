@@ -52,3 +52,12 @@ jobs:
         run: npm ci
       - name: 跑接口用例
         run: python3 scripts/cloud_test.py
+      - name: 部署脚本语法与自检
+        run: |
+          bash -n cloud/deploy.sh
+          bash -n cloud/tunnel-dev.sh
+          for k in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID ADMIN_TOKEN; do
+            grep -q "$k" cloud/DEPLOY.md || { echo "DEPLOY.md 缺 $k"; exit 1; }
+          done
+          grep -q "Edit Cloudflare Workers" cloud/DEPLOY.md
+          echo "部署文档关键项齐全"
