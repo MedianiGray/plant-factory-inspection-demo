@@ -335,6 +335,25 @@ Worker 的每日任务会把 2 小时以上的 `[自检]` 行清掉，90 天的�
 第三层是为了补前两层的缝：curl 证明不了页面那段 JS 对不对。本机到不了 `workers.dev`，
 所以只能借 runner 的出口开浏览器。它跑完会在 D1 里留一条 `[自检]` 行（证明真入库，2 小时后自动清）。
 
+## 两条入口（为什么有两个地址）
+
+同一份 `cloud/handler.js` 现在挂了两遍：
+
+| 入口 | 地址 | 说明 |
+|---|---|---|
+| Cloudflare Worker | `https://plant-factory-inquiry.3534226279.workers.dev` | 入口一，带 cron（90 天清理 / 自检行 2 小时清理） |
+| Cloudflare Pages（高级模式 `_worker.js`） | `https://plant-factory-api.pages.dev` | 入口二，同一个 D1 库；Pages 没有 cron，清理靠 Worker 那条 |
+
+官网页的 `CLOUD` / `CLOUD_ALT` 两个常量对应这两条，页面一打开就**并行探**，谁先通就用谁
+（3.5 秒超时）；两条都不通就静默收起状态行，提交失败再给邮件 / 仓库通道。
+
+为什么要多这一条：`*.workers.dev` 在部分网络被 DNS 改写，实测连不存在的子域都返回同一个 503；
+`*.pages.dev` 走的是另一条链路。代码只有一份（`handler.js`），Pages 目录由
+`cloud/build_pages.py` 生成，CI 里 `--check` 抓「改了 handler 忘了重新打包」。
+
+Pages 侧为什么用 `_worker.js` 而不是 `functions/`：`wrangler pages dev <dir>` 下 `functions/` 目录不被识别
+（日志是 `No Functions. Shimming...`），本地根本验不了；`_worker.js` 本地线上都稳。
+
 ## 作者
 
 覃祖悦 · 网络工程技术（本）2502 · 广西农业职业技术大学 信息工程学院
