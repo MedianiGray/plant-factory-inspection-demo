@@ -76,6 +76,22 @@ for ext, limit_heavy, limit_light in (('.webp', 950, 200), ('.jpg', 1450, 260)):
     if light <= limit_light: ok(f'{ext} 最小档合计 {light} KB（手机档预算 {limit_light} KB）')
     else: bad(f'{ext} 最小档合计 {light} KB 超预算 {limit_light} KB')
 
+# 5b 一页方案：必须存在、恰好 1 页、体积可控、页面有入口
+PDF = os.path.join(ROOT, 'download', 'plant-factory-onepager-a4.pdf')
+if not os.path.isfile(PDF):
+    bad('一页方案 PDF 缺失')
+else:
+    data = open(PDF, 'rb').read()
+    pages = data.count(b'/Type /Page') - data.count(b'/Type /Pages')
+    if pages == 1: ok(f'一页方案恰好 1 页（{len(data) // 1024} KB）')
+    else: bad(f'一页方案 {pages} 页，应为 1 页')
+    if len(data) <= 600 * 1024: ok('一页方案体积在 600 KB 内')
+    else: bad(f'一页方案 {len(data) // 1024} KB 超 600 KB')
+    if 'download/plant-factory-onepager-a4.pdf' in src: ok('官网页挂了一页方案入口')
+    else: bad('官网页没有一页方案入口')
+    if os.path.isfile(os.path.join(ROOT, 'print', 'onepager.html')): ok('一页方案源文件在仓库里')
+    else: bad('一页方案源文件缺失')
+
 # 6 外链
 for u in sorted(set(re.findall(r'href="(https?://[^"]+)"', src))):
     try:
