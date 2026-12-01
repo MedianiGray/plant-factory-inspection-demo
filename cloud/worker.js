@@ -107,6 +107,12 @@ export default {
     const cutoff = new Date(Date.now() - RETENTION_DAYS * 86400_000).toISOString();
     const info = await env.DB.prepare('DELETE FROM inquiries WHERE created_at < ?1').bind(cutoff).run();
     console.log(`cleanup: deleted ${(info.meta && info.meta.changes) || 0} rows older than ${cutoff}`);
+    // 自检行（GitHub Actions 每次云体检会写一条）只留 2 小时，免得污染真实询盘
+    const smokeCut = new Date(Date.now() - 2 * 3600_000).toISOString();
+    const s2 = await env.DB.prepare(
+      "DELETE FROM inquiries WHERE created_at < ?1 AND spec LIKE '[自检]%'"
+    ).bind(smokeCut).run();
+    console.log(`cleanup: deleted ${(s2.meta && s2.meta.changes) || 0} self-test rows older than ${smokeCut}`);
   },
 
   async fetch(request, env) {

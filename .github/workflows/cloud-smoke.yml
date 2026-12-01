@@ -43,7 +43,7 @@ jobs:
           c1=$(curl -s -o /tmp/r1 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" -d '{"name":"a"}' "$WORKER/api/inquiry")
           echo "缺字段 -> $c1"; head -c 300 /tmp/r1; echo
           c2=$(curl -s -o /tmp/r2 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" \
-               -d '{"name":"自检","contact":"smoke@example.com","spec":"GitHub 外部体检，可删"}' "$WORKER/api/inquiry")
+               -d '{"name":"自检","contact":"smoke@example.com","spec":"[自检] GitHub 外部体检，2 小时后自动清"}' "$WORKER/api/inquiry")
           echo "正常提交 -> $c2"; head -c 300 /tmp/r2; echo
           [ "$c1" = "422" ] || { echo "::error::缺字段应 422，实际 $c1"; exit 1; }
           [ "$c2" = "201" ] || { echo "::error::正常提交应 201，实际 $c2"; exit 1; }
