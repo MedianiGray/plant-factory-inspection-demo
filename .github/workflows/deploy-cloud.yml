@@ -125,9 +125,10 @@ jobs:
           fi
           echo "WORKER_URL=$URL" >> "$GITHUB_ENV"
 
-      - name: 上线断言（健康检查 + 入参校验 + 跨域白名单）
+      - name: 上线断言（黑盒探针，22 条）
         if: ${{ inputs.dry_run != true }}
         env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
           ORIGIN: https://medianigray.github.io
         run: |
           set -e
@@ -138,23 +139,13 @@ jobs:
             sleep 2
           done
           if [ "$code" != "200" ]; then echo "::error::/api/health 未返回 200（实际 $code）"; exit 1; fi
-          echo "health 200"
-
-          curl -s -X OPTIONS -H "Origin: $ORIGIN" -D /tmp/h1 -o /dev/null "$WORKER_URL/api/inquiry"
-          grep -qi "access-control-allow-origin: $ORIGIN" /tmp/h1 || { echo "::error::白名单来源没有 CORS 头"; exit 1; }
-
-          curl -s -X OPTIONS -H "Origin: https://evil.example" -D /tmp/h2 -o /dev/null "$WORKER_URL/api/inquiry"
-          if grep -qi 'access-control-allow-origin' /tmp/h2; then echo "::error::陌生来源也被反射了"; exit 1; fi
-
-          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
-                 -H "Origin: $ORIGIN" -d '{"name":"a"}' "$WORKER_URL/api/inquiry")
-          if [ "$code" != "422" ]; then echo "::error::缺字段应 422，实际 $code"; exit 1; fi
-          echo "校验与跨域断言通过"
+          python3 cloud/probe.py --base "$WORKER_URL" --origin "$ORIGIN" ${ADMIN_TOKEN:+--token "$ADMIN_TOKEN"}
 
       - name: 把 Worker 地址写回官网页
         if: ${{ inputs.dry_run != true }}
         run: |
           python3 cloud/bind-url.py official.html "$WORKER_URL"
+          python3 cloud/probe.py --page-only --page official.html --base "$WORKER_URL"
           if git diff --quiet official.html; then
             echo "页面已是该地址，无需提交"
             exit 0

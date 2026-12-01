@@ -31,6 +31,26 @@ npx wrangler dev --local --port 8788
 
 验证过的用例（本地 D1 实测）：正常提交 201、缺字段 422、联系方式非法 422、超长 422、蜜罐 400、第 6 次 429、陌生源无 CORS 头、无 token 列表 401、落库条数与提交数一致。
 
+## 上线后自证：黑盒探针（22 条）
+
+不看代码、不读库，从外面按访客的方式打，所以 `*.workers.dev`、隧道地址、本机 wrangler dev 都适用：
+
+```bash
+# 部署完，对真实地址全量验收（有后台口令就一并验鉴权与 CSV）
+python3 cloud/probe.py --base https://xxx.workers.dev \
+    --origin https://medianigray.github.io --token <ADMIN_TOKEN>
+
+# 只想确认官网页是否已指向这个接口
+python3 cloud/probe.py --page-only --page official.html --base https://xxx.workers.dev
+
+# 不需要任何账号：自己起本地服务 + 本地 D1，全量跑（含限流）
+python3 cloud/probe.py --local-dev --rate
+```
+
+覆盖：健康检查、CORS 白名单反射与陌生源不外泄、缺字段/联系方式非法/超长/蜜罐四种拒绝、
+合法提交 201、无口令与错口令 401、列表与 CSV（BOM 与表头）、后台页 CSP 与禁嵌套、未知路由 404、
+限流 429（需 `--rate`，会写 6 条记录）、页面 `CLOUD` 绑定与明文邮箱。
+
 ## 没有账号先上公网：一条命令
 
 ```bash

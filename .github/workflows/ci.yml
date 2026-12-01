@@ -70,6 +70,8 @@ jobs:
         run: npm ci
       - name: 跑接口用例
         run: python3 scripts/cloud_test.py
+      - name: 黑盒探针（自起本地服务，22 条断言）
+        run: python3 cloud/probe.py --local-dev --rate
       - name: 打包校验（不需要账号）
         working-directory: cloud
         run: |

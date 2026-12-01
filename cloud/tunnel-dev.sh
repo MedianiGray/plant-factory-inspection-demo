@@ -81,6 +81,10 @@ echo
 echo "公网地址：$URL"
 curl -sf --max-time 20 "$URL/api/health" >/dev/null && echo "  该地址 /api/health 已从公网拿到 200"
 echo
+echo "▸ 从公网跑一遍黑盒验收（22 条）"
+python3 probe.py --base "$URL" --origin https://medianigray.github.io --token "$ADMIN_TOKEN" \
+  || echo "  探针有失败项：见上；隧道拦截页会让浏览器侧读不到 JSON，属通道限制"
+echo
 echo "下一步（二选一）："
 echo "  python3 cloud/bind-url.py \"$URL\"            # 把地址写进官网页的 CLOUD 常量"
 echo "  浏览器打开 $URL/admin，口令 $ADMIN_TOKEN     # 看后台和导出 CSV"
