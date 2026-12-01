@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>数智植物工厂 · 固定监测 ＋ 移动复核</title>
+<meta name="description" content="95 ㎡ 高架叶菜植物工厂的巡检方案：15 个固定点位盯常态，1 台巡检车在告警后到点拍照留证，6 步落成可核对的记录。三维演示在本页直接运行，参数逐条标出处，断网也能开。"/>
+<meta name="theme-color" content="#0a1220"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://medianigray.github.io/plant-factory-inspection-demo/assets/og-cover.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="高架叶菜种植架与移动巡检车的三维渲染示意"/>
+<meta property="og:url" content="https://medianigray.github.io/plant-factory-inspection-demo/official.html"/>
+<meta property="og:site_name" content="数智植物工厂 · 固定监测 ＋ 移动复核"/>
+<meta property="og:title" content="数智植物工厂 · 固定监测 ＋ 移动复核"/>
+<meta property="og:description" content="95 ㎡ 高架叶菜棚：15 个固定点位盯常态，1 台巡检车告警后到点拍照留证，6 步闭环。演示在本页直接运行，断网也能开。"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="数智植物工厂 · 固定监测 ＋ 移动复核"/>
+<meta name="twitter:description" content="95 ㎡ 高架叶菜棚：15 个固定点位 + 1 台巡检车，6 步闭环；演示在页内直接跑，断网也能开。"/>
+<meta name="twitter:image" content="https://medianigray.github.io/plant-factory-inspection-demo/assets/og-cover.jpg"/>
+<meta name="twitter:image:alt" content="深底分享卡：告警之后，有人到点。右侧为高架叶菜与巡检车渲染图"/>
+<link rel="canonical" href="https://medianigray.github.io/plant-factory-inspection-demo/official.html"/>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="assets/opt/hero-hall-640.webp 640w, assets/opt/hero-hall-1120.webp 1120w, assets/opt/hero-hall.webp 1800w"
+        imagesizes="(max-width: 760px) 100vw, 520px"/>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "WebSite",
+  "name": "数智植物工厂 · 固定监测 ＋ 移动复核",
+  "url": "https://medianigray.github.io/plant-factory-inspection-demo/official.html",
+  "inLanguage": "zh-CN",
+  "description": "高架叶菜植物工厂的巡检方案：固定监测持续盯着，一台移动车补上到点确认。演示在本页直接运行，参数标注出处。",
+  "author": { "@type": "Person", "name": "覃祖悦",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "广西农业职业技术大学 信息工程学院" },
+    "sameAs": [ "https://github.com/MedianiGray" ] },
+  "isPartOf": { "@type": "WebSite", "name": "数智植物工厂巡检演示", "url": "https://medianigray.github.io/plant-factory-inspection-demo/" } }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    { "@type": "Question",
+      "name": "固定监测够用吗，为什么还要一台巡检车？",
+      "acceptedAnswer": { "@type": "Answer",
+        "text": "15 个固定点位按 3 行 5 列布，量到的是棚里的均值。层与层之间、层内最里面，固定机位看不见，机位也不会转。巡检车补的就是这一段：按派单到点、做特写、留下带时间与点位的记录，处置仍由人决定。" } },
+    { "@type": "Question",
+      "name": "演示里的数字，哪些能当真？",
+      "acceptedAnswer": { "@type": "Answer",
+        "text": "页面体积、下载包体积、15 个点位、6 步流程、五层底座是可运行、可当场核对的部分。巡检车与路线、点位编号、告警阈值是按方案设定的，未接实训车、未接平台，第 10 节逐项列出。" } },
+    { "@type": "Question",
+      "name": "断网还能不能演示？",
+      "acceptedAnswer": { "@type": "Answer",
+        "text": "能。官网页与三维演示都是单文件，渲染库整段内嵌，外部依赖 0 项。离线包解开后双击 index.html 即可运行，与本页内嵌的是同一份。" } },
+    { "@type": "Question",
+      "name": "换一个棚要不要重做一遍？",
+      "acceptedAnswer": { "@type": "Answer",
+        "text": "不用重写系统。点位、阈值、记录字段各是一张表，换掉就能跑；要重做的只有三维场景，它得按新棚的架体尺寸重搭一次。" } }
+  ] }
+</script>
+<style>
+  :root{
+    /* 一套 4 档间距 */
+    --s1:10px; --s2:18px; --s3:34px; --s4:64px; --s5:96px;
+    /* 一套颜色：1 主色 + 3 中性 */
+    --bg:#ffffff; --surface:#fafbfd; --ink:#0c1626; --ink2:#47586f; --dim:#5f6f85;
+    --line:#e6ebf2; --line2:#f1f4f9; --accent:#1257d8; --accent-soft:#eef3ff;
+    --ok:#0f7a56; --amber:#a86a14;
+    /* 深色区用这一套 */
+    --deep:#0a1220; --deep2:#0d1727; --deepInk:#e8f0fa; --deepMute:#9db0c6;
+    --deepLine:rgba(255,255,255,.13);
+    /* 一套圆角与阴影：只在两处用 */
+    --r-card:12px; --r-btn:8px; --r-stage:14px;
+    --sh-stage:0 24px 64px -34px rgba(12,22,38,.30);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    font-size:15px;line-height:1.95;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px;}
+  .mono{font-family:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums;}
+  p{margin:0;}
+  h1,h2,h3{margin:0;font-weight:600;}
+  section{scroll-margin-top:96px;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  .stage.kb-focus{outline:2px solid var(--accent);outline-offset:3px;}
+  .stage.kb-focus .demo-bar{background:#eef3ff;}
+  .skip{position:absolute;left:16px;top:-52px;z-index:60;background:#fff;color:var(--ink);padding:9px 16px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;transition:top .2s;}
+  .skip:focus{top:14px;}
+
+  /* ── 顶栏：一层，五个入口 ── */
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;gap:36px;height:74px;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .mark{width:18px;height:18px;background:var(--accent);position:relative;flex:0 0 auto;}
+  .mark::after{content:'';position:absolute;left:4px;top:4px;width:4px;height:4px;background:#fff;}
+  .brand b{font-size:15px;letter-spacing:1px;}
+  .brand i{display:block;font-style:normal;font-size:8px;letter-spacing:2.4px;color:var(--dim);margin-top:3px;}
+  .nav nav{display:flex;gap:30px;margin-left:22px;}
+  .nav nav a{font-size:13.5px;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s;}
+  .nav nav a:hover,.nav nav a.on{color:var(--ink);border-bottom-color:var(--ink);}
+  .nav .right{margin-left:auto;display:flex;align-items:center;gap:22px;}
+  .clock{font-size:11px;color:var(--dim);letter-spacing:.6px;}
+
+  .btn{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 20px;font-size:13.5px;
+    border:1px solid var(--line);border-radius:var(--r-btn);color:var(--ink);background:#fff;
+    cursor:pointer;transition:border-color .18s,color .18s,background .18s;}
+  .btn:hover{border-color:#c9d4e3;color:var(--ink);}
+  .btn.p{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn.p:hover{background:#0d47b8;border-color:#0d47b8;color:#fff;}
+  .btn.s{height:34px;padding:0 14px;font-size:12.5px;}
+  .link{font-size:13.5px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:3px;}
+  .link:hover{color:var(--accent);border-bottom-color:var(--accent);}
+
+  /* ── 首屏：一件事，一句主张 ── */
+  .hero{position:relative;padding:104px 0 76px;overflow:hidden;color:var(--deepInk);
+    background:radial-gradient(900px 420px at 82% -12%,rgba(18,87,216,.42),rgba(18,87,216,0) 68%),
+      radial-gradient(700px 380px at 8% 110%,rgba(18,87,216,.16),rgba(18,87,216,0) 70%),
+      linear-gradient(180deg,#0b1526 0%,#0a1220 58%,#080f1b 100%);}
+  .hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(120% 90% at 50% 0,#000 30%,transparent 82%);
+    -webkit-mask-image:radial-gradient(120% 90% at 50% 0,#000 30%,transparent 82%);}
+  .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.14);}
+  .hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:80px;align-items:start;}
+  .hero .eyebrow{color:#79a8ff;}
+  .hero h1{color:#ffffff;font-size:clamp(34px,4.5vw,60px);}
+  .hero .lead{color:#a9bdd3;}
+  .hero .meta{color:#8aa0b8;}
+  .hero .meta b{color:#ffffff;}
+  .hero .btn{background:transparent;border-color:rgba(255,255,255,.26);color:#e9f1fa;}
+  .hero .btn:hover{border-color:#ffffff;background:rgba(255,255,255,.07);color:#fff;}
+  .hero .btn.p{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .hero .btn.p:hover{background:#1b63e8;border-color:#1b63e8;}
+  .hero .link{color:#a4b8cd;border-bottom-color:rgba(255,255,255,.22);}
+  .hero .link:hover{color:#fff;border-bottom-color:#fff;}
+  .hero .idx{border-top-color:rgba(255,255,255,.16);}
+  .hero .idx a{color:#a1b5cb;border-bottom-color:rgba(255,255,255,.09);}
+  .hero .idx a:hover{color:#fff;}
+  .hero .idx a i{color:#6d84a0;}
+  .hero .idx a:hover i{color:#79a8ff;}
+  .eyebrow{font-size:10px;letter-spacing:2.8px;color:var(--accent);font-family:Consolas,monospace;}
+  .hero h1{margin-top:18px;font-size:clamp(34px,4.2vw,56px);line-height:1.16;letter-spacing:.2px;}
+  .hero .lead{margin-top:20px;font-size:15.5px;line-height:2;color:#a9bdd3;max-width:520px;}
+  .hero .acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .hero .say{margin-top:14px;font-size:16px;line-height:1.9;color:#dbe7f5;max-width:548px;}
+  .hero .say b{font-weight:600;color:#fff;box-shadow:inset 0 -1px 0 rgba(63,182,232,.50);}
+  .hero .trust{margin-top:13px;font-size:11px;line-height:1.7;color:#7f93a9;letter-spacing:.2px;}
+  .hero .meta{margin-top:24px;display:flex;gap:22px;flex-wrap:wrap;font-size:11.5px;color:#8aa0b8;}
+  .hero .meta b{color:#ffffff;font-size:12px;margin-right:5px;}
+  .hero .idx a i{color:#8299b2;}
+  .idx{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px;max-width:560px;}
+  .idx a{display:flex;align-items:baseline;gap:11px;padding:8px 0;border-bottom:1px solid var(--line2);
+    font-size:12.5px;color:var(--ink2);transition:color .18s;}
+  .idx a:hover{color:var(--accent);}
+  .idx a i{font-style:normal;font-family:Consolas,monospace;font-size:10px;letter-spacing:1.2px;color:var(--dim);}
+  .idx a:hover i{color:var(--accent);}
+
+  /* ── 点位图：全站唯一的图形语言（点阵 + 扫描线） ── */
+
+
+  /* ── 图片位：三维渲染示意（非现场照片） ── */
+  .hero-shot{margin:0;}
+  picture{display:block;}
+  .hero-shot img{display:block;width:100%;height:auto;border-radius:12px;
+    border:1px solid rgba(255,255,255,.16);box-shadow:0 44px 96px -54px rgba(0,0,0,.95);}
+  .hero-shot figcaption{margin-top:13px;font-size:10.5px;line-height:1.85;color:#8299b2;}
+  .plate{margin:0;}
+  .plate img{display:block;width:100%;height:auto;border:1px solid var(--line);
+    border-radius:12px;background:#fff;}
+  .plate figcaption{margin-top:12px;font-size:10.5px;line-height:1.85;color:var(--dim);}
+  .plate figcaption b{color:var(--ink2);font-weight:400;}
+  .flowfigs{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:start;margin-top:36px;}
+  #flow .boards figcaption{color:var(--dim);}
+  #flow .boards figcaption b{color:var(--ink2);}
+  #flow .turn span{color:var(--ink2);}
+  @media (max-width:900px){ .flowfigs{grid-template-columns:1fr;gap:30px;} }
+
+  /* ── 图位与说明并排 ── */
+  .panels{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;margin-top:40px;}
+  .stackgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:start;margin-top:38px;}
+  .panel-side .q{margin:0;}
+  .marks{margin:22px 0 0;padding:0;list-style:none;}
+  .marks li{padding:11px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.75;color:var(--ink2);}
+  .marks li b{display:inline-block;min-width:76px;font-weight:500;color:var(--ink);}
+  @media (max-width:900px){
+    .panels,.stackgrid{grid-template-columns:1fr;gap:30px;}
+    .panels .plate{max-width:100%!important;}
+  }
+
+  /* ── 数字带：一行，白底，细线分隔 ── */
+  .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .band .row{display:grid;grid-template-columns:repeat(4,1fr);}
+  .band .cell{padding:28px 0 28px 36px;}
+  .band .cell:nth-child(4n+1){border-left:none;padding-left:0;}
+  .band .cell:nth-child(n+5){border-top:1px solid var(--line2);}
+  .log{display:grid;grid-template-columns:1.55fr 1fr;gap:64px;align-items:start;}
+  .loglist{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);}
+  .loglist li{display:grid;grid-template-columns:94px 1fr auto;gap:18px;align-items:baseline;
+    padding:15px 0;border-bottom:1px solid var(--line2);}
+  .loglist .d{font-family:Consolas,"SFMono-Regular",monospace;font-size:12px;color:#8b98aa;letter-spacing:.4px;}
+  .loglist .t{font-size:14.5px;line-height:1.65;color:var(--ink);}
+  .loglist .g{font-family:Consolas,"SFMono-Regular",monospace;font-size:10.5px;color:#7b8899;
+    border:1px solid var(--line);border-radius:4px;padding:2px 7px;white-space:nowrap;}
+  /* ── 留资卡：3 个字段，生成一条仓库需求 ── */
+  .ask{margin:0 0 26px;padding:20px 20px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);}
+  .ask h4{margin:0 0 6px;font-size:13.5px;font-weight:600;color:#ffffff;letter-spacing:.3px;}
+  .ask p{font-size:12px;line-height:1.8;color:#a9bdd3;max-width:44ch;}
+  .ask form{margin-top:14px;display:grid;gap:9px;}
+  .ask input{width:100%;height:36px;padding:0 11px;font:inherit;font-size:12.5px;color:#e8f0fa;
+    background:#0b1420;border:1px solid rgba(255,255,255,.22);border-radius:8px;}
+  .ask input::placeholder{color:#74869b;}
+  .ask input:focus{outline:2px solid #7db3ff;outline-offset:2px;border-color:var(--accent);}
+  .ask .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .ask .send{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:4px;}
+  .ask .send .btn{cursor:pointer;font:inherit;}
+  .ask .tip{font-size:11px;color:#8299b2;line-height:1.7;}
+  .ask .tip.ok,.ask .tip.bad{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-family:var(--mono,ui-monospace,Menlo,monospace)}
+  .ask .tip.ok::before,.ask .tip.bad::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .ask .tip.ok{color:#7fe0b0}
+  .ask .tip.bad{color:#ffb4a8}
+  .ask input[aria-invalid="true"]{border-color:#ff8a7a;background:#160e12;}
+  .ask .send2{display:flex;gap:9px;flex-wrap:wrap;margin-top:2px;}
+  .ask .send2[hidden]{display:none;}
+  .ask .send2 .btn{cursor:pointer;font:inherit;}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  @media (min-width:901px){ #faq .rows{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .ask .row2{grid-template-columns:1fr;} }
+  .contact{border-left:1px solid var(--line);padding-left:34px;}
+  .contact h3{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.6px;color:var(--ink);}
+  .contact dl{margin:0;display:grid;grid-template-columns:76px 1fr;row-gap:12px;column-gap:14px;font-size:13px;}
+  .contact dt{color:#8b98aa;font-size:12px;}
+  .contact dd{margin:0;color:var(--ink2);line-height:1.55;}
+  .contact a{color:var(--accent);text-decoration:none;}
+  .contact a:hover{text-decoration:underline;}
+  @media (max-width:860px){
+    .log{grid-template-columns:1fr;gap:34px;}
+    .contact{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:24px;}
+    .loglist li{grid-template-columns:80px 1fr;gap:12px;}
+    .loglist .g{display:none;}
+  }
+
+  .band .cell{padding:28px 0;padding-left:36px;border-left:1px solid var(--line2);}
+  .band .cell:first-child{border-left:none;padding-left:0;}
+  .band b{display:block;font-size:38px;font-weight:600;letter-spacing:-1px;line-height:1.1;}
+  .band b i{font-style:normal;font-size:11px;color:var(--dim);margin-left:6px;letter-spacing:.6px;font-weight:400;}
+  .band p{margin-top:8px;font-size:11px;color:var(--dim);}
+
+  /* ── 通用节：一条横线 + 一条编号，标题只在一处 ── */
+  .sec{padding:104px 0;border-bottom:1px solid var(--line2);}
+  .sec-head{display:block;padding-top:22px;border-top:1px solid var(--ink);
+    margin-bottom:42px;}
+  .sec-no{display:inline-block;font-size:10px;letter-spacing:1.8px;color:var(--dim);font-family:Consolas,monospace;margin-bottom:9px;padding:2px 0 2px 9px;border-left:3px solid var(--accent);}
+  .sec-head h2{font-size:30px;line-height:1.35;letter-spacing:.2px;}
+  .sec-head .hint{display:none;}
+  .print-only{display:none;}      /* 只给纸面看的段落：屏幕上不出现 */
+  .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:760px;}
+  .note{font-size:11.5px;line-height:1.9;color:var(--dim);}
+  .dl-state.ok{color:#7fe0b0;font-weight:600}
+  .dl-state.warn{color:#ffb4a8;font-weight:600}
+  .note a{text-decoration:underline;text-underline-offset:2px;}
+  .q{border-left:1px solid var(--accent);padding:2px 0 2px 22px;font-size:17.5px;line-height:1.8;color:var(--ink);max-width:900px;}
+
+  /* ── 01 缺口：统一成卡片 ── */
+  .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);border:none;}
+  .grow{display:block;border:1px solid var(--line);border-radius:var(--r-card);padding:28px 26px 30px;background:#fff;}
+  .grow .tag{font-size:9.5px;letter-spacing:2px;color:var(--dim);font-family:Consolas,monospace;}
+  .grow b{display:block;margin:14px 0 10px;font-size:17px;letter-spacing:.4px;}
+  .grow p{font-size:13.5px;line-height:1.95;color:var(--ink2);}
+
+  /* ── 02 做／不做：一张卡，两个栏 ── */
+  .dodont{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;}
+  .dodont .col{padding:30px 32px 32px;background:#fff;}
+  .dodont .col + .col{border-left:1px solid var(--line);}
+  .dodont .col h3{font-size:10px;letter-spacing:2px;font-family:Consolas,monospace;margin-bottom:18px;}
+  .dodont .col h3.y{color:var(--accent);}
+  .dodont .col h3.n{color:var(--dim);}
+  .dodont ul{margin:0;padding:0;list-style:none;}
+  .dodont li{font-size:13.5px;line-height:1.95;color:var(--ink2);padding:11px 0;border-bottom:1px solid var(--line2);}
+  .dodont li:last-child{border-bottom:none;padding-bottom:0;}
+  .dodont li b{color:var(--ink);font-weight:600;}
+
+  /* ── 03 演示：全站唯一允许的阴影 ── */
+  .demo-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .state{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--dim);letter-spacing:.4px;margin-right:auto;}
+  .state s{width:5px;height:5px;border-radius:50%;background:#c9a15a;text-decoration:none;transition:.2s;}
+  .state.on s{background:var(--ok);box-shadow:0 0 0 3px rgba(15,122,86,.12);}
+  .state.on{color:var(--ok);}
+  .stage{position:relative;border:1px solid var(--line);background:#0a1018;padding:8px;border-radius:var(--r-stage);
+    box-shadow:var(--sh-stage);}
+  .stage .topline{display:flex;justify-content:space-between;align-items:center;
+    padding:0 6px 8px;font-size:9px;letter-spacing:1.4px;color:#8fa4bb;}
+  .frame{position:relative;width:100%;aspect-ratio:16/9;background:#05080f;overflow:hidden;border-radius:8px;}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
+  .fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    text-align:center;padding:26px;background:#0a1018;color:#dfe9f4;z-index:3;}
+  .frame.bad .fallback{display:flex;}
+  .fallback b{font-size:15px;}
+  .fallback p{font-size:11.5px;line-height:1.9;color:#9db2c8;max-width:520px;}
+  .stage-foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-top:16px;}
+  .stage-foot .note{max-width:560px;}
+
+  /* ── 04 六步：一条带子，不画框 ── */
+  .steps{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);}
+  .step{padding:22px 18px 4px 0;border-right:1px solid var(--line2);}
+  .step:last-child{border-right:none;}
+  .step em{font-style:normal;font-size:9.5px;letter-spacing:1.6px;color:var(--accent);font-family:Consolas,monospace;}
+  .step b{display:block;margin:12px 0 8px;font-size:13.5px;}
+  .step p{font-size:11.5px;line-height:1.85;color:var(--dim);}
+
+  /* ── 05 参数 / 09 取与不取：同一套表 ── */
+  .spec,.take{width:100%;border-collapse:collapse;}
+  .spec th,.take th{font-size:9.5px;letter-spacing:1.6px;color:var(--dim);text-align:left;font-weight:400;
+    padding:0 14px 12px;border-bottom:1px solid var(--ink);font-family:Consolas,monospace;}
+  .spec td,.take td{font-size:13px;line-height:1.8;padding:16px 14px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2);}
+  .spec td.k{color:var(--ink);font-weight:600;width:19%;}
+  .spec td.v{width:37%;font-family:Consolas,"Microsoft YaHei",monospace;color:var(--ink);font-size:12.5px;}
+  .spec td.s{width:44%;font-size:11.5px;color:var(--dim);}
+  .take td.w{width:15%;color:var(--ink);font-weight:600;}
+  .take td.a{width:44%;}
+  .take td.b{width:41%;color:var(--dim);}
+  .take td{padding:18px 14px;}
+
+  /* ── 06 五层：细线行 ── */
+  .layers{border-top:1px solid var(--ink);}
+  .layer{display:grid;grid-template-columns:160px 1fr;gap:32px;padding:20px 0;border-bottom:1px solid var(--line2);}
+  .layer .k{font-size:13.5px;letter-spacing:.6px;}
+  .layer .k i{display:block;font-style:normal;font-size:8.5px;color:var(--dim);letter-spacing:1.8px;margin-top:6px;font-family:Consolas,monospace;}
+  .layer .v{font-size:13px;line-height:1.9;color:var(--ink2);}
+  .layer .v span{color:var(--accent);}
+
+  /* ── 07 载体 / 08 迁移：同一张卡 ── */
+  .res,.moves{display:grid;gap:var(--s2);}
+  .res{grid-template-columns:repeat(4,1fr);}
+  .moves{grid-template-columns:repeat(3,1fr);}
+  .res .c,.moves .m{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-card);padding:26px 24px 28px;background:#fff;}
+  .res b,.moves b{display:block;font-size:14.5px;}
+  .res i{display:block;font-style:normal;font-size:9px;color:var(--dim);letter-spacing:.4px;margin:8px 0 12px;font-family:Consolas,monospace;}
+  .res p,.moves p{font-size:12.5px;line-height:1.9;color:var(--ink2);}
+  .res a{display:inline-flex;font-size:12px;color:var(--accent);margin-top:16px;}
+  .moves .m em{font-style:normal;font-size:9.5px;letter-spacing:1.6px;color:var(--accent);font-family:Consolas,monospace;}
+  .moves .m b{margin:12px 0 8px;font-size:16px;}
+  .moves .m i{display:block;margin-top:auto;padding-top:12px;border-top:1px solid var(--line2);
+    font-style:normal;font-size:10px;color:var(--dim);letter-spacing:.4px;}
+
+  .refs{margin-top:40px;padding-top:24px;border-top:1px solid var(--line2);}
+  .refs .h{font-size:9.5px;letter-spacing:1.8px;color:var(--dim);margin-bottom:14px;font-family:Consolas,monospace;}
+  .refs .list{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line);}
+  .refs a{padding:16px 16px 18px;border-right:1px solid var(--line2);transition:background .18s;}
+  .refs a:last-child{border-right:none;}
+  .refs a:hover{background:var(--surface);}
+  .refs a b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:4px;}
+  .refs a span{font-size:9.5px;color:var(--dim);}
+  .refs a em{display:block;margin-top:10px;padding-top:9px;border-top:1px solid var(--line2);
+    font-style:normal;font-size:10.5px;line-height:1.75;color:var(--ink2);}
+
+  /* ── 10 边界：两张卡 ── */
+  .bound{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);}
+  .bound > div{border:1px solid var(--line);border-radius:var(--r-card);padding:26px 28px 28px;}
+  .bound h3{font-size:9.5px;letter-spacing:2px;margin-bottom:14px;font-family:Consolas,monospace;}
+  .bound h3.y{color:var(--ok);}
+  .bound h3.n{color:var(--dim);}
+  .bound ul{margin:0;padding:0;list-style:none;}
+  .bound li{font-size:12.5px;line-height:1.9;color:var(--ink2);padding:9px 0;border-bottom:1px solid var(--line2);}
+  .bound li:last-child{border-bottom:none;padding-bottom:0;}
+
+  /* ── 页脚 ── */
+  footer{border-top:1px solid var(--line);padding:52px 0 0;}
+  .foot{display:grid;grid-template-columns:1.15fr 1.85fr;gap:64px;}
+  .foot .l b{font-size:13px;letter-spacing:.6px;}
+  .foot .l .sub{display:block;font-family:Consolas,monospace;font-size:9px;letter-spacing:2.2px;
+    color:var(--dim);margin-top:6px;}
+  .foot .l p{margin-top:14px;font-size:10.5px;line-height:1.95;color:var(--dim);max-width:440px;}
+  .foot .l .sign{margin-top:18px;font-size:10.5px;line-height:2;color:var(--dim);}
+  .fc{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;}
+  .fc b{display:block;font-family:Consolas,monospace;font-size:9.5px;letter-spacing:1.6px;font-weight:400;
+    color:var(--dim);margin-bottom:10px;}
+  .fc a{display:block;font-size:12px;color:var(--ink2);padding:6px 0;transition:color .18s;}
+  .fc a:hover{color:var(--accent);}
+  /* 收尾：近况 + 页脚连成一块深色，页面不再以白纸结束 */
+  #log{background:linear-gradient(180deg,#0a1220,#0c1728 70%,#0a1220);border-top:none;border-bottom:none;color:var(--deepInk);}
+  #log .sec-head{border-top-color:rgba(255,255,255,.2);}
+  #log .sec-head h2,#log .sec-no{color:#e8f0fa;}
+  #log .sec-no{border-left-color:#4f8dff;color:#8fb0d6;}
+  #log .loglist{border-top-color:rgba(255,255,255,.16);}
+  #log .loglist li{border-bottom-color:rgba(255,255,255,.09);}
+  #log .loglist .d{color:#7590ad;}
+  #log .loglist .t{color:#dbe7f4;}
+  #log .loglist .g{color:#8fa8c2;border-color:rgba(255,255,255,.18);}
+  #log .contact{border-left-color:rgba(255,255,255,.14);}
+  #log .contact h3{color:#ffffff;}
+  #log .contact dt{color:#7590ad;}
+  #log .contact dd{color:#b9c9da;}
+  #log .contact a{color:#79a8ff;}
+  #log .note{color:#8299b2;}
+  body > footer{background:#0a1220;border-top:1px solid rgba(255,255,255,.14);color:#c9d8e7;}
+  body > footer .foot .l b{color:#ffffff;}
+  body > footer .foot .l .sub{color:#7d94ad;}
+  body > footer .foot .l p{color:#8ea5bd;}
+  body > footer .foot .l .sign{color:#8ea5bd;}
+  body > footer .fc b{color:#7d94ad;}
+  body > footer .fc a{color:#b6c8db;}
+  body > footer .fc a:hover{color:#ffffff;}
+  body > footer .foot-base{color:#7d94ad;border-top-color:rgba(255,255,255,.12);}
+
+  .foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;
+    padding:16px 0 26px;border-top:1px solid var(--line2);font-size:10.5px;color:var(--dim);}
+
+  .print-head{display:none;}
+
+  /* ── 版式节奏：两条浅色带，把长页切成段 ── */
+  .sec.alt{background:linear-gradient(180deg,#f6f8fd 0%,#ffffff 62%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .sec.alt .spec td,.sec.alt .take td{border-bottom-color:var(--line);}
+  .spec tbody tr,.take tbody tr{transition:background .16s;}
+  .spec tbody tr:hover,.take tbody tr:hover{background:rgba(18,87,216,.035);}
+
+  /* ── 排印细节：数字对齐、长句平衡 ── */
+  h1,h2{text-wrap:balance;}
+  .mono,td,.hero .meta b{font-variant-numeric:tabular-nums;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:26px;padding-top:18px;
+    border-top:1px solid var(--line2);font-size:11.5px;color:var(--ink2);}
+  .foot-links a{transition:color .18s;}
+  .foot-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+
+  /* ── 顶部读进度的细线：一条，随滚动增长 ── */
+  .prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:45;transform:scaleX(0);
+    transform-origin:0 50%;background:var(--accent);transition:transform .1s linear;}
+
+  /* ── 首屏入场：只播一次，不做循环动画 ── */
+  @media (prefers-reduced-motion: no-preference){
+    .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.hero .meta,.hero .boards{
+      opacity:0;transform:translateY(10px);animation:rise .62s cubic-bezier(.22,.61,.36,1) forwards;}
+    .hero h1{animation-delay:.06s}
+    .hero .lead{animation-delay:.13s}
+    .hero .acts{animation-delay:.19s}
+    .hero .meta{animation-delay:.25s}
+    .hero .boards{animation-delay:.10s}
+  }
+  @keyframes rise{to{opacity:1;transform:none;}}
+
+  /* ── 演示占位：页面打开时先不拉 1.5 MB ── */
+  .poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;text-align:center;background:#080e16;color:#e6eef7;padding:26px;transition:opacity .3s;z-index:2;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.055) 1px,transparent 1px);background-size:18px 18px;}
+  .poster .p-mark{width:34px;height:34px;border:1px solid rgba(255,255,255,.22);position:relative;margin-bottom:2px;}
+  .poster .p-mark::after{content:'';position:absolute;left:9px;top:9px;width:14px;height:14px;border:1px solid var(--accent);}
+  .poster h3{font-size:16px;letter-spacing:.5px;}
+  .poster p{font-size:11.5px;line-height:1.9;color:#93a6bd;}
+  .poster .btn{height:36px;padding:0 16px;font-size:12.5px;background:transparent;color:#dfe9f4;border-color:rgba(255,255,255,.28);}
+  .poster .btn:hover{border-color:#fff;color:#fff;}
+  .poster .btn.p{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .poster.gone{display:none;}
+
+  /* ── 首屏右侧：两张真实字段的卡，一张告警、一张记录 ── */
+  .boards{position:relative;margin:0;transform-origin:50% 60%;will-change:transform;}
+  .boards::before{content:'';position:absolute;left:-28px;right:-28px;top:-28px;height:210px;z-index:0;
+    background-image:radial-gradient(circle at 1px 1px,rgba(120,160,255,.28) 1px,transparent 1px);
+    background-size:18px 18px;pointer-events:none;}
+  .board{position:relative;z-index:1;background:#fff;border:1px solid var(--line);
+    border-radius:var(--r-card);padding:20px 22px;}
+  .board.back{margin-right:56px;background:var(--surface);}
+  .board .bh{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    font-family:Consolas,"SFMono-Regular",monospace;font-size:9.5px;letter-spacing:1.5px;color:var(--dim);}
+  .board .bh .lv{font-size:10.5px;letter-spacing:0;color:var(--amber);background:#fdf6ea;
+    border:1px solid #e8cf9f;padding:2px 8px;border-radius:4px;}
+  .board .bh .ok{font-size:10.5px;letter-spacing:0;color:var(--ok);}
+  .board h3{margin:12px 0 0;font-size:16px;line-height:1.55;letter-spacing:.4px;}
+  .board .bl{margin-top:14px;padding-top:13px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;
+    gap:6px 16px;font-size:11px;color:var(--dim);}
+  .board .bl span{position:relative;padding-left:9px;}
+  .board .bl span::before{content:'';position:absolute;left:0;top:6px;width:3px;height:3px;background:#c3cddb;}
+  .turn{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-left:34px;padding:12px 0;}
+  .turn s{width:1px;height:34px;background:linear-gradient(180deg,var(--line),var(--accent));text-decoration:none;}
+  .turn span{font-size:10px;letter-spacing:.8px;color:#9db2c8;}
+  .board.front{margin-left:56px;box-shadow:var(--sh-stage);}
+  .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:16px;}
+  .mgrid i{height:22px;border:1px solid var(--line2);background:#fcfdff;}
+  .mgcap{margin-top:12px;font-size:10.5px;line-height:1.8;color:var(--dim);}
+  .mgrid i.hit{border-color:#e0be86;background:#fdf6ea;}
+
+  /* 载入期的不确定进度线：只说在动，不报百分比 */
+  .loadbar{position:relative;height:2px;margin:0 6px 8px;background:rgba(255,255,255,.18);
+    overflow:hidden;border-radius:1px;transition:opacity .4s;}
+  .loadbar i{position:absolute;top:0;left:0;width:34%;height:100%;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    animation:sweep 1.5s ease-in-out infinite;}
+  @keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
+  .stage.loaded .loadbar{opacity:0;}
+  @media (prefers-reduced-motion: reduce){
+    .loadbar i{animation:none;width:100%;background:rgba(18,87,216,.55)}
+  }
+  .boards figcaption{margin-top:18px;font-size:10.5px;line-height:1.85;color:#8ba0b8;}
+  .boards figcaption b{color:#c6d6e6;font-weight:400;}
+
+  @media (max-width:1080px){
+    .hero .grid{grid-template-columns:1fr;gap:44px;}
+    .hero{padding:64px 0 48px;}
+    .band .row{grid-template-columns:1fr 1fr;}
+    .band .cell:nth-child(odd){border-left:none;padding-left:0;}
+    .rows{grid-template-columns:1fr;}
+    .dodont{grid-template-columns:1fr;}
+    .dodont .col + .col{border-left:none;border-top:1px solid var(--line);}
+    .steps{grid-template-columns:repeat(3,1fr);}
+    .step:nth-child(3n){border-right:none;}
+    .res{grid-template-columns:1fr 1fr;}
+    .moves{grid-template-columns:1fr;}
+    .moves .m p{min-height:0;}
+    .refs .list{grid-template-columns:1fr 1fr;}
+    .bound{grid-template-columns:1fr;}
+    .layer{grid-template-columns:1fr;gap:10px;}
+  }
+  /* 641–900：紧凑桌面档。导航留着、表格还是表，只是间距收紧 */
+  @media (max-width:900px){
+    .wrap{padding:0 26px;}
+    .nav{height:68px;gap:16px;}
+    .nav nav{gap:16px;margin-left:0;}
+    .nav nav a{font-size:12.5px;}
+    .nav .right{gap:12px;}
+    .nav .right .clock{display:none;}
+    .nav .right .btn{height:36px;padding:0 14px;font-size:12.5px;}
+    .brand i{display:none;}
+    .brand b{font-size:13px;}
+    .hero{padding:72px 0 56px;}
+    .hero h1{font-size:clamp(30px,4.6vw,46px);}
+    .sec{padding:86px 0;}
+    .lens canvas{height:clamp(180px,22vw,240px);}
+  }
+  @media (max-width:640px){
+    body{font-size:14.5px;}
+    .wrap{padding:0 22px;}
+    .nav nav{display:none;}
+    .nav{height:64px;gap:14px;}
+    .brand i{display:none;}
+    .nav .right{gap:10px;}
+    .nav .right .clock{display:none;}
+    .nav .right .btn{height:34px;padding:0 12px;font-size:12px;}
+    .foot{grid-template-columns:1fr;gap:34px;}
+    .fc{grid-template-columns:1fr 1fr;gap:0 22px;}
+    .foot-base{margin-top:28px;}
+    .boards::before{left:0;right:0;}
+    .hero h1{font-size:30px;}
+    /* 抬头那行在窄屏只占一行，别把 VERIFY 掉到第二行 */
+    .eyebrow{font-size:8px;letter-spacing:1.1px;white-space:nowrap;}
+    .hero .acts{gap:8px;}
+    .idx{grid-template-columns:1fr 1fr;gap:0 20px;max-width:none;}
+    .hero .acts .btn{font-size:12px;padding:0 12px;height:38px;}
+    .hero .acts .btn,.hero .acts .link{width:auto;}
+    .band b{font-size:30px;}
+    .sec{padding:64px 0;}
+    .sec-head{gap:14px;margin-bottom:28px;}
+    .sec-head h2{font-size:22px;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .step:nth-child(3n){border-right:1px solid var(--line2);}
+    .step:nth-child(2n){border-right:none;}
+    .res{grid-template-columns:1fr;}
+    .refs .list{grid-template-columns:1fr;}
+    /* 表格在窄屏改成一行一卡：指标在上、来源在下 */
+    .spec thead,.take thead{display:none;}
+    .spec tr,.take tr{display:block;padding:16px 0;border-bottom:1px solid var(--line2);}
+    .spec td,.take td{display:block;width:auto!important;border:none;padding:0;}
+    .spec td.k,.take td.w{font-size:11px;color:var(--dim);font-weight:400;margin-bottom:4px;}
+    .spec td.v,.take td.a{font-size:13.5px;margin-bottom:6px;}
+    .spec td.s,.take td.b{font-size:11px;}
+    .take td.b:before{content:'不取 · ';color:var(--dim);}
+    /* 占位在小屏只留标题与按钮，别把按钮挤出画框 */
+    .poster .p-mark,.poster p{display:none;}
+    .poster h3{font-size:14px;}
+    .poster{padding:14px;}
+    .board.back{margin-right:22px;}
+    .board.front{margin-left:22px;}
+    .board{padding:16px 16px;}
+    .board h3{font-size:14.5px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+    .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.hero .meta,.boards{opacity:1!important;transform:none!important;}
+  }
+
+  .lens{position:relative;background:#fcfdff;border-bottom:1px solid var(--line);overflow:hidden;}
+  .lens canvas{display:block;width:100%;height:clamp(200px,26vw,320px);}
+  .lens .cap{position:absolute;left:0;right:0;bottom:0;pointer-events:none;}
+  .lens .cap .row{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:0 0 14px;}
+  .lens .cap p{margin:0;font-size:12.5px;line-height:1.5;color:#5d6d82;max-width:52ch;
+    text-shadow:0 1px 0 #fcfdff,0 0 12px #fcfdff;}
+  .lens .cap .k{font-family:Consolas,"SFMono-Regular",monospace;font-size:10.5px;letter-spacing:.9px;
+    text-transform:uppercase;color:#8d9aab;white-space:nowrap;}
+  @media (max-width:640px){ .lens .cap .k{display:none;} .lens .cap p{font-size:11.5px;} }
+
+  @media print{
+    @page{size:A4 portrait;margin:16mm 14mm;}
+    html,body{background:#fff;}
+    .hero{background:#fff!important;color:#0c1626!important;padding:0 0 6mm!important;overflow:visible;}
+    .hero::before,.hero::after{display:none!important;}
+    .hero h1{color:#0c1626!important;}
+    .hero .lead{color:#333!important;}
+    body > footer{background:#fff!important;color:#0c1626!important;border-top:1px solid #ddd!important;}
+    body > footer .foot .l b,body > footer .foot .l p,body > footer .foot .l .sign,
+    body > footer .fc a,body > footer .foot-base{color:#0c1626!important;}
+    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens,#log,.plate,.flowfigs,.hero-shot{display:none!important;}
+    .wrap{max-width:none;padding:0;}
+    .hero{padding:0 0 6mm;}
+    .hero .grid{grid-template-columns:1fr;}
+    .hero h1{font-size:20pt;margin-top:4mm;}
+    .hero .lead{font-size:10pt;line-height:1.7;max-width:none;}
+    .hero .acts,.hero .meta,.boards,.band{display:none;}
+    .sec{padding:6mm 0 0;border-bottom:none;}
+    .sec-head{padding-top:0;border-top:none;margin-bottom:4mm;}
+    .sec-head h2{font-size:14pt;}
+    .grow,.dodont,.moves .m,.res .c,.bound > div{border:none;padding:0;border-radius:0;}
+    .rows,.moves,.res,.steps,.dodont,.bound{page-break-inside:avoid;}
+    .grow{border-top:.4pt solid #bbb;padding-top:3mm;}
+    .grow p,.lede,.q,.dodont li,.layer .v,.res p,.moves p,.bound li{font-size:9pt;line-height:1.7;}
+    .q{font-size:11pt;}
+    .take th,.spec th,.take td,.spec td{font-size:8pt;padding:2mm;}
+    .sec.alt{background:#fff;border-color:#fff;}
+    .prog,.poster,.fc,.foot-base,.loadbar{display:none!important;}
+    .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.hero .meta,.hero .boards{opacity:1!important;transform:none!important;}
+    *{box-shadow:none!important;animation:none!important;}
+
+    body.print-spec .hero,body.print-spec .band,
+    body.print-spec #gaps,body.print-spec #role,body.print-spec #demo,
+    body.print-spec #flow,body.print-spec #stack,body.print-spec #res,
+    body.print-spec #move,body.print-spec #take,body.print-spec #bound{display:none!important;}
+    body.print-spec #spec{padding:0;}
+    body.print-spec .print-head{display:block;}
+    body.print-spec .sec-head,body.print-spec footer{display:none!important;}
+    .print-head{margin-bottom:6mm;padding-bottom:4mm;border-bottom:1pt solid #000;}
+    .print-head .k{font-family:Consolas,monospace;font-size:7.5pt;letter-spacing:1.5pt;color:#666;}
+    .print-head b{display:block;font-size:16pt;margin:2mm 0 1.5mm;}
+    .print-head p{font-size:8pt;color:#555;}
+
+    /* A4 正文宽 ≈182mm ≈ 688px，会命中上面的 ≤720px 窄屏规则；
+       打印里把表格与栅格显式恢复成桌面形态，否则表格会被拆成竖排卡片。 */
+    .spec thead,.take thead{display:table-header-group;}
+    .spec tr,.take tr{display:table-row;padding:0;border-bottom:none;}
+    .spec td,.take td{display:table-cell;width:auto!important;margin:0;border:none;
+      border-bottom:.4pt solid #ddd;padding:1.8mm 2mm;vertical-align:top;}
+    .spec td.k{width:20%;} .spec td.v{width:36%;} .spec td.s{width:44%;}
+    .spec td.k,.spec td.v,.spec td.s,.take td.w,.take td.a,.take td.b{font-size:8pt;font-weight:400;color:#333;}
+    .spec td.k,.take td.w{font-weight:700;color:#000;}
+    .spec td.v{font-family:Consolas,"Microsoft YaHei",monospace;color:#000;}
+    .spec td.s,.take td.b{color:#555;}
+    .take td.b:before{content:none;}
+    .spec thead th,.take thead th{color:#777;font-weight:400;border-bottom:.8pt solid #999;}
+
+    .steps{grid-template-columns:1fr 1fr;}
+    .step{border:none;border-top:.4pt solid #ccc;padding:3mm 0 0;}
+    .res{grid-template-columns:1fr 1fr;gap:4mm;}
+    .refs .list{grid-template-columns:1fr;}
+    .sec-head{page-break-after:avoid;break-after:avoid;}
+
+    /* 参数表整块不跨页；专印视图只留它，自然占满一页 A4 */
+    .spec,.take{page-break-inside:avoid;break-inside:avoid;}
+
+    /* 别把节标题落在页脚、把正文甩到下一页 */
+    .dodont,.steps,.layer,.take,.spec{page-break-before:avoid;break-before:avoid;}
+    .sec-head{page-break-inside:avoid;break-inside:avoid;}
+    #demo{page-break-inside:avoid;break-inside:avoid;}
+    #demo .print-only{display:block;font-size:9pt;line-height:1.75;color:#555;max-width:none;margin:0;}
+    /* 表格行不跨页切断 */
+    .spec tr,.take tr{page-break-inside:avoid;break-inside:avoid;}
+    /* 末页收紧，署名不要被切到下一页 */
+    #take td{padding:1.3mm 2mm;}
+    #bound{padding-bottom:0;}
+    .bound li{padding:1.6mm 0;}
+    footer{page-break-inside:avoid;break-inside:avoid;margin-top:5mm;padding-top:4mm;}
+    /* 末节与署名同页收尾，不单留一行署名页 */
+    #bound{page-break-before:always;break-before:page;}
+    /* 纸面不印输入框：联系卡只留标题与说明 */
+    .ask form,.ask .send,.ask .tip{display:none;}
+    /* 常问只在线上：纸面仍是八页 */
+    #faq{display:none;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#gaps">跳到正文</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <div class="mark"></div>
+      <div><b>数智植物工厂</b><i>PLANT FACTORY INSPECTION</i></div>
+    </a>
+    <nav>
+      <a href="#gaps">方案</a>
+      <a href="#demo">演示</a>
+      <a href="#spec">参数</a>
+      <a href="#res">资料</a>
+      <a href="#move">迁移</a>
+      <a href="#log">近况</a>
+    </nav>
+    <div class="right">
+      <span class="clock mono" id="nav-clock">--:--</span>
+      <a class="btn p" href="#demo">进入在线演示</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow">高架叶菜 · FIXED MONITORING ＋ MOBILE VERIFY</div>
+        <h1>告警之后，有人到点。</h1>
+        <p class="say">95 ㎡ 高架叶菜棚：<b>15 个固定点位</b>盯常态，<b>1 台巡检车</b>在告警后到点拍照留证，<b>6 步</b>落成可核对的记录。</p>
+        <p class="lead">固定监测一直看，但守不住层间与层内远端。移动巡检补的就是这一眼：按派单到点、拍照留底、写成可核对的记录；处置仍由人决定。</p>
+        <div class="acts">
+          <a class="btn p" href="#demo">进入在线演示 ↓</a>
+          <a class="btn" href="#contact">要方案 / 约参观 →</a>
+          <a class="btn" href="slides.html" target="_blank" rel="noopener">看十页 PPT ↗</a>
+          <a class="link" href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip">下载离线包 · 396 KB</a>
+        </div>
+        <p class="trust">参数逐条标出处 · 断网可演示 · 单文件，无第三方统计与追踪</p>
+        <div class="meta">
+          <span><b>15</b> 固定点位</span><span><b>1</b> 台移动车</span><span><b>6</b> 步闭环</span><span><b>0</b> 外部依赖</span>
+        </div>
+        <nav class="idx" aria-label="本页十一节">
+          <a href="#gaps"><i>01</i><span>三个缺口</span></a>
+          <a href="#role"><i>02</i><span>做与不做</span></a>
+          <a href="#demo"><i>03</i><span>在线演示</span></a>
+          <a href="#flow"><i>04</i><span>六步闭环</span></a>
+          <a href="#spec"><i>05</i><span>参数与出处</span></a>
+          <a href="#stack"><i>06</i><span>五层底座</span></a>
+          <a href="#res"><i>07</i><span>四个载体</span></a>
+          <a href="#move"><i>08</i><span>怎么搬</span></a>
+          <a href="#take"><i>09</i><span>取与不取</span></a>
+          <a href="#bound"><i>10</i><span>边界</span></a>
+          <a href="#faq"><i>11</i><span>常问</span></a>
+        </nav>
+      </div>
+      <figure class="hero-shot">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/hero-hall-640.webp 640w, assets/opt/hero-hall-1120.webp 1120w, assets/opt/hero-hall.webp 1800w" sizes="(max-width: 760px) 100vw, 520px"/>
+          <img src="assets/opt/hero-hall.jpg" srcset="assets/opt/hero-hall-640.jpg 640w, assets/opt/hero-hall-1120.jpg 1120w, assets/opt/hero-hall.jpg 1800w" sizes="(max-width: 760px) 100vw, 520px" alt="高架叶菜种植架与移动巡检车的三维渲染示意，不是现场照片" width="1800" height="1013" fetchpriority="high" decoding="async"/>
+        </picture>
+        <figcaption><b>三维渲染示意，不是现场照片。</b>多层架体、通道里的巡检车、第 2 层第 4 格的琥珀提示，对应下方 09 号位的讲法。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap row">
+      <div class="cell"><b>15<i>个</i></b><p>固定监测点位，3 行 5 列</p></div>
+      <div class="cell"><b>1<i>台</i></b><p>移动巡检车，共享给全部点位</p></div>
+      <div class="cell"><b>6<i>步</i></b><p>从告警派单到人工确认</p></div>
+      <div class="cell"><b>0<i>项</i></b><p>外部依赖，渲染库整段内嵌</p></div>
+      <div class="cell"><b>95<i>㎡</i></b><p>数字农业创新实训中心面积</p></div>
+      <div class="cell"><b>132<i>万</i></b><p>实训中心投入，2026.03 建成</p></div>
+      <div class="cell"><b>4<i>个</i></b><p>可用载体：官网页 / 演示 / 汇报 / 离线包</p></div>
+      <div class="cell"><b>8<i>页</i></b><p>整站打印版面，Ctrl+P 直接出纸</p></div>
+    </div>
+  </div>
+
+
+  <section class="lens" id="lens" aria-label="空间示意">
+    <canvas id="lenscv" aria-hidden="true"></canvas>
+    <div class="wrap cap">
+      <div class="row">
+        <p><b>三层架位，景深由远近决定。</b>这一段是程序按透视画出来的走廊，鼠标在页面上移动会改变视点；没有一张位图，也没有接摄像头。</p>
+        <span class="k">Canvas 2D · 3 layers · 0 bitmap</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gaps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2>固定侧补不上的三个缺口</h2>
+        <span class="hint">不是替代固定监测<br/>是补它补不到的那一段</span>
+      </div>
+      <div class="rows">
+        <div class="grow">
+          <div class="tag">POINT</div>
+          <b>点位盲区</b>
+          <p>传感器按点位安装，多层架体之间、层内远端覆盖不到。环境数据代表的是「棚里的均值」，代表不了这一株、这一层。</p>
+        </div>
+        <div class="grow">
+          <div class="tag">CONFIRM</div>
+          <b>确认盲区</b>
+          <p>阈值告警只给「数值异常」，误报、探头故障与真实异常混在一起。告警之后，仍然要有人走到架位前用肉眼确认。</p>
+        </div>
+        <div class="grow">
+          <div class="tag">TIME</div>
+          <b>时间盲区</b>
+          <p>人工巡检一天次数有限，夜间与无人时段发现滞后；固定摄像头视角不能移动，对可疑植株做不了近距离特写。</p>
+        </div>
+      </div>
+      <div class="panels">
+        <figure class="plate" style="margin:0">
+          <picture>
+            <source type="image/webp" srcset="assets/opt/coverage-gap-480.webp 480w, assets/opt/coverage-gap-640.webp 640w, assets/opt/coverage-gap-960.webp 960w, assets/opt/coverage-gap.webp 1536w" sizes="(max-width: 760px) 100vw, 520px"/>
+            <img src="assets/opt/coverage-gap.jpg" srcset="assets/opt/coverage-gap-480.jpg 480w, assets/opt/coverage-gap-640.jpg 640w, assets/opt/coverage-gap-960.jpg 960w, assets/opt/coverage-gap.jpg 1536w" sizes="(max-width: 760px) 100vw, 520px" alt="固定摄像头视锥在层间的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
+          </picture>
+          <figcaption><b>覆盖示意，不是现场照片。</b>架顶固定机位各自往下打一束视锥，蓝色之外就是没有数据的地方。</figcaption>
+        </figure>
+        <div class="panel-side">
+          <p class="q">一台移动车共享给全部固定点位，比每个架位加装一套固定摄像头便宜得多。</p>
+          <ul class="marks">
+            <li><b>架顶机位</b>每层一束视锥，垂直向下</li>
+            <li><b>层间空白</b>两层板之间没有镜头，只有传感器</li>
+            <li><b>层内远端</b>一束光锥打不到架子的最里面</li>
+            <li><b>点位扩容</b>3 → 15 个点位，移动端仍是那一台车</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="role">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2>这台车做什么，不做什么</h2>
+        <span class="hint">边界写在产品定义里<br/>不靠讲的时候补充</span>
+      </div>
+      <p class="lede" style="margin-bottom:30px">它不接管设备，也不替人判断。它只把「有人得走过去」这一件事变成可派、可留证、可复盘的动作。</p>
+      <div class="dodont">
+        <div class="col">
+          <h3 class="y">做</h3>
+          <ul>
+            <li><b>到点</b>：按告警点位与优先级排路，先近后远，一条单跑完多个架位。</li>
+            <li><b>拍照</b>：车停稳后拍近距画面，与固定摄像头同一时刻的画面并排留底。</li>
+            <li><b>记录</b>：把点位、时间、画面、判断口径写成一条结构化记录，不靠事后回忆。</li>
+            <li><b>复核</b>：标记疑似误报，交给人确认；确认结果回写到同一条记录里。</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3 class="n">不做</h3>
+          <ul>
+            <li><b>不控设备</b>：不开阀、不调光、不改设定值，执行机构仍归原有 PLC 与场景联动。</li>
+            <li><b>不替代人</b>：判「是不是真异常」这一步始终由值班人员拍板。</li>
+            <li><b>不接管平台</b>：不迁走原有平台的数据与账号，只读它已经给出的告警。</li>
+            <li><b>不承诺无人</b>：夜间与无人时段的自动巡检属于下一步，当前版本还是人工派单。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2>在线演示</h2>
+        <span class="hint">这一块是页面本身<br/>不是视频，也不是截图</span>
+      </div>
+      <p class="print-only">这一节是可直接操作的三维巡检页面，纸面不复现其画面。要现场演示，打开 medianigray.github.io/plant-factory-inspection-demo/index.html 即可（单文件，离线包同源）。</p>
+      <div class="demo-tools">
+        <div class="state" id="state"><s></s><span id="state-txt">演示未载入 · 打开本页后自动载入</span></div>
+        <a class="btn s" href="index.html" target="_blank" rel="noopener" style="margin-left:auto">全屏演示 ↗</a>
+        <a class="btn s" href="index.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        <button class="btn s" id="reload" type="button">重新载入</button>
+      </div>
+      <div class="stage">
+        <div class="topline"><span class="mono">INSPECTION VIEW · 三维巡检演示</span><span class="mono" id="stage-clock">--:--:--</span></div>
+        <div class="loadbar" id="loadbar" aria-hidden="true"><i></i></div>
+        <div class="frame" id="frame-box">
+          <div class="poster" id="poster">
+            <div class="p-mark"></div>
+            <h3>三维巡检演示</h3>
+            <p>单文件 · <span class="mono">1,511,927 字节</span> · 按需载入<br/>滚到此处自动开始，也可手动载入</p>
+            <button class="btn p" id="load-demo" type="button">载入演示</button>
+          </div>
+          <iframe id="frame" data-src="index.html" title="数智植物工厂三维巡检演示" allowfullscreen></iframe>
+          <div class="fallback">
+            <b>当前浏览器拦住了内嵌页面</b>
+            <p>演示页体积较大，部分环境会限制 iframe 载入。点下面按钮在新窗口打开，效果完全一样。</p>
+            <a class="btn p" href="index.html" target="_blank" rel="noopener">在新窗口打开演示 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <p class="note">可以点、可以拖、可以切到场景编辑。<b>演示里的巡检车与路线是三维模拟</b>，没有接实训车；点位编号、告警分级、图片与记录结构取自实训室手册。</p>
+        <p class="note" id="stage-size">体积 <span class="mono">1,511,927 字节</span>，单文件，离线包同源。<b>断网也能跑：</b>解开离线包双击 <span class="mono">index.html</span>，与页内嵌的是同一份。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <h2>从告警到确认，六步</h2>
+        <span class="hint">每一步都有落点<br/>不靠口头衔接</span>
+      </div>
+      <div class="steps">
+        <div class="step"><em>01</em><b>报警进单</b><p>平台按阈值报出点位与等级，最高级需现场处理。</p></div>
+        <div class="step"><em>02</em><b>排路派单</b><p>按等级与距离排序，生成一条可执行的路径。</p></div>
+        <div class="step"><em>03</em><b>到点停稳</b><p>车停在架位前，确认停位与画面朝向。</p></div>
+        <div class="step"><em>04</em><b>近距拍照</b><p>拍一张近距画面，与固定点位画面并排。</p></div>
+        <div class="step"><em>05</em><b>写成记录</b><p>点位、时间、画面、判断口径落到同一条记录。</p></div>
+        <div class="step"><em>06</em><b>人工确认</b><p>值班人员核记录、判定处置，结果回写。</p></div>
+      </div>
+      <div class="flowfigs">
+        <figure class="plate">
+          <picture>
+            <source type="image/webp" srcset="assets/opt/agv-point-480.webp 480w, assets/opt/agv-point-640.webp 640w, assets/opt/agv-point-960.webp 960w, assets/opt/agv-point.webp 1800w" sizes="(max-width: 760px) 100vw, 520px"/>
+            <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-480.jpg 480w, assets/opt/agv-point-640.jpg 640w, assets/opt/agv-point-960.jpg 960w, assets/opt/agv-point.jpg 1800w" sizes="(max-width: 760px) 100vw, 520px" alt="移动巡检车停在架位前做近距离拍摄的三维渲染示意" width="1800" height="1581" loading="lazy" decoding="async"/>
+          </picture>
+          <figcaption><b>到点复核示意，不是现场照片。</b>车停在架位前、相机正对叶片，取景框角标落在叶面上；记录板只是轮廓，避免暗示已有硬件。</figcaption>
+        </figure>
+<figure class="boards">
+        <div class="board back">
+          <div class="bh"><span>ALERT · 15:24:22</span><span class="lv">需现场处理</span></div>
+          <h3>09 号点位 · 湿度低于设定阈值</h3>
+          <div class="bl"><span>3 层 5 列</span><span>按设定阈值判定</span><span>派给 AGV-01</span></div>
+        </div>
+        <div class="turn"><s></s><span>3 min 19 s · 到点</span></div>
+        <div class="board front">
+          <div class="bh"><span>RECORD · 15:27:41</span><span class="ok">草稿已写回</span></div>
+          <h3>拍摄 3 张 · 判定「叶面失水」</h3>
+          <div class="mgrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="bl"><span>09-1527-01 … 03</span><span>待人工确认</span></div>
+          <p class="mgcap">3 层 × 5 列，每格一个架位；09 落在第 2 层第 4 格。</p>
+        </div>
+        <figcaption><b>界面示意，不是现场照片。</b> 字段与分级取自《用户操作手册（简化版）》：告警、派单、到点、拍摄、记录草稿；最终判定由人签字。</figcaption>
+      </figure>
+      </div>
+      <p class="note" style="margin-top:20px">第 5 步只写「疑似」与「依据」，不写结论；结论永远在第 6 步，由人给出。</p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="spec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <h2>参数，以及每个数字的出处</h2>
+        <span class="hint">能标出处的一律标<br/>标不出的不写</span>
+      </div>
+      <div class="demo-tools" style="margin:-8px 0 20px">
+        <span class="note">12 行，右侧一列是来源；可单独打印成一页 A4 带走。</span>
+        <button class="btn s" id="print-spec" type="button" style="margin-left:auto">打印参数页 P</button>
+      </div>
+      <div class="print-head">
+        <div class="k">PLANT FACTORY INSPECTION · PARAMETERS</div>
+        <b>数智植物工厂 · 参数与出处</b>
+        <p>medianigray.github.io/plant-factory-inspection-demo/official.html · 打印于 <span id="print-date">—</span></p>
+      </div>
+      <table class="spec">
+        <thead><tr><th>指标</th><th>数值</th><th>出处</th></tr></thead>
+        <tbody>
+          <tr><td class="k">固定点位</td><td class="v">15 个 · 3 行 5 列</td><td class="s">本项目方案设定，按实训室多层架体排布</td></tr>
+          <tr><td class="k">移动端</td><td class="v">1 台巡检车 · 共享调度</td><td class="s">本项目方案设定</td></tr>
+          <tr><td class="k">栽培形式</td><td class="v">NFT 浅液流 · 多层立体 · 空间利用率 3–5 倍</td><td class="s">《数智植物工厂》建设方案</td></tr>
+          <tr><td class="k">叶菜周期</td><td class="v">25–40 天</td><td class="s">同上</td></tr>
+          <tr><td class="k">茄果层高</td><td class="v">单层净高 ≥1.7 m · 顶光加侧补光</td><td class="s">同上</td></tr>
+          <tr><td class="k">光源</td><td class="v">全光谱 LED · 无级调光</td><td class="s">同上</td></tr>
+          <tr><td class="k">实训中心</td><td class="v">95 ㎡（建设方案记约 100 ㎡）· 2026.03 建成 · 投入约 132 万元</td><td class="s">《7 楼部分实训室介绍》</td></tr>
+          <tr><td class="k">告警分级</td><td class="v">提醒 → 需现场处理（最高级）</td><td class="s">《用户操作手册（简化版）》</td></tr>
+          <tr><td class="k">监控画面</td><td class="v">最多 9 路分屏 · 延时 500 ms 以内</td><td class="s">同上</td></tr>
+          <tr><td class="k">上行与协议</td><td class="v">4G DTU · Modbus / MQTT</td><td class="s">建设方案与现场控制柜</td></tr>
+          <tr><td class="k">控制侧</td><td class="v">工业级 PLC ＋ PID，本方案只读不写</td><td class="s">建设方案与现场设备</td></tr>
+          <tr><td class="k">页面体积</td><td class="v">1,511,927 字节 · 单文件</td><td class="s">2026-12-01 打包实测</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">06</span>
+        <h2>技术底座：五层，各层只做各层的事</h2>
+      </div>
+      <div class="stackgrid">
+      <div class="layers">
+        <div class="layer"><div class="k">感知层<i>SENSING</i></div>
+          <div class="v">百叶箱四合一、光合有效、EC 与 pH、液温、溶解氧、臭氧、液位；固定摄像头覆盖公共视野。层间与层内远端靠移动端补。</div></div>
+        <div class="layer"><div class="k">传输层<i>TRANSPORT</i></div>
+          <div class="v">边缘网关聚合，Modbus / MQTT 上行，4G DTU 兜底；断网时本地缓存，恢复后补传。</div></div>
+        <div class="layer"><div class="k">平台层<i>PLATFORM</i></div>
+          <div class="v">沿用实训室已有的信息化平台：告警阈值、场景联动、设备日志、报表。本方案只读它的告警，不迁数据。</div></div>
+        <div class="layer"><div class="k">应用层<i>APPLICATION</i></div>
+          <div class="v">巡检看板、派单、记录确认；在线与离线两个入口，同一份页面。</div></div>
+        <div class="layer"><div class="k">智能体层<i>AGENT</i></div>
+          <div class="v"><span>本方案新增。</span>把告警翻译成任务卡、把画面与口径整理成记录草稿；不直接控制任何执行机构，结论由人给出。对应建设方案里「数字孪生」实训模块再往前一步。</div></div>
+      </div>
+      <figure class="plate" style="margin:0;max-width:100%">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/stack-five-480.webp 480w, assets/opt/stack-five-640.webp 640w, assets/opt/stack-five-960.webp 960w, assets/opt/stack-five.webp 1424w" sizes="(max-width: 760px) 100vw, 520px"/>
+          <img src="assets/opt/stack-five.jpg" srcset="assets/opt/stack-five-480.jpg 480w, assets/opt/stack-five-640.jpg 640w, assets/opt/stack-five-960.jpg 960w, assets/opt/stack-five.jpg 1424w" sizes="(max-width: 760px) 100vw, 520px" alt="五层技术底座的等距剖面示意" width="1424" height="2106" loading="lazy" decoding="async"/>
+        </picture>
+        <figcaption><b>剖面示意，不是现场照片。</b>自下而上：感知 → 传输 → 平台 → 智能体 → 应用；每层只做各层的事，跨层不越权。</figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="res">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">07</span>
+        <h2>四个载体，同一份内容</h2>
+        <span class="hint">都能当场打开<br/>不需要装任何软件</span>
+      </div>
+      <div class="res">
+        <div class="c"><b>官网页</b><i>official.html</i><p>你正在看的这页。门面与内嵌演示放在一起，参数标出处。</p><a href="official.html">当前页面</a></div>
+        <div class="c"><b>在线演示</b><i>index.html</i><p>可操作的三维巡检：点位、场景编辑、图片与记录面板。</p><a href="index.html" target="_blank" rel="noopener">打开 ↗</a></div>
+        <div class="c"><b>离线包</b><i>plant-factory-demo-1.6.0.zip</i><p>405,110 字节，解压双击「启动演示.bat」，断网教室可用。校验值 <span class="mono">SHA-256 96ad 254c 4bc9 5526…</span></p><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip">下载 ↗</a><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:4px">仓库镜像</a></div>
+        <div class="c"><b>网页版 PPT</b><i>slides.html · 10 页</i><p>浏览器里翻页投屏，<span class="mono">F</span> 全屏、<span class="mono">N</span> 讲稿、<span class="mono">P</span> 打印；不依赖飞书。</p><a href="slides.html" target="_blank" rel="noopener">打开 ↗</a></div>
+      </div>
+      <p class="note" style="margin-top:14px">离线包 396 KB。主按钮走<b>本站直链</b>（发版即时生效），仓库镜像作备用（分支路径的 CDN 会缓存，刚发版时可能还吐旧包）。点下载会先把包取进内存、用浏览器自带的 SHA-256 核对，<b>对得上才存盘</b>；对不上或 503 自动换另一条，两条都不行才交回浏览器直接下载。页面声明的完整值 <span class="mono">96ad254c4bc95526b7c982c50de556b8…f87</span>，存下的文件可自行复核。</p>
+      <p class="note dl-state" id="dl-state" aria-live="polite" style="display:none"></p>
+      <div class="refs">
+        <div class="h">参考的五个入口 · 老师提供，原样引用</div>
+        <div class="list">
+          <a href="https://www.elephantrobotics.com/" target="_blank" rel="noopener"><b>大象机器人</b><span>产品页与参数写法</span><em>取「一指标一行，单位与量程写在一起，不堆形容词」</em></a>
+          <a href="https://www.openharmony.cn/" target="_blank" rel="noopener"><b>OpenHarmony</b><span>分层与生态叙事</span><em>取「先讲分层，再讲每层只做什么」</em></a>
+          <a href="https://www.kaihong.com/" target="_blank" rel="noopener"><b>开鸿</b><span>行业方案组织方式</span><em>取「按场景分块，一个场景一张卡，不铺功能清单」</em></a>
+          <a href="https://weixin.qq.com/sph/AFZkQOiIxC" target="_blank" rel="noopener"><b>视频号 · 一</b><span>讲解节奏参考</span><em>取「一屏一个点，先结论后过程」</em></a>
+          <a href="https://weixin.qq.com/sph/AwV9cIu9L6" target="_blank" rel="noopener"><b>视频号 · 二</b><span>讲解节奏参考</span><em>取「讲一段就停下给实物，不连着念完」</em></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="move">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">08</span>
+        <h2>怎么搬到另一个棚</h2>
+        <span class="hint">这套东西没有绑死在 15 个点位上<br/>换一个棚，改三张表</span>
+      </div>
+      <p class="lede" style="margin-bottom:32px">搬走的时候不需要重写一遍系统。点位、阈值、记录字段各是一张表，换掉就能跑；真正要重做的只有三维场景本身——它得按新棚的架体尺寸重搭一次。</p>
+      <div class="moves">
+        <div class="m">
+          <em>01</em>
+          <b>点位表</b>
+          <p>把 3 行 5 列换成新棚的行列与编号，顺带写清层高、朝向、可达性。演示里换一份点位配置，路网与派单顺序跟着重算。</p>
+          <i>改动：1 份点位配置</i>
+        </div>
+        <div class="m">
+          <em>02</em>
+          <b>告警阈值</b>
+          <p>沿用平台既有的分级口径（提醒 → 需现场处理），把阈值按新棚的作物与季节抄一遍，不另起一套告警体系。</p>
+          <i>改动：1 张阈值表</i>
+        </div>
+        <div class="m">
+          <em>03</em>
+          <b>记录字段</b>
+          <p>点位、时间、画面、判断口径四项是骨架。新棚要加「批次」或「品种」，是加一列，不加一套新逻辑。</p>
+          <i>改动：1 列字段</i>
+        </div>
+      </div>
+      <p class="note" style="margin-top:26px">迁移的实话：页面、派单逻辑、记录结构可以直接复用；三维场景按新棚尺寸重搭一次（约 1–2 天）；真机对接不在这一版里，仍是下一步。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="take">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">09</span>
+        <h2>取与不取</h2>
+        <span class="hint">评审最容易问「你抄了多少」<br/>答案提前摆在这里</span>
+      </div>
+      <table class="take">
+        <thead><tr><th>来源</th><th>取</th><th>不取</th></tr></thead>
+        <tbody>
+          <tr><td class="w">大象机器人</td><td class="a">车体比例、轴距、举升形态的叫法；到点 — 拍照 — 回传的动作顺序</td><td class="b">商品参数、价格、售后条款；官网摄影图与渲染图一概不用</td></tr>
+          <tr><td class="w">OpenHarmony</td><td class="a">分层的讲法：感知、传输、平台、应用各层只做各层的事</td><td class="b">开源协议细节、板卡型号清单、生态伙伴名单</td></tr>
+          <tr><td class="w">开鸿</td><td class="a">行业方案的组织方式：先场景、再能力、最后落地清单</td><td class="b">企业案例与业绩数字，不挪用到本项目</td></tr>
+          <tr><td class="w">两个视频号</td><td class="a">讲解节奏：先说问题、再给动作、最后给边界</td><td class="b">视频画面、配音与品牌素材</td></tr>
+          <tr><td class="w">校本材料</td><td class="a">设备名（百叶箱、光合有效、EC / pH、蠕动泵、水肥一体机、PLC 柜）；告警分级；场景联动口径；NFT 与 3–5 倍、25–40 天、≥1.7 m 等现成指标</td><td class="b">平台账号、内部截图、运维口令；建设方案里尚未建成的效果渲染图</td></tr>
+          <tr><td class="w">现场</td><td class="a">只取事实：95 ㎡、2026.03 建成、约 132 万元、控制柜上的型号与面板功能</td><td class="b">现场照片不上页面——官网门面用示意图，照片留给汇报与答辩</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:22px;max-width:900px">一句话：取的是讲法与顺序，不取的是素材、数据与图。每处引用都在第 5 节参数表里标了出处，可逐行核对。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="bound" style="border-bottom:none">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">10</span>
+        <h2>现在是真的是什么，仍是模拟的是什么</h2>
+      </div>
+      <div class="bound">
+        <div>
+          <h3 class="y">现在是真的</h3>
+          <ul>
+            <li>三维页面、派单逻辑、记录结构都是可运行的真实代码，不是视频。</li>
+            <li>设备名、告警分级、9 路 500 ms、联动口径取自实训室手册。</li>
+            <li>NFT、3–5 倍空间利用率、25–40 天、≥1.7 m 取自建设方案。</li>
+            <li>页面体积、下载包体积为打包实测值，线上地址可当场打开核对。</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="n">仍是模拟</h3>
+          <ul>
+            <li>巡检车与路线是三维演示，未接实训车，未做真实导航与避障。</li>
+            <li>点位编号与告警阈值按方案设定，未与平台实时对接。</li>
+            <li>无人值守自动巡检、夜间补光下的识别准确率，都还没验证。</li>
+            <li>下一步：接一台实训车，跑通「真告警 → 真到点 → 真记录」。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">11</span>
+        <h2>四个常问，直接答</h2>
+        <span class="hint">问的人最多的四条<br/>答完再谈要不要做</span>
+      </div>
+      <div class="rows">
+        <div class="grow">
+          <div class="tag">Q1</div>
+          <b>固定监测够用吗，为什么还要一台车？</b>
+          <p>15 个固定点位按 3 行 5 列布，量到的是「棚里的均值」。层与层之间、层内最里面，它看不见；机位也不会转。车补的就是这一段：按派单到点、做特写、留下带时间与点位的记录。它不替人判断。</p>
+        </div>
+        <div class="grow">
+          <div class="tag">Q2</div>
+          <b>演示里的数字，哪些能当真？</b>
+          <p>页面体积、下载包体积、15 个点位、6 步流程、五层底座都是可运行、可当场核对的部分。巡检车与路线、点位编号、告警阈值是按方案设定的，没接实训车、没接平台。这一条在第 10 节逐项列了。</p>
+        </div>
+        <div class="grow">
+          <div class="tag">Q3</div>
+          <b>断网还能不能演示？</b>
+          <p>能。官网页与三维演示都是单文件，渲染库整段内嵌，外部依赖 0 项。离线包解开后双击 index.html 就跑，与本页内嵌的是同一份。</p>
+        </div>
+        <div class="grow">
+          <div class="tag">Q4</div>
+          <b>换个棚要不要重做一遍？</b>
+          <p>不用重写系统。点位、阈值、记录字段各是一张表，换掉就能跑；真正要重做的只有三维场景——它得按新棚的架体尺寸重搭一次。第 08 节写了搬的时候哪几样动、哪几样不动。</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:26px">还有别的问题，写在 <a href="#contact" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px">下面的联系卡</a>里，连同你的棚型一起发过来。</p>
+    </div>
+  </section>
+
+</main>
+
+
+  <section class="sec alt" id="log">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>近况与联系</h2>
+        <span class="hint">按日期倒序<br/>每条都能对上仓库里的改动</span>
+      </div>
+      <div class="log">
+        <ol class="loglist">
+          <li><span class="d">2026-12-01</span><span class="t">出一页 A4 方案（二维码指向官网页、三样交付、参数与第 05 节同口径），脚本可重建，CI 校验页数与体积</span><span class="g">转化</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">联系卡改两条通道：邮件草稿与仓库页，都不需要注册；联系方式先剥掉「微信：」再判定，填错当场标红并聚焦</span><span class="g">转化</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">云端询盘后端落地：Worker + D1，链路本地验证（校验/限流/CORS/落库）；页面默认仍走仓库通道，配地址即切换</span><span class="g">云端</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">云端补上后台：口令鉴权的查询/搜索/统计/CSV 导出，页面显示接口是否真接通；联系方式放宽到“微信：xxx”这类写法</span><span class="g">云端</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">首图加 preload，LCP 实测 2.2 s → 0.9 s（同机热连接）；表单补 noscript 兜底；修标题层级跳级与 OpenHarmony 死链</span><span class="g">性能</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">四张图改 WebP（再省 469 KB，图集 −34%），JPEG 留作回退；联系卡补邮箱，点开即写</span><span class="g">发布</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">四张图压到 1.34 MB（省 571 KB），补尺寸标注与懒加载；表单加无障碍标签；社交卡片改大图并指向压后图</span><span class="g">性能</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">首屏补一句规格直述；新增第 11 节「四个常问」与 FAQ 结构化数据；联系卡改为三项生成一条需求</span><span class="g">转化</span></li>
+          <li><span class="d">2026-11-29</span><span class="t">门面补上站点图标、404 页、robots 与 sitemap，站点文件齐了</span><span class="g">站点</span></li>
+          <li><span class="d">2026-11-29</span><span class="t">首屏之后加入程序生成的景深走廊：三层视差、扫描面、零位图</span><span class="g">视觉</span></li>
+          <li><span class="d">2026-11-28</span><span class="t">官网页改为白底十节，演示直接嵌在页内，不再依赖飞书幻灯片</span><span class="g">结构</span></li>
+          <li><span class="d">2026-11-27</span><span class="t">网页版汇报十页上线，左右翻页、F 全屏、N 看讲稿</span><span class="g">载体</span></li>
+          <li><span class="d">2026-11-26</span><span class="t">三维演示页升级到 v1.6.0，底栏收进官方资料与汇报两块面板</span><span class="g">演示</span></li>
+          <li><span class="d">2026-11-25</span><span class="t">四份实训室材料逐条解析，参数表每一行都标了出处与页码</span><span class="g">资料</span></li>
+        </ol>
+        <div class="contact" id="contact">
+          <h3>项目与联系</h3>
+          <div class="ask">
+            <h4>要方案 / 要报价 / 约现场参观</h4>
+            <p>现在能给的是一页方案、每个数字的出处、一次现场演示。填三项生成一条需求，我按你的棚型算点位。</p>
+            <p class="note" style="margin-top:2px">要纸质版：<a href="download/plant-factory-onepager-a4.pdf" download style="text-decoration:underline;text-underline-offset:2px">一页方案 A4（PDF，427 KB，带二维码）</a>，打印或转发给同事都够用。</p>
+            <form id="askform" aria-label="要方案登记表">
+              <label class="sr" for="f-name">怎么称呼你</label>
+              <label class="sr" for="f-contact">联系方式：邮箱或微信</label>
+              <label class="sr" for="f-spec">棚型：几层、多少 ㎡、种什么</label>
+              <div class="row2">
+                <input id="f-name" type="text" placeholder="怎么称呼你" autocomplete="name" required aria-describedby="ask-tip"/>
+                <input id="f-contact" type="text" placeholder="邮箱或微信" autocomplete="email" inputmode="email" required aria-describedby="ask-tip"/>
+              </div>
+              <input id="f-spec" type="text" placeholder="棚型：几层、多少 ㎡、种什么" required aria-describedby="ask-tip"/>
+              <div class="send">
+                <button class="btn p" type="submit">生成需求 →</button>
+                <button class="btn s" type="button" id="copy-ask">复制这段文字</button>
+              </div>
+              <div class="send2" id="ask-go" hidden>
+                <button class="btn s" type="button" id="go-mail">写邮件发出 · 不用账号</button>
+                <button class="btn s" type="button" id="go-issue">去仓库页提交</button>
+              </div>
+              <span class="tip" id="ask-tip" aria-live="polite">填三项即可。提交后给你两条通道：写邮件，或去仓库页，都不需要注册。</span>
+              <span class="tip" id="cloud-state" aria-live="polite" hidden></span>
+            </form>
+            <noscript><p class="tip" style="margin-top:10px">脚本被禁用时：直接写信到 &#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;，或到 <a href="https://github.com/MedianiGray/plant-factory-inspection-demo/issues/new" style="color:inherit;text-decoration:underline">仓库提一条 issue</a>。</p></noscript>
+          </div>
+          <dl>
+            <dt>单位</dt><dd>广西农业职业技术大学 · 信息工程学院</dd>
+            <dt>专业</dt><dd>网络工程技术（本）2502</dd>
+            <dt>作者</dt><dd>覃祖悦 · 学习委员</dd>
+            <dt>场景</dt><dd>数字农业创新实训中心 · 95 ㎡ · 高架叶菜 NFT</dd>
+            <dt>邮箱</dt><dd><a class="mail" href="m&#97;ilto:&#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;">&#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;</a></dd>
+            <dt>源码</dt><dd><a href="https://github.com/MedianiGray/plant-factory-inspection-demo" target="_blank" rel="noopener">github.com/MedianiGray/plant-factory-inspection-demo ↗</a></dd>
+            <dt>更新</dt><dd><span class="mono" id="log-date">2026-12-01</span></dd>
+          </dl>
+          <p class="note" style="margin-top:20px;max-width:34ch">课程学习与交流用途。页内图示为示意图；现场照片不含在官网页里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="l">
+      <b>数智植物工厂 · 固定监测 ＋ 移动复核</b>
+      <span class="sub">PLANT FACTORY INSPECTION</span>
+      <p>官网页、在线演示、离线包、网页版 PPT 同源；参数标注出处，取与不取逐条列出。页面内所有图示为示意图，不使用现场照片。</p>
+      <div class="sign">
+        广西农业职业技术大学 · 信息工程学院<br/>
+        网络工程技术（本）2502 · 覃祖悦<br/>
+        <span class="mono" id="foot-clock">2026-11-28</span>
+      </div>
+    </div>
+    <nav class="fc" aria-label="页脚导航">
+      <div>
+        <b>页面</b>
+        <a href="#gaps">三个缺口</a>
+        <a href="#role">做与不做</a>
+        <a href="#flow">六步闭环</a>
+        <a href="#stack">五层底座</a>
+      </div>
+      <div>
+        <b>载体</b>
+        <a href="official.html">官网页</a>
+        <a href="index.html">三维巡检演示</a>
+        <a href="slides.html">网页版 PPT · 十页</a>
+        <a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip">离线包 · 396 KB</a>
+      </div>
+      <div>
+        <b>资料</b>
+        <a href="#spec">参数与出处</a>
+        <a href="#take">取与不取</a>
+        <a href="README.md">说明文档</a>
+        <a href="https://github.com/MedianiGray/plant-factory-inspection-demo" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 覃祖悦 · 单文件站点 · 无第三方统计与追踪</span>
+    <span class="mono">数字键 1–0 跳节 · Ctrl+P 为 A4 八页</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ids=['nav-clock','stage-clock'];
+  function tick(){
+    var d=new Date();
+    var t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=t;});
+  }
+  tick(); setInterval(tick,1000);
+  var d=new Date();
+  var f=document.getElementById('foot-clock');
+  if(f) f.textContent=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+
+  var box=document.getElementById('frame-box');
+  var state=document.getElementById('state');
+  var txt=document.getElementById('state-txt');
+  var fr=document.getElementById('frame');
+  var poster=document.getElementById('poster');
+  var demo=document.getElementById('demo');
+  var started=false;
+  var t0=0, tLoad=0;
+  function stampSize(){
+    var el=document.getElementById('stage-size'); if(!el) return;
+    var bytes=0, ms=0;
+    try{
+      var res=performance.getEntriesByType('resource').filter(function(e){ return /index\.html/.test(e.name); });
+      var last=res[res.length-1];
+      if(last) bytes=last.decodedBodySize||last.encodedBodySize||last.transferSize||0;
+    }catch(e){}
+    if(tLoad && t0) ms=Math.round(tLoad-t0);
+    if(!bytes && !ms) return;
+    var bytesTxt = bytes ? bytes.toLocaleString('en-US') : '1,511,927';
+    var parts=['体积 <span class="mono">'+bytesTxt+' 字节</span>'];
+    if(ms && ms < 120000) parts.push('本次载入 <span class="mono">'+(ms/1000).toFixed(1)+' s</span>');
+    el.innerHTML=parts.join(' · ')+' · 单文件，离线包同源。';
+  }
+  function ready(){
+    box.classList.remove('bad'); state.classList.add('on'); txt.textContent='演示已载入 · 可直接操作';
+    poster.classList.add('gone');
+    var stage=box.closest('.stage'); if(stage) stage.classList.add('loaded');
+    if(!tLoad) tLoad=performance.now();
+    stampSize();
+  }
+  function loadDemo(){
+    if(started) return;
+    started=true; t0=performance.now(); tLoad=0;
+    box.classList.remove('bad'); state.classList.remove('on'); txt.textContent='演示正在载入 · 首屏约 15 秒，三维场景较大';
+    fr.src=fr.getAttribute('data-src');
+    armGuard();
+  }
+  function armGuard(){
+    setTimeout(function(){
+      if(state.classList.contains('on')) return;
+      var done=false;
+      try{ done = fr.contentDocument && fr.contentDocument.readyState === 'complete'; }catch(e){}
+      if(done){ tLoad=tLoad||performance.now(); ready(); return; }
+      box.classList.add('bad');
+      txt.textContent='载入偏慢 · 仍在读取，也可点右上「新窗口打开」';
+    }, 45000);
+  }
+  fr.addEventListener('load', function(){ if(started){ tLoad=performance.now(); setTimeout(ready, 400); } });
+  document.getElementById('load-demo').addEventListener('click', loadDemo);
+  // 桌面 + 快网才提前把演示拉起来（答辩时走过去已经就绪）。
+  // 手机或省流/慢网一律等你滚到本节或点按钮：演示页体量 1 MB 级，不该让不看的人付这笔流量。
+  function mayPrewarm(){
+    try{
+      var c = navigator.connection || {};
+      if (c.saveData) return false;
+      if (/^(slow-2g|2g|3g)$/.test(c.effectiveType || '')) return false;
+    }catch(e){}
+    return window.innerWidth >= 1024;
+  }
+  function autoStart(){
+    if(!mayPrewarm()){ txt.textContent='演示未载入 · 滚到本节或点按钮开始'; return; }
+    setTimeout(function(){ if(!started) loadDemo(); }, 3000);
+  }
+  if (document.readyState === 'complete') autoStart();
+  else window.addEventListener('load', autoStart, {once:true});
+  if ('IntersectionObserver' in window) {
+    var dio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ loadDemo(); dio.disconnect(); } });
+    }, { rootMargin: '260px 0px', threshold: 0 });
+    dio.observe(demo);
+  } else { loadDemo(); }
+  document.getElementById('reload').addEventListener('click', function(){
+    if(!started){ loadDemo(); return; }
+    box.classList.remove('bad'); state.classList.remove('on'); txt.textContent='演示正在载入 · 首屏约 15 秒，三维场景较大';
+    var st=box.closest('.stage'); if(st) st.classList.remove('loaded');
+    t0=performance.now(); tLoad=0; armGuard();
+    fr.src='index.html?r='+Date.now();
+  });
+
+  // 数字键 1–0 跳到对应一节；答辩时不用滚着找
+  var secMap = ['gaps','role','demo','flow','spec','stack','res','move','take','bound'];
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
+    var k = e.key;
+    var idx = -1;
+    if (/^[1-9]$/.test(k)) idx = parseInt(k, 10) - 1;
+    else if (k === '0') idx = 9;
+    if (idx < 0) return;
+    var el = document.getElementById(secMap[idx]);
+    if (!el) return;
+    e.preventDefault();
+    try { history.replaceState(null, '', '#' + secMap[idx]); } catch (err) {}
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    // 动画被系统节流时兜底：半秒后还没到位就直接跳
+    var target = el.getBoundingClientRect().top + window.pageYOffset - 96;
+    setTimeout(function(){ if (Math.abs(window.pageYOffset - target) > 200) { try { window.scrollTo({top: target, behavior: 'instant'}); } catch (err) { window.scrollTo(0, target); } } }, 600);
+  });
+
+
+
+  // 首屏两张卡：随手势微倾一层，边框不动，字不动
+  (function(){
+    var fig = document.querySelector('.hero .boards'); if(!fig) return;
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wide = window.matchMedia && window.matchMedia('(min-width: 1000px)').matches;
+    if (rm || !wide) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, on = false;
+    function ease(){
+      cx += (tx - cx) * 0.09; cy += (ty - cy) * 0.09;
+      fig.style.transform = 'perspective(1100px) rotateY(' + (cx * 1.6).toFixed(2) + 'deg) rotateX(' + (-cy * 1.2).toFixed(2) + 'deg) translate3d(' + (cx * 5).toFixed(1) + 'px,' + (cy * 4).toFixed(1) + 'px,0)';
+      if (on) requestAnimationFrame(ease);
+    }
+    window.addEventListener('pointermove', function(e){
+      tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (!on){ on = true; requestAnimationFrame(ease); }
+    }, { passive: true });
+    window.addEventListener('pointerleave', function(){ tx = 0; ty = 0; });
+  })();
+
+  // 空间示意：三层视差走廊。程序绘制，不读任何位图，鼠标移动改变视点。
+  (function(){
+    var cv = document.getElementById('lenscv'); if(!cv) return;
+    var ctx = cv.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, tx = 0, ty = 0, px = 0, py = 0, running = false, raf = 0, t0 = performance.now();
+    var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    function size(){
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    }
+
+    function frame(ts){
+      var el = ts - t0;
+      var vx = W * 0.5 + px * 26;
+      var hy = H * 0.46 + py * 12;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      var steps = 7;
+      var phase = still ? 0 : (el / 1500) % steps;   // 蓝色扫描框由远及近往外推
+      for (var i = 0; i < steps; i++){
+        var t = 0.16 + i * 0.135;                    // 0.16 远 → 0.97 近
+        var depth = i / (steps - 1);                 // 0 远 → 1 近
+        var off = (px * 18 + 0) * depth;             // 越近，视差位移越大
+        var halfW = t * W * 0.58, halfH = t * H * 0.72;
+        var cx = vx + off;
+        var x0 = cx - halfW, x1 = cx + halfW;
+        var y0 = hy - halfH, y1 = hy + halfH;
+
+        var a = 0.10 + depth * 0.42;
+        ctx.save();
+        if (depth < 0.45) ctx.filter = 'blur(' + (2.4 - depth * 5).toFixed(2) + 'px)';
+        ctx.strokeStyle = 'rgba(12,22,38,' + a.toFixed(3) + ')';
+        ctx.lineWidth = 1;
+
+        // 外框
+        ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+        // 三层架位横线
+        for (var r = 1; r < 3; r++){
+          var yy = y0 + (y1 - y0) * (r / 3);
+          ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
+        }
+        // 09 号位：第 2 层第 4 格，琥珀点
+        if (i === 4){
+          var mxx = x0 + (x1 - x0) * (3.5 / 5);
+          var myy = y0 + (y1 - y0) * (1 / 3) + (y1 - y0) * 0.08;
+          var pr = still ? 1 : (0.55 + 0.45 * Math.sin(el / 460));
+          ctx.fillStyle = 'rgba(196,124,18,' + (0.35 + pr * 0.5).toFixed(3) + ')';
+          ctx.fillRect(mxx - 2, myy - 2, 4, 4);
+        }
+        ctx.restore();
+      }
+
+      // 扫描面：沿纵深往外推的一张淡蓝平面，只有两侧边线
+      if (!still){
+        var st2 = (phase / steps);
+        var tt = 0.16 + Math.min(st2, 0.985) * 0.80;
+        var sw = tt * W * 0.58, sh = tt * H * 0.72;
+        var sx = vx - sw, sy = hy - sh;
+        ctx.save();
+        ctx.fillStyle = 'rgba(18,87,216,0.035)';
+        ctx.fillRect(sx, sy, sw * 2, sh * 2);
+        ctx.strokeStyle = 'rgba(18,87,216,0.34)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + sh * 2);
+        ctx.moveTo(sx + sw * 2, sy); ctx.lineTo(sx + sw * 2, sy + sh * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 地面射线：由消失点射向下缘，把纵深立起来
+      ctx.save();
+      for (var g = -5; g <= 5; g++){
+        ctx.strokeStyle = 'rgba(12,22,38,' + (0.16 - Math.abs(g) * 0.014).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(vx + g * 2, hy + 2);
+        ctx.lineTo(vx + g * (W / 5.2) + (px * 8), H);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 地平线（极淡）
+      ctx.save();
+      ctx.strokeStyle = 'rgba(12,22,38,0.10)';
+      ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+      ctx.restore();
+
+      // 边缘渐隐：底边与左右两侧淡出，避免线和图注打架
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      var vb = ctx.createLinearGradient(0, H * 0.58, 0, H);
+      vb.addColorStop(0, 'rgba(0,0,0,0)'); vb.addColorStop(1, 'rgba(0,0,0,0.92)');
+      ctx.fillStyle = vb; ctx.fillRect(0, H * 0.58, W, H * 0.42);
+      var hl = ctx.createLinearGradient(0, 0, W * 0.16, 0);
+      hl.addColorStop(0, 'rgba(0,0,0,0.85)'); hl.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = hl; ctx.fillRect(0, 0, W * 0.16, H);
+      var hr = ctx.createLinearGradient(W * 0.84, 0, W, 0);
+      hr.addColorStop(0, 'rgba(0,0,0,0)'); hr.addColorStop(1, 'rgba(0,0,0,0.85)');
+      ctx.fillStyle = hr; ctx.fillRect(W * 0.84, 0, W * 0.16, H);
+      ctx.restore();
+
+      if (running && !still) raf = requestAnimationFrame(frame);
+    }
+
+    function start(){ if (running) return; running = true; raf = requestAnimationFrame(frame); }
+    function stop(){ running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+    size();
+    if (still){ frame(0); } else {
+      if ('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){
+          es.forEach(function(e){ if (e.isIntersecting) start(); else stop(); });
+        }, { rootMargin: '120px 0px', threshold: 0 }).observe(cv);
+      } else start();
+    }
+
+    window.addEventListener('pointermove', function(e){
+      var rx = (e.clientX / window.innerWidth - 0.5) * 2;
+      var ry = (e.clientY / window.innerHeight - 0.5) * 2;
+      tx = Math.max(-1, Math.min(1, rx)); ty = Math.max(-1, Math.min(1, ry));
+    }, { passive: true });
+
+    // 缓动，别跟手抖
+    if (!still) (function ease(){
+      px += (tx - px) * 0.08; py += (ty - py) * 0.06;
+      requestAnimationFrame(ease);
+    })();
+
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) start(); });
+    window.addEventListener('resize', function(){ size(); if (still) frame(0); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (still) frame(0); });
+  })();
+
+  // 入场动画兜底：标签页在后台时动画会冻住，1.4 秒后直接置为可见
+  setTimeout(function(){
+    [].slice.call(document.querySelectorAll('.hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.hero .meta,.hero .boards')).forEach(function(el){
+      var o = parseFloat(getComputedStyle(el).opacity);
+      if (!(o > 0.9)) { el.style.opacity = '1'; el.style.transform = 'none'; }
+    });
+  }, 1400);
+
+  // 顶部细线：读到全文的几成
+  var prog=document.getElementById('prog');
+  function paintProg(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?h.scrollTop/max:0;
+    prog.style.transform='scaleX('+p.toFixed(4)+')';
+  }
+  paintProg();
+  window.addEventListener('scroll', paintProg, {passive:true});
+  window.addEventListener('resize', paintProg);
+
+  // 导航高亮：滚到哪一节，顶上那一项就亮
+  var links = [].slice.call(document.querySelectorAll('.nav nav a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window && targets.every(Boolean)) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var i = targets.indexOf(e.target);
+        links.forEach(function(a, j){ a.classList.toggle('on', j === i); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    targets.forEach(function(t){ io.observe(t); });
+  }
+
+  // 只打印 05 参数页：换成一页 A4，打完还原
+  var pd = document.getElementById('print-date');
+  document.getElementById('print-spec').addEventListener('click', function(){
+    var d = new Date();
+    pd.textContent = d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
+    document.body.classList.add('print-spec');
+    window.print();
+  });
+  window.addEventListener('afterprint', function(){
+    document.body.classList.remove('print-spec');
+  });
+})();
+</script>
+<script>
+/* 内嵌演示被键盘聚焦时，外层给一圈可见描边（iframe 的 :focus 在外层文档不生效） */
+window.addEventListener('message', function(e){
+  if (!e.data || e.data.type !== 'pf-focus') return;
+  var st = document.querySelector('.stage');
+  if (st) st.classList.toggle('kb-focus', !!e.data.on);
+});
+</script>
+<script>
+/* 联系卡：三项 → 一条仓库需求，不经过任何第三方表单服务 */
+(function(){
+  var f = document.getElementById('askform');
+  if (!f) return;
+  var elName = document.getElementById('f-name'),
+      elCont = document.getElementById('f-contact'),
+      elSpec = document.getElementById('f-spec'),
+      tip = document.getElementById('ask-tip'),
+      go = document.getElementById('ask-go');
+  /* 与后端同一套判定：先剥掉“微信：/手机 ”这类标签，再认邮箱、账号、手机号 */
+  function stripLabel(s){
+    return String(s || '').replace(/^\s*(微信|wechat|wx|vx|qq|邮箱|email|e-?mail|手机|电话|tel|phone)\s*[:：]?\s*/i, '').trim();
+  }
+  function validContact(raw){
+    var s = stripLabel(raw);
+    return /[^\s@]+@[^\s@]+\.[^\s@]{2,}/.test(s)      /* 邮箱 */
+        || /^[A-Za-z0-9_-]{4,}$/.test(s)                /* 微信号 / 账号 */
+        || /\d{6,}/.test(s);                             /* 手机号 */
+  }
+  function mark(el, isBad){
+    if (isBad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+  function validate(){
+    var msgs = [], first = null, nm = elName.value.trim(), ct = elCont.value.trim(), sp = elSpec.value.trim();
+    if (!nm){ msgs.push('称呼'); mark(elName, true); first = first || elName; } else mark(elName, false);
+    if (!ct){ msgs.push('联系方式'); mark(elCont, true); first = first || elCont; }
+    else if (!validContact(ct)){ msgs.push('联系方式（要邮箱、微信号或手机号）'); mark(elCont, true); first = first || elCont; }
+    else mark(elCont, false);
+    if (!sp){ msgs.push('棚型'); mark(elSpec, true); first = first || elSpec; } else mark(elSpec, false);
+    if (nm.length > 40 || ct.length > 90 || sp.length > 240) msgs.push('有一项太长（称呼≤40、联系≤90、棚型≤240 字）');
+    return { msgs: msgs, first: first };
+  }
+  function build(){
+    var body = '称呼：' + elName.value.trim()
+             + '\n联系方式：' + elCont.value.trim()
+             + '\n棚型：' + elSpec.value.trim()
+             + '\n\n（来自官网页联系卡）';
+    var url = 'https://github.com/MedianiGray/plant-factory-inspection-demo/issues/new'
+            + '?title=' + encodeURIComponent('要方案：' + elSpec.value.trim().slice(0, 28))
+            + '&body=' + encodeURIComponent(body);
+    return { url: url, body: body };
+  }
+  /* 邮件通道：邮箱地址运行时从已编码的 mailto 链接里取，页面源码不含明文 */
+  function mailHref(){
+    var raw = (document.querySelector('.mail') || {}).getAttribute
+            ? document.querySelector('.mail').getAttribute('href') : '';
+    var base = String(raw).replace(/^mailto:/, '');
+    var b = build();
+    return 'mailto:' + base
+         + '?subject=' + encodeURIComponent('要方案：' + elSpec.value.trim().slice(0, 28))
+         + '&body=' + encodeURIComponent(b.body);
+  }
+  var CLOUD = 'https://plant-factory-inquiry.3534226279.workers.dev'; /* 部署云端接口后填地址，如 https://plant-factory-inquiry.xxx.workers.dev */
+  /* 第二条入口：同一份代码同时挂在 Cloudflare Pages（*.pages.dev）。
+     部分网络对 *.workers.dev 的 DNS 是坏的，两条都探，先用先通的那条。 */
+  var CLOUD_ALT = 'https://plant-factory-api.pages.dev';
+  var CLOUDS = [CLOUD, CLOUD_ALT].filter(function(u){ return !!u; });
+  var live = '';
+  var state = document.getElementById('cloud-state');
+  function setState(text, cls){ if (!state) return; state.hidden = false; state.textContent = text; state.className = 'tip' + (cls ? ' ' + cls : ''); }
+  function offerChannels(msg){ if (go) go.hidden = false; tip.className = 'tip'; tip.textContent = msg; }
+  function hostOf(u){ return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+  function probe(base){
+    return new Promise(function(res){
+      if (!base) { res(''); return; }
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); res(''); }, 3500);
+      fetch(base.replace(/\/$/, '') + '/api/health', ctrl ? {cache: 'no-store', signal: ctrl.signal} : {cache: 'no-store'})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ clearTimeout(timer); res(d && d.ok ? base : ''); })
+        .catch(function(){ clearTimeout(timer); res(''); });
+    });
+  }
+  function pick(){
+    if (!CLOUDS.length) return Promise.resolve('');
+    return Promise.all(CLOUDS.map(probe)).then(function(rs){
+      for (var i = 0; i < rs.length; i++) if (rs[i]) return rs[i];
+      return '';
+    });
+  }
+  if (CLOUDS.length){
+    tip.textContent = '只填这三项，提交到本项目自建接口；只存必要信息，不统计访问。';
+    var timer = setTimeout(function(){ if (state) state.hidden = true; }, 5000);
+    pick().then(function(base){ clearTimeout(timer);
+      if (base) { live = base; setState('在线登记：已接通 · ' + hostOf(base), 'ok'); }
+      else if (state) { state.hidden = true; }
+    });
+  }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = validate();
+    if (v.msgs.length){
+      tip.className = 'tip bad';
+      tip.textContent = '还差这些：' + v.msgs.join('、') + '。补齐了再点生成需求。';
+      if (v.first && v.first.focus) v.first.focus();
+      return;
+    }
+    tip.className = 'tip';
+    if (!CLOUDS.length){ offerChannels('内容齐了，选一条通道发出去：'); return; }
+    tip.textContent = '正在提交…';
+    (live ? Promise.resolve(live) : pick()).then(function(base){
+      if (!base) throw new Error('no endpoint');
+      return fetch(base.replace(/\/$/, '') + '/api/inquiry', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name: elName.value.trim(), contact: elCont.value.trim(), spec: elSpec.value.trim(), hp: '' })
+      });
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(d){
+        if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
+        if (go) go.hidden = true;
+        tip.className = 'tip ok';
+        tip.textContent = '已收到，按这个棚型回你；不必再开别的页面。';
+      })
+      .catch(function(){ offerChannels('在线登记没接通，选一条通道发出去：'); });
+  });
+  document.getElementById('go-mail').addEventListener('click', function(){
+    location.href = mailHref();
+    tip.className = 'tip';
+    tip.textContent = '已调起邮件草稿；没弹出邮件窗口就点「复制这段文字」，粘到聊天窗口发给作者。';
+  });
+  document.getElementById('go-issue').addEventListener('click', function(){
+    window.open(build().url, '_blank', 'noopener');
+    tip.className = 'tip';
+    tip.textContent = '已打开仓库页，点 Submit 就发出去。';
+  });
+  document.getElementById('copy-ask').addEventListener('click', function(){
+    var text = build().body;
+    function done(){ tip.className = 'tip'; tip.textContent = '文字已复制，粘到聊天窗口发给作者即可。'; }
+    function fallback(){
+      var t = document.createElement('textarea');
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); }
+      catch (err){ tip.textContent = '复制失败，请手动选中下面的文字。'; }
+      t.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+
+<script>
+/* 离线包下载：先取进内存、核对 SHA-256，对得上才存盘；通道不通或给错版本就换下一条。
+   没有 WebCrypto / fetch 的老浏览器直接放行锚点，退回浏览器原生下载。 */
+(function(){
+  var NAME='plant-factory-demo-1.6.0.zip';
+  var SHA='96ad254c4bc95526b7c982c50de556b8956205d4d99d4379c2528f4700c61f87';
+  var st=document.getElementById('dl-state');
+  var busy=false;
+  function say(t, tone){
+    if(!st) return;
+    st.style.display='block';
+    st.className='note dl-state'+(tone?' '+tone:'');
+    st.textContent=t;
+  }
+  function hex(d){
+    var a=new Uint8Array(d), s='', i;
+    for(i=0;i<a.length;i++) s+=(a[i]<16?'0':'')+a[i].toString(16);
+    return s;
+  }
+  function get(u){
+    return new Promise(function(res, rej){
+      var ctl=null, tid;
+      try{ if(window.AbortController) ctl=new AbortController(); }catch(e){}
+      tid=setTimeout(function(){ if(ctl) ctl.abort(); rej(new Error('超时')); }, 12000);
+      fetch(u,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.arrayBuffer();
+      }).then(function(b){ clearTimeout(tid); res(b); }, function(e){ clearTimeout(tid); rej(e); });
+    });
+  }
+  function save(buf){
+    var url=URL.createObjectURL(new Blob([buf],{type:'application/zip'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=NAME;
+    a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 5000);
+  }
+  function run(el){
+    var ch=(el.getAttribute('data-ch')||'').split('|').filter(Boolean);
+    if(!ch.length) return;
+    busy=true;
+    say('正在取包并核对 SHA-256…');
+    var i=0, why='';
+    function step(){
+      if(i>=ch.length){
+        busy=false;
+        say('两条通道都没核对通过（'+why+'）。已交回浏览器直接下载：它会自己重试，下完请核对 SHA-256。','warn');
+        window.location.href=ch[0];
+        return;
+      }
+      var u=ch[i];
+      get(u).then(function(buf){
+        return crypto.subtle.digest('SHA-256', buf).then(function(d){
+          var got=hex(d);
+          if(got===SHA){
+            busy=false; save(buf);
+            say('已核对通过（SHA-256 '+SHA.slice(0,8)+'…），文件正在保存。','ok');
+          }else{
+            i++; why='收到的文件哈希是 '+got.slice(0,8)+'…，与页面声明不符';
+            say('这条通道给的不是这一版（'+got.slice(0,8)+'…），换下一条…');
+            step();
+          }
+        });
+      }, function(e){
+        i++; why='通道不可用（'+e.message+'）';
+        say('这条通道不通（'+e.message+'），换下一条…');
+        step();
+      });
+    }
+    step();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ch]'), function(el){
+    el.addEventListener('click', function(ev){
+      if(busy){ ev.preventDefault(); return; }
+      if(!(window.fetch&&window.crypto&&crypto.subtle&&crypto.subtle.digest&&window.Blob&&window.URL&&URL.createObjectURL)) return;
+      ev.preventDefault();
+      run(el);
+    });
+  });
+})();
+</script>
+</body>
+</html>
