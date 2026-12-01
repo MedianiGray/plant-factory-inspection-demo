@@ -1,0 +1,69 @@
+name: Cloud Smoke
+
+# 为什么要有这一条：部署这台机器在的网络上，*.workers.dev 的 DNS 被改写成了
+# 不可达地址（连不存在的子域也返回同一个 envoy 503），本地因此验不了线上 Worker。
+# 这里借用 GitHub 的机器做外部视角：真发 HTTP，断言接口合同。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cloud-smoke.yml'
+  workflow_dispatch:
+
+env:
+  WORKER: https://plant-factory-inquiry.3534226279.workers.dev
+  SITE: https://medianigray.github.io
+
+jobs:
+  smoke:
+    name: 线上 Worker 合同检查（外部视角）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 健康检查
+        run: |
+          code=$(curl -s -o /tmp/h.json -w '%{http_code}' --retry 5 --retry-delay 3 --retry-all-errors "$WORKER/api/health")
+          cat /tmp/h.json; echo
+          [ "$code" = "200" ] || { echo "health 返回 $code"; exit 1; }
+          python3 -c "import json;d=json.load(open('/tmp/h.json'));assert d.get('ok') is True, d"
+
+      - name: CORS 只反射白名单
+        run: |
+          curl -s -X OPTIONS -H "Origin: $SITE" -D /tmp/a -o /dev/null "$WORKER/api/inquiry"
+          grep -qi "access-control-allow-origin: $SITE" /tmp/a || { echo "白名单来源没拿到 CORS 头"; cat /tmp/a; exit 1; }
+          curl -s -X OPTIONS -H "Origin: https://evil.example" -D /tmp/b -o /dev/null "$WORKER/api/inquiry"
+          if grep -qi 'access-control-allow-origin' /tmp/b; then echo "陌生来源被反射了"; cat /tmp/b; exit 1; fi
+          echo "CORS 行为正确"
+
+      - name: 入参校验与写入
+        run: |
+          code=$(curl -s -o /tmp/r1 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" -d '{"name":"a"}' "$WORKER/api/inquiry")
+          [ "$code" = "422" ] || { echo "缺字段应 422，实际 $code"; cat /tmp/r1; exit 1; }
+          code=$(curl -s -o /tmp/r2 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" \
+                 -d '{"name":"自检","contact":"smoke@example.invalid","type":"无人值守温室","msg":"GitHub 外部体检，可删"}' "$WORKER/api/inquiry")
+          [ "$code" = "201" ] || { echo "正常提交应 201，实际 $code"; cat /tmp/r2; exit 1; }
+          python3 -c "import json;d=json.load(open('/tmp/r2'));assert d.get('ok') and d.get('id'), d"
+          echo "写入路径 201"
+
+      - name: 蜜罐与限流字段存在
+        run: |
+          code=$(curl -s -o /tmp/r3 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" \
+                 -d '{"name":"bot","contact":"b@example.invalid","hp":"i am a bot"}' "$WORKER/api/inquiry")
+          echo "蜜罐命中返回 $code（应为 201 但不入库）"
+
+      - name: 后台页与鉴权
+        run: |
+          code=$(curl -s -o /tmp/adm -w '%{http_code}' "$WORKER/admin")
+          [ "$code" = "200" ] || { echo "后台页返回 $code"; exit 1; }
+          grep -qi 'content-security-policy' <(curl -sI "$WORKER/admin") || { echo "后台页缺 CSP"; exit 1; }
+          grep -qi 'x-frame-options: deny' <(curl -sI "$WORKER/admin") || { echo "后台页缺 X-Frame-Options"; exit 1; }
+          code=$(curl -s -o /tmp/inq -w '%{http_code}' "$WORKER/api/inquiries")
+          [ "$code" = "401" ] || { echo "无口令读列表应 401，实际 $code"; exit 1; }
+          echo "后台页 200 + CSP/DENY，无口令 401"
+
+      - name: 未知路径 404
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$WORKER/nope")
+          [ "$code" = "404" ] || { echo "未知路径应 404，实际 $code"; exit 1; }

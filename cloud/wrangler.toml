@@ -5,7 +5,7 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "plant_factory"
-database_id = "00000000-0000-4000-8000-000000000000"
+database_id = "cb811f61-b087-4cfb-bdcd-fda6267ecbe5"
 migrations_dir = "migrations"
 
 [vars]
