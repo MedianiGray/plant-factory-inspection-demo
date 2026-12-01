@@ -1,3 +1,6 @@
 node_modules/
 .wrangler/
 .dev.vars
+
+# 本地联调库（tunnel-dev.sh 生成，勿入库）
+.tunnel-d1/
