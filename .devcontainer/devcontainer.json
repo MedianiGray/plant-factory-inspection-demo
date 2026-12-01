@@ -1,0 +1,17 @@
+{
+  "name": "plant-factory-site",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
+  },
+  "postCreateCommand": "pip install --user websocket-client pillow && echo 环境就绪",
+  "postAttachCommand": "python3 scripts/ci_check.py || true",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "yoklcho.html-css-support"],
+      "settings": { "editor.formatOnSave": false, "files.eol": "\n" }
+    }
+  },
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "本地预览", "onAutoForward": "notify" } }
+}
