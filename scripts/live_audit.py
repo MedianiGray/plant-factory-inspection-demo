@@ -14,6 +14,7 @@ from urllib.parse import urljoin, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT = 'https://medianigray.github.io/plant-factory-inspection-demo/'
+PROD = DEFAULT
 PAGES = ['official.html', 'index.html', 'slides.html', '404.html']
 SKIP = re.compile(r'^(mailto:|#|data:|javascript:|tel:)')
 TYPE_OK = {
@@ -98,6 +99,12 @@ def main():
         print(f'· 本地静态服务 :{a.port}')
     base = a.base.rstrip('/') + '/'
 
+    def localize(u):
+        """自测模式把线上的绝对地址换成本地，断言逻辑一致但不依赖外网。"""
+        if a.serve and u.startswith(PROD):
+            return base + u[len(PROD):]
+        return u
+
     print(f'一、四个页面（{base}）')
     src = {}
     for page in PAGES:
@@ -165,7 +172,7 @@ def main():
         for key in ('title', 'description', 'image', 'url'):
             if not og.get(key): bad(f'缺 og:{key}')
         if og.get('image'):
-            img = urljoin(base, og['image'])
+            img = localize(urljoin(base, og['image']))
             st, h, b = fetch(img, a.retries)
             if st == 200 and ctype(h).startswith('image/'): ok(f'og:image 可抓（{len(b)/1024:.0f} KB）')
             else: bad(f'og:image 取不到（{st}）')
@@ -181,7 +188,7 @@ def main():
         ok(f'sitemap 有 {len(locs)} 条')
         miss = []
         for loc in locs:
-            st2, _, _ = fetch(loc, a.retries)
+            st2, _, _ = fetch(localize(loc), a.retries)
             if st2 != 200: miss.append(f'{loc} → {st2}')
         bad(f'sitemap 里 {len(miss)} 条不可达', '; '.join(miss)) if miss else ok('sitemap 每条都 200')
     st, _, b = fetch(urljoin(base, 'robots.txt'), a.retries)
