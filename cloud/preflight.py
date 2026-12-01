@@ -93,9 +93,12 @@ def check_shape():
                         'https://example.workers.dev'], check=True, capture_output=True)
         got = open(cp, encoding='utf-8').read()
         subprocess.run([py, os.path.join(CLOUD, 'bind-url.py'), cp, ''], check=True, capture_output=True)
+        # 再写回原值：真实往返（原文可能已经接了 Worker，不能假设它是空的）
+        cur = (re.search(r"var CLOUD = '([^']*)';", src) or [None, ''])[1]
+        subprocess.run([py, os.path.join(CLOUD, 'bind-url.py'), cp, cur], check=True, capture_output=True)
         back = open(cp, encoding='utf-8').read()
         need("var CLOUD = 'https://example.workers.dev';" in got, 'bind-url.py 能写入地址')
-        need(back == src, 'bind-url.py 清空后与原文逐字一致', '往返有差异，说明改到了别处')
+        need(back == src, 'bind-url.py 写入→清空→写回原值后与原文逐字一致', '往返有差异，说明改到了别处')
 
 
 # ---------------------------------------------------------------- live
