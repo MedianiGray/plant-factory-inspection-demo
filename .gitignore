@@ -20,3 +20,6 @@ Desktop.ini
 _*.txt
 _*.json
 .verify/
+
+# Pages 打包产物（生成物，不进仓库）
+cloud/.pages-dist/

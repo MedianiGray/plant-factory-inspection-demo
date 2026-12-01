@@ -97,6 +97,13 @@ jobs:
           grep -q 'ALLOWED_ORIGINS' /tmp/wd.log || { echo "CORS 白名单变量没进包"; exit 1; }
       - name: 部署前置体检（离线）
         run: python3 cloud/preflight.py --shape
+
+      - name: Pages 镜像产物与 handler.js 同步
+        run: |
+          python3 cloud/build_pages.py
+          python3 cloud/build_pages.py --check
+          node --check cloud/.pages-dist/_worker.js
+          node --check cloud/.pages-dist/_lib.js
       - name: 体检脚本自身的判定单测（假 API，不联网）
         run: python3 cloud/test_preflight.py
       - name: 部署脚本语法与自检

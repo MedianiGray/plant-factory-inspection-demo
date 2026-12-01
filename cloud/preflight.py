@@ -67,7 +67,11 @@ def check_shape():
             names.add(name); defs.setdefault(key, name)
 
     # Worker 必备路由与安全项
-    wj = open(os.path.join(CLOUD, 'worker.js'), encoding='utf-8').read()
+    # worker.js 只是入口壳，真正的路由/校验/哈希/比较都在 handler.js；
+    # 两块合起来才是「Worker 处理什么」的真相，缺一块会误报。
+    wj = ''
+    for f in ('worker.js', 'handler.js'):
+        wj += open(os.path.join(CLOUD, f), encoding='utf-8').read()
     for route in ('/api/inquiry', '/api/health', '/api/inquiries', '/api/stats', '/admin'):
         need(route in wj, f'Worker 处理 {route}')
     need("crypto.subtle.digest('SHA-256'" in wj and 'ip_hash' in wj, 'IP 经 SHA-256 后只存哈希')

@@ -63,8 +63,9 @@ class Stub(BaseHTTPRequestHandler):
             # 测试自己控制 CLOUD：默认态强制置空（否则会去打线上 Worker，本机网络到不了），
             # 云端态换成桩地址。这样用例与生产配置解耦。
             target = os.environ.get('CLOUD_OVERRIDE', '')
-            body = re.sub(rb"var CLOUD = '[^']*';",
-                          ("var CLOUD = '%s';" % target).encode(), body, count=1)
+            for name in ('CLOUD', 'CLOUD_ALT'):
+                body = re.sub((r"var %s = '[^']*';" % name).encode(),
+                              ("var %s = '%s';" % (name, target)).encode(), body, count=1)
         self.send_response(200)
         ct = 'text/html; charset=utf-8' if f.endswith('.html') else 'application/octet-stream'
         self.send_header('Content-Type', ct)

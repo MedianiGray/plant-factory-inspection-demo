@@ -1633,19 +1633,40 @@ window.addEventListener('message', function(e){
          + '&body=' + encodeURIComponent(b.body);
   }
   var CLOUD = 'https://plant-factory-inquiry.3534226279.workers.dev'; /* 部署云端接口后填地址，如 https://plant-factory-inquiry.xxx.workers.dev */
+  /* 第二条入口：同一份代码同时挂在 Cloudflare Pages（*.pages.dev）。
+     部分网络对 *.workers.dev 的 DNS 是坏的，两条都探，先用先通的那条。 */
+  var CLOUD_ALT = 'https://plant-factory-api.pages.dev';
+  var CLOUDS = [CLOUD, CLOUD_ALT].filter(function(u){ return !!u; });
+  var live = '';
   var state = document.getElementById('cloud-state');
   function setState(text, cls){ if (!state) return; state.hidden = false; state.textContent = text; state.className = 'tip' + (cls ? ' ' + cls : ''); }
   function offerChannels(msg){ if (go) go.hidden = false; tip.className = 'tip'; tip.textContent = msg; }
-  if (CLOUD){
+  function hostOf(u){ return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+  function probe(base){
+    return new Promise(function(res){
+      if (!base) { res(''); return; }
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); res(''); }, 3500);
+      fetch(base.replace(/\/$/, '') + '/api/health', ctrl ? {cache: 'no-store', signal: ctrl.signal} : {cache: 'no-store'})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ clearTimeout(timer); res(d && d.ok ? base : ''); })
+        .catch(function(){ clearTimeout(timer); res(''); });
+    });
+  }
+  function pick(){
+    if (!CLOUDS.length) return Promise.resolve('');
+    return Promise.all(CLOUDS.map(probe)).then(function(rs){
+      for (var i = 0; i < rs.length; i++) if (rs[i]) return rs[i];
+      return '';
+    });
+  }
+  if (CLOUDS.length){
     tip.textContent = '只填这三项，提交到本项目自建接口；只存必要信息，不统计访问。';
-    var host = CLOUD.replace(/^https?:\/\//, '').replace(/\/$/, '');
     var timer = setTimeout(function(){ if (state) state.hidden = true; }, 5000);
-    fetch(CLOUD.replace(/\/$/, '') + '/api/health', {cache: 'no-store'})
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){ clearTimeout(timer);
-        if (d && d.ok) setState('在线登记：已接通 · ' + host, 'ok');
-        else { if (state) state.hidden = true; } })
-      .catch(function(){ clearTimeout(timer); if (state) state.hidden = true; });
+    pick().then(function(base){ clearTimeout(timer);
+      if (base) { live = base; setState('在线登记：已接通 · ' + hostOf(base), 'ok'); }
+      else if (state) { state.hidden = true; }
+    });
   }
   f.addEventListener('submit', function(e){
     e.preventDefault();
@@ -1657,12 +1678,15 @@ window.addEventListener('message', function(e){
       return;
     }
     tip.className = 'tip';
-    if (!CLOUD){ offerChannels('内容齐了，选一条通道发出去：'); return; }
+    if (!CLOUDS.length){ offerChannels('内容齐了，选一条通道发出去：'); return; }
     tip.textContent = '正在提交…';
-    fetch(CLOUD.replace(/\/$/, '') + '/api/inquiry', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ name: elName.value.trim(), contact: elCont.value.trim(), spec: elSpec.value.trim(), hp: '' })
+    (live ? Promise.resolve(live) : pick()).then(function(base){
+      if (!base) throw new Error('no endpoint');
+      return fetch(base.replace(/\/$/, '') + '/api/inquiry', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name: elName.value.trim(), contact: elCont.value.trim(), spec: elSpec.value.trim(), hp: '' })
+      });
     }).then(function(r){ return r.json().catch(function(){ return {}; }); })
       .then(function(d){
         if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
