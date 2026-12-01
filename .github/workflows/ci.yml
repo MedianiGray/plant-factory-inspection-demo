@@ -33,3 +33,22 @@ jobs:
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: python3 scripts/ci_a11y.py
+
+  worker-test:
+    name: 云端接口回归（本地 D1）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: cloud/package-lock.json
+      - name: 安装依赖
+        working-directory: cloud
+        run: npm ci
+      - name: 跑接口用例
+        run: python3 scripts/cloud_test.py
