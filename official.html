@@ -44,19 +44,15 @@
     { "@type": "Question",
       "name": "固定监测够用吗，为什么还要一台巡检车？",
       "acceptedAnswer": { "@type": "Answer",
-        "text": "15 个固定点位按 3 行 5 列布，量到的是棚里的均值。层与层之间、层内最里面，固定机位看不见，机位也不会转。巡检车补的就是这一段：按派单到点、做特写、留下带时间与点位的记录，处置仍由人决定。" } },
+        "text": "15 个固定点位按 3 行 5 列布，量到的是棚里的均值；层间与层内远端看不见，机位也不会转。巡检车补的就是这一段：按派单到点、做特写、留下带时间与点位的记录，判断仍由人做。" } },
     { "@type": "Question",
       "name": "演示里的数字，哪些能当真？",
       "acceptedAnswer": { "@type": "Answer",
-        "text": "页面体积、下载包体积、15 个点位、6 步流程、五层底座是可运行、可当场核对的部分。巡检车与路线、点位编号、告警阈值是按方案设定的，未接实训车、未接平台，第 10 节逐项列出。" } },
+        "text": "体积、15 个点位、6 步流程、五层底座都可运行、可当场核对；巡检车与路线、点位编号、告警阈值是按方案设定的，未接实训车与平台，第 06 节逐项列出。" } },
     { "@type": "Question",
-      "name": "断网还能不能演示？",
+      "name": "断网还能演示吗？换个棚要不要重做？",
       "acceptedAnswer": { "@type": "Answer",
-        "text": "能。官网页与三维演示都是单文件，渲染库整段内嵌，外部依赖 0 项。离线包解开后双击 index.html 即可运行，与本页内嵌的是同一份。" } },
-    { "@type": "Question",
-      "name": "换一个棚要不要重做一遍？",
-      "acceptedAnswer": { "@type": "Answer",
-        "text": "不用重写系统。点位、阈值、记录字段各是一张表，换掉就能跑；要重做的只有三维场景，它得按新棚的架体尺寸重搭一次。" } }
+        "text": "断网能跑：官网页与演示都是单文件、渲染库内嵌、外部依赖 0 项。换棚也不用重写系统，点位表、阈值表、记录字段各换一份即可，只有三维场景要按新棚尺寸重搭一次。" } }
   ] }
 </script>
 <style>
@@ -254,7 +250,7 @@
   .band p{margin-top:8px;font-size:11px;color:var(--dim);}
 
   /* ── 通用节：一条横线 + 一条编号，标题只在一处 ── */
-  .sec{padding:104px 0;border-bottom:1px solid var(--line2);}
+  .sec{padding:64px 0;border-bottom:1px solid var(--line2);}
   .sec-head{display:block;padding-top:22px;border-top:1px solid var(--ink);
     margin-bottom:42px;}
   .sec-no{display:inline-block;font-size:10px;letter-spacing:1.8px;color:var(--dim);font-family:Consolas,monospace;margin-bottom:9px;padding:2px 0 2px 9px;border-left:3px solid var(--accent);}
@@ -277,9 +273,9 @@
 
   /* ── 02 做／不做：一张卡，两个栏 ── */
   .dodont{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;}
-  .dodont .col{padding:30px 32px 32px;background:#fff;}
+  .dodont .col{padding:22px 24px 24px;background:#fff;}
   .dodont .col + .col{border-left:1px solid var(--line);}
-  .dodont .col h3{font-size:10px;letter-spacing:2px;font-family:Consolas,monospace;margin-bottom:18px;}
+  .dodont .col h3{font-size:10px;letter-spacing:2px;font-family:Consolas,monospace;margin-bottom:12px;}
   .dodont .col h3.y{color:var(--accent);}
   .dodont .col h3.n{color:var(--dim);}
   .dodont ul{margin:0;padding:0;list-style:none;}
@@ -558,11 +554,15 @@
     .steps{grid-template-columns:1fr 1fr;}
     .step:nth-child(3n){border-right:1px solid var(--line2);}
     .step:nth-child(2n){border-right:none;}
-    .res{grid-template-columns:1fr;}
+    .res{grid-template-columns:1fr 1fr;gap:10px;}
+    .res .c{padding:14px 14px 12px!important;}
     .refs .list{grid-template-columns:1fr;}
     /* 表格在窄屏改成一行一卡：指标在上、来源在下 */
     .spec thead,.take thead{display:none;}
-    .spec tr,.take tr{display:block;padding:16px 0;border-bottom:1px solid var(--line2);}
+    .spec tr,.take tr{display:block;padding:12px 0;border-bottom:1px solid var(--line2);}
+    .grow{padding:18px 18px 20px;}
+    .dodont .col{padding:18px 20px 20px;}
+    .sec-head{margin-bottom:22px;}
     .spec td,.take td{display:block;width:auto!important;border:none;padding:0;}
     .spec td.k,.take td.w{font-size:11px;color:var(--dim);font-weight:400;margin-bottom:4px;}
     .spec td.v,.take td.a{font-size:13.5px;margin-bottom:6px;}
@@ -696,7 +696,6 @@
       <a href="#demo">演示</a>
       <a href="#spec">参数</a>
       <a href="#res">资料</a>
-      <a href="#move">迁移</a>
       <a href="#log">近况</a>
     </nav>
     <div class="right">
@@ -712,30 +711,16 @@
       <div>
         <div class="eyebrow">高架叶菜 · FIXED MONITORING ＋ MOBILE VERIFY</div>
         <h1>告警之后，有人到点。</h1>
-        <p class="say">95 ㎡ 高架叶菜棚：<b>15 个固定点位</b>盯常态，<b>1 台巡检车</b>在告警后到点拍照留证，<b>6 步</b>落成可核对的记录。</p>
-        <p class="lead">固定监测一直看，但守不住层间与层内远端。移动巡检补的就是这一眼：按派单到点、拍照留底、写成可核对的记录；处置仍由人决定。</p>
+        <p class="say">95 ㎡ 高架叶菜棚：<b>15 个固定点位</b>盯常态，<b>1 台巡检车</b>在告警后到点拍照留证，<b>6 步</b>落成可核对的记录。固定监测守不住层间与层内远端，移动端补的就是这一眼；处置仍由人决定。</p>
         <div class="acts">
-          <a class="btn p" href="#demo">进入在线演示 ↓</a>
+          <a class="btn p" href="#demo">看在线演示 ↓</a>
           <a class="btn" href="#contact">要方案 / 约参观 →</a>
-          <a class="btn" href="slides.html" target="_blank" rel="noopener">看十页 PPT ↗</a>
           <a class="link" href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip">下载离线包 · 396 KB</a>
         </div>
         <p class="trust">参数逐条标出处 · 断网可演示 · 单文件，无第三方统计与追踪</p>
         <div class="meta">
           <span><b>15</b> 固定点位</span><span><b>1</b> 台移动车</span><span><b>6</b> 步闭环</span><span><b>0</b> 外部依赖</span>
         </div>
-        <nav class="idx" aria-label="本页十一节">
-          <a href="#gaps"><i>01</i><span>三个缺口</span></a>
-          <a href="#role"><i>02</i><span>做与不做</span></a>
-          <a href="#demo"><i>03</i><span>在线演示</span></a>
-          <a href="#flow"><i>04</i><span>六步闭环</span></a>
-          <a href="#spec"><i>05</i><span>参数与出处</span></a>
-          <a href="#stack"><i>06</i><span>五层底座</span></a>
-          <a href="#res"><i>07</i><span>四个载体</span></a>
-          <a href="#move"><i>08</i><span>怎么搬</span></a>
-          <a href="#take"><i>09</i><span>取与不取</span></a>
-          <a href="#bound"><i>10</i><span>边界</span></a>
-          <a href="#faq"><i>11</i><span>常问</span></a>
         </nav>
       </div>
       <figure class="hero-shot">
@@ -748,103 +733,51 @@
     </div>
   </section>
 
-  <div class="band">
-    <div class="wrap row">
-      <div class="cell"><b>15<i>个</i></b><p>固定监测点位，3 行 5 列</p></div>
-      <div class="cell"><b>1<i>台</i></b><p>移动巡检车，共享给全部点位</p></div>
-      <div class="cell"><b>6<i>步</i></b><p>从告警派单到人工确认</p></div>
-      <div class="cell"><b>0<i>项</i></b><p>外部依赖，渲染库整段内嵌</p></div>
-      <div class="cell"><b>95<i>㎡</i></b><p>数字农业创新实训中心面积</p></div>
-      <div class="cell"><b>132<i>万</i></b><p>实训中心投入，2026.03 建成</p></div>
-      <div class="cell"><b>4<i>个</i></b><p>可用载体：官网页 / 演示 / 汇报 / 离线包</p></div>
-      <div class="cell"><b>8<i>页</i></b><p>整站打印版面，Ctrl+P 直接出纸</p></div>
-    </div>
-  </div>
-
-
-  <section class="lens" id="lens" aria-label="空间示意">
-    <canvas id="lenscv" aria-hidden="true"></canvas>
-    <div class="wrap cap">
-      <div class="row">
-        <p><b>三层架位，景深由远近决定。</b>这一段是程序按透视画出来的走廊，鼠标在页面上移动会改变视点；没有一张位图，也没有接摄像头。</p>
-        <span class="k">Canvas 2D · 3 layers · 0 bitmap</span>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="gaps">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">01</span>
-        <h2>固定侧补不上的三个缺口</h2>
-        <span class="hint">不是替代固定监测<br/>是补它补不到的那一段</span>
+        <h2>补什么，不做什么</h2>
+        <span class="hint">不是替代固定监测<br/>是补它够不到的那一段</span>
       </div>
       <div class="rows">
         <div class="grow">
           <div class="tag">POINT</div>
           <b>点位盲区</b>
-          <p>传感器按点位安装，多层架体之间、层内远端覆盖不到。环境数据代表的是「棚里的均值」，代表不了这一株、这一层。</p>
+          <p>传感器按点位装，多层架体之间、层内远端覆盖不到；量到的是棚里均值，代表不了这一株、这一层。</p>
         </div>
         <div class="grow">
           <div class="tag">CONFIRM</div>
           <b>确认盲区</b>
-          <p>阈值告警只给「数值异常」，误报、探头故障与真实异常混在一起。告警之后，仍然要有人走到架位前用肉眼确认。</p>
+          <p>阈值告警只给「数值异常」，误报、探头故障与真异常混在一起，仍要有人走到架位前用眼确认。</p>
         </div>
         <div class="grow">
           <div class="tag">TIME</div>
           <b>时间盲区</b>
-          <p>人工巡检一天次数有限，夜间与无人时段发现滞后；固定摄像头视角不能移动，对可疑植株做不了近距离特写。</p>
+          <p>人工巡检一天次数有限，夜间与无人时段发现滞后；固定机位不能转，做不了近距离特写。</p>
         </div>
       </div>
-      <div class="panels">
-        <figure class="plate" style="margin:0">
-          <picture>
-            <source type="image/webp" srcset="assets/opt/coverage-gap-480.webp 480w, assets/opt/coverage-gap-640.webp 640w, assets/opt/coverage-gap-960.webp 960w, assets/opt/coverage-gap.webp 1536w" sizes="(max-width: 760px) 100vw, 520px"/>
-            <img src="assets/opt/coverage-gap.jpg" srcset="assets/opt/coverage-gap-480.jpg 480w, assets/opt/coverage-gap-640.jpg 640w, assets/opt/coverage-gap-960.jpg 960w, assets/opt/coverage-gap.jpg 1536w" sizes="(max-width: 760px) 100vw, 520px" alt="固定摄像头视锥在层间的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
-          </picture>
-          <figcaption><b>覆盖示意，不是现场照片。</b>架顶固定机位各自往下打一束视锥，蓝色之外就是没有数据的地方。</figcaption>
-        </figure>
-        <div class="panel-side">
-          <p class="q">一台移动车共享给全部固定点位，比每个架位加装一套固定摄像头便宜得多。</p>
-          <ul class="marks">
-            <li><b>架顶机位</b>每层一束视锥，垂直向下</li>
-            <li><b>层间空白</b>两层板之间没有镜头，只有传感器</li>
-            <li><b>层内远端</b>一束光锥打不到架子的最里面</li>
-            <li><b>点位扩容</b>3 → 15 个点位，移动端仍是那一台车</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="role">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-no">02</span>
-        <h2>这台车做什么，不做什么</h2>
-        <span class="hint">边界写在产品定义里<br/>不靠讲的时候补充</span>
-      </div>
-      <p class="lede" style="margin-bottom:30px">它不接管设备，也不替人判断。它只把「有人得走过去」这一件事变成可派、可留证、可复盘的动作。</p>
       <div class="dodont">
         <div class="col">
           <h3 class="y">做</h3>
           <ul>
-            <li><b>到点</b>：按告警点位与优先级排路，先近后远，一条单跑完多个架位。</li>
-            <li><b>拍照</b>：车停稳后拍近距画面，与固定摄像头同一时刻的画面并排留底。</li>
-            <li><b>记录</b>：把点位、时间、画面、判断口径写成一条结构化记录，不靠事后回忆。</li>
-            <li><b>复核</b>：标记疑似误报，交给人确认；确认结果回写到同一条记录里。</li>
+            <li><b>到点</b>：按告警点位与优先级排路，一条单跑完多个架位。</li>
+            <li><b>拍照</b>：车停稳后拍近距画面，与固定机位同时刻画面并排留底。</li>
+            <li><b>记录</b>：点位、时间、画面、判断口径写成一条结构化记录。</li>
+            <li><b>复核</b>：标记疑似误报交人确认，结果回写同一条记录。</li>
           </ul>
         </div>
         <div class="col">
           <h3 class="n">不做</h3>
           <ul>
-            <li><b>不控设备</b>：不开阀、不调光、不改设定值，执行机构仍归原有 PLC 与场景联动。</li>
-            <li><b>不替代人</b>：判「是不是真异常」这一步始终由值班人员拍板。</li>
-            <li><b>不接管平台</b>：不迁走原有平台的数据与账号，只读它已经给出的告警。</li>
-            <li><b>不承诺无人</b>：夜间与无人时段的自动巡检属于下一步，当前版本还是人工派单。</li>
+            <li><b>不控设备</b>：不开阀、不调光、不改设定值，执行机构仍归原有 PLC。</li>
+            <li><b>不替代人</b>：判「是不是真异常」始终由值班人员拍板。</li>
+            <li><b>不接管平台</b>：不迁走原有数据与账号，只读它已给出的告警。</li>
+            <li><b>不承诺无人</b>：夜间自动巡检属下一步，当前仍是人工派单。</li>
           </ul>
         </div>
       </div>
+      <p class="note" style="margin-top:16px">一辆车共享给全部固定点位：比每个架位各装一套便宜，扩容时也不用再加机位。</p>
     </div>
   </section>
 
@@ -858,8 +791,7 @@
       <p class="print-only">这一节是可直接操作的三维巡检页面，纸面不复现其画面。要现场演示，打开 medianigray.github.io/plant-factory-inspection-demo/index.html 即可（单文件，离线包同源）。</p>
       <div class="demo-tools">
         <div class="state" id="state"><s></s><span id="state-txt">演示未载入 · 打开本页后自动载入</span></div>
-        <a class="btn s" href="index.html" target="_blank" rel="noopener" style="margin-left:auto">全屏演示 ↗</a>
-        <a class="btn s" href="index.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        <a class="btn s" href="index.html" target="_blank" rel="noopener" style="margin-left:auto">全屏打开 ↗</a>
         <button class="btn s" id="reload" type="button">重新载入</button>
       </div>
       <div class="stage">
@@ -882,7 +814,7 @@
       </div>
       <div class="stage-foot">
         <p class="note">可以点、可以拖、可以切到场景编辑。<b>演示里的巡检车与路线是三维模拟</b>，没有接实训车；点位编号、告警分级、图片与记录结构取自实训室手册。</p>
-        <p class="note" id="stage-size">体积 <span class="mono">1,511,927 字节</span>，单文件，离线包同源。<b>断网也能跑：</b>解开离线包双击 <span class="mono">index.html</span>，与页内嵌的是同一份。</p>
+        <p class="note">单文件、离线包同源，断网也能跑：解开离线包双击 <span class="mono">index.html</span> 即可。</p>
       </div>
     </div>
   </section>
@@ -890,27 +822,19 @@
   <section class="sec" id="flow">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">04</span>
+        <span class="sec-no">02</span>
         <h2>从告警到确认，六步</h2>
-        <span class="hint">每一步都有落点<br/>不靠口头衔接</span>
+        <span class="hint">每步都有落点<br/>不靠口头衔接</span>
       </div>
       <div class="steps">
         <div class="step"><em>01</em><b>报警进单</b><p>平台按阈值报出点位与等级，最高级需现场处理。</p></div>
-        <div class="step"><em>02</em><b>排路派单</b><p>按等级与距离排序，生成一条可执行的路径。</p></div>
-        <div class="step"><em>03</em><b>到点停稳</b><p>车停在架位前，确认停位与画面朝向。</p></div>
-        <div class="step"><em>04</em><b>近距拍照</b><p>拍一张近距画面，与固定点位画面并排。</p></div>
-        <div class="step"><em>05</em><b>写成记录</b><p>点位、时间、画面、判断口径落到同一条记录。</p></div>
+        <div class="step"><em>02</em><b>排路派单</b><p>按等级与距离排序，生成一条可执行路径。</p></div>
+        <div class="step"><em>03</em><b>到点停稳</b><p>停在架位前，确认停位与画面朝向。</p></div>
+        <div class="step"><em>04</em><b>近距拍照</b><p>拍近距画面，与固定机位并排。</p></div>
+        <div class="step"><em>05</em><b>写成记录</b><p>点位、时间、画面、口径落到同一条记录。</p></div>
         <div class="step"><em>06</em><b>人工确认</b><p>值班人员核记录、判定处置，结果回写。</p></div>
       </div>
-      <div class="flowfigs">
-        <figure class="plate">
-          <picture>
-            <source type="image/webp" srcset="assets/opt/agv-point-480.webp 480w, assets/opt/agv-point-640.webp 640w, assets/opt/agv-point-960.webp 960w, assets/opt/agv-point.webp 1800w" sizes="(max-width: 760px) 100vw, 520px"/>
-            <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-480.jpg 480w, assets/opt/agv-point-640.jpg 640w, assets/opt/agv-point-960.jpg 960w, assets/opt/agv-point.jpg 1800w" sizes="(max-width: 760px) 100vw, 520px" alt="移动巡检车停在架位前做近距离拍摄的三维渲染示意" width="1800" height="1581" loading="lazy" decoding="async"/>
-          </picture>
-          <figcaption><b>到点复核示意，不是现场照片。</b>车停在架位前、相机正对叶片，取景框角标落在叶面上；记录板只是轮廓，避免暗示已有硬件。</figcaption>
-        </figure>
-<figure class="boards">
+      <figure class="boards" style="margin:22px auto 0;max-width:560px">
         <div class="board back">
           <div class="bh"><span>ALERT · 15:24:22</span><span class="lv">需现场处理</span></div>
           <h3>09 号点位 · 湿度低于设定阈值</h3>
@@ -924,22 +848,20 @@
           <div class="bl"><span>09-1527-01 … 03</span><span>待人工确认</span></div>
           <p class="mgcap">3 层 × 5 列，每格一个架位；09 落在第 2 层第 4 格。</p>
         </div>
-        <figcaption><b>界面示意，不是现场照片。</b> 字段与分级取自《用户操作手册（简化版）》：告警、派单、到点、拍摄、记录草稿；最终判定由人签字。</figcaption>
       </figure>
-      </div>
-      <p class="note" style="margin-top:20px">第 5 步只写「疑似」与「依据」，不写结论；结论永远在第 6 步，由人给出。</p>
+      <p class="note" style="margin-top:16px">第 5 步只写「疑似」与「依据」，结论永远在第 6 步由人给出。</p>
     </div>
   </section>
 
   <section class="sec alt" id="spec">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">05</span>
+        <span class="sec-no">03</span>
         <h2>参数，以及每个数字的出处</h2>
         <span class="hint">能标出处的一律标<br/>标不出的不写</span>
       </div>
       <div class="demo-tools" style="margin:-8px 0 20px">
-        <span class="note">12 行，右侧一列是来源；可单独打印成一页 A4 带走。</span>
+        <span class="note">12 行，右列为出处；可单独打印成一页 A4。</span>
         <button class="btn s" id="print-spec" type="button" style="margin-left:auto">打印参数页 P</button>
       </div>
       <div class="print-head">
@@ -970,130 +892,66 @@
   <section class="sec" id="stack">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">06</span>
+        <span class="sec-no">04</span>
         <h2>技术底座：五层，各层只做各层的事</h2>
+        <span class="hint">沿用实训室既有平台<br/>本方案只在应用与智能体层加东西</span>
       </div>
-      <div class="stackgrid">
       <div class="layers">
         <div class="layer"><div class="k">感知层<i>SENSING</i></div>
-          <div class="v">百叶箱四合一、光合有效、EC 与 pH、液温、溶解氧、臭氧、液位；固定摄像头覆盖公共视野。层间与层内远端靠移动端补。</div></div>
+          <div class="v">百叶箱四合一、光合有效、EC 与 pH、液温与液位、固定摄像头。层间与层内远端由移动端补。</div></div>
         <div class="layer"><div class="k">传输层<i>TRANSPORT</i></div>
-          <div class="v">边缘网关聚合，Modbus / MQTT 上行，4G DTU 兜底；断网时本地缓存，恢复后补传。</div></div>
+          <div class="v">边缘网关聚合，Modbus / MQTT 上行，4G DTU 兜底；断网本地缓存、恢复补传。</div></div>
         <div class="layer"><div class="k">平台层<i>PLATFORM</i></div>
-          <div class="v">沿用实训室已有的信息化平台：告警阈值、场景联动、设备日志、报表。本方案只读它的告警，不迁数据。</div></div>
+          <div class="v">沿用既有信息化平台：阈值、联动、日志、报表。本方案只读告警，不迁数据。</div></div>
         <div class="layer"><div class="k">应用层<i>APPLICATION</i></div>
           <div class="v">巡检看板、派单、记录确认；在线与离线两个入口，同一份页面。</div></div>
         <div class="layer"><div class="k">智能体层<i>AGENT</i></div>
-          <div class="v"><span>本方案新增。</span>把告警翻译成任务卡、把画面与口径整理成记录草稿；不直接控制任何执行机构，结论由人给出。对应建设方案里「数字孪生」实训模块再往前一步。</div></div>
-      </div>
-      <figure class="plate" style="margin:0;max-width:100%">
-        <picture>
-          <source type="image/webp" srcset="assets/opt/stack-five-480.webp 480w, assets/opt/stack-five-640.webp 640w, assets/opt/stack-five-960.webp 960w, assets/opt/stack-five.webp 1424w" sizes="(max-width: 760px) 100vw, 520px"/>
-          <img src="assets/opt/stack-five.jpg" srcset="assets/opt/stack-five-480.jpg 480w, assets/opt/stack-five-640.jpg 640w, assets/opt/stack-five-960.jpg 960w, assets/opt/stack-five.jpg 1424w" sizes="(max-width: 760px) 100vw, 520px" alt="五层技术底座的等距剖面示意" width="1424" height="2106" loading="lazy" decoding="async"/>
-        </picture>
-        <figcaption><b>剖面示意，不是现场照片。</b>自下而上：感知 → 传输 → 平台 → 智能体 → 应用；每层只做各层的事，跨层不越权。</figcaption>
-      </figure>
+          <div class="v"><span>本方案新增：</span>把告警翻成任务卡、把画面与口径整理成记录草稿；不控制执行机构，结论由人给。</div></div>
       </div>
     </div>
   </section>
-
 
   <section class="sec" id="res">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">07</span>
+        <span class="sec-no">05</span>
         <h2>四个载体，同一份内容</h2>
-        <span class="hint">都能当场打开<br/>不需要装任何软件</span>
+        <span class="hint">都能当场打开<br/>不需要装软件</span>
       </div>
       <div class="res">
-        <div class="c"><b>官网页</b><i>official.html</i><p>你正在看的这页。门面与内嵌演示放在一起，参数标出处。</p><a href="official.html">当前页面</a></div>
-        <div class="c"><b>在线演示</b><i>index.html</i><p>可操作的三维巡检：点位、场景编辑、图片与记录面板。</p><a href="index.html" target="_blank" rel="noopener">打开 ↗</a></div>
-        <div class="c"><b>离线包</b><i>plant-factory-demo-1.6.0.zip</i><p>405,110 字节，解压双击「启动演示.bat」，断网教室可用。校验值 <span class="mono">SHA-256 96ad 254c 4bc9 5526…</span></p><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip">下载 ↗</a><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:4px">仓库镜像</a></div>
-        <div class="c"><b>网页版 PPT</b><i>slides.html · 10 页</i><p>浏览器里翻页投屏，<span class="mono">F</span> 全屏、<span class="mono">N</span> 讲稿、<span class="mono">P</span> 打印；不依赖飞书。</p><a href="slides.html" target="_blank" rel="noopener">打开 ↗</a></div>
+        <div class="c" style="padding:20px 20px 18px"><b>官网页</b><i>official.html</i><a href="official.html" style="margin-top:10px">当前页面</a></div>
+        <div class="c" style="padding:20px 20px 18px"><b>在线演示</b><i>index.html</i><a href="index.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
+        <div class="c" style="padding:20px 20px 18px"><b>离线包</b><i>1.6.0.zip · 405 KB</i><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:10px">下载 ↗</a><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:6px">仓库镜像</a></div>
+        <div class="c" style="padding:20px 20px 18px"><b>网页版 PPT</b><i>slides.html · 10 页</i><a href="slides.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
       </div>
-      <p class="note" style="margin-top:14px">离线包 396 KB。主按钮走<b>本站直链</b>（发版即时生效），仓库镜像作备用（分支路径的 CDN 会缓存，刚发版时可能还吐旧包）。点下载会先把包取进内存、用浏览器自带的 SHA-256 核对，<b>对得上才存盘</b>；对不上或 503 自动换另一条，两条都不行才交回浏览器直接下载。页面声明的完整值 <span class="mono">96ad254c4bc95526b7c982c50de556b8…f87</span>，存下的文件可自行复核。</p>
+      <p class="note" style="margin-top:14px">离线包解压双击「启动演示.bat」，断网教室可用。下载前先用浏览器自带 SHA-256 核对，<b>对得上才存盘</b>，对不上或 503 自动换另一条。校验值 <span class="mono">96ad 254c 4bc9 5526…</span>。</p>
       <p class="note dl-state" id="dl-state" aria-live="polite" style="display:none"></p>
-      <div class="refs">
-        <div class="h">参考的五个入口 · 老师提供，原样引用</div>
-        <div class="list">
-          <a href="https://www.elephantrobotics.com/" target="_blank" rel="noopener"><b>大象机器人</b><span>产品页与参数写法</span><em>取「一指标一行，单位与量程写在一起，不堆形容词」</em></a>
-          <a href="https://www.openharmony.cn/" target="_blank" rel="noopener"><b>OpenHarmony</b><span>分层与生态叙事</span><em>取「先讲分层，再讲每层只做什么」</em></a>
-          <a href="https://www.kaihong.com/" target="_blank" rel="noopener"><b>开鸿</b><span>行业方案组织方式</span><em>取「按场景分块，一个场景一张卡，不铺功能清单」</em></a>
-          <a href="https://weixin.qq.com/sph/AFZkQOiIxC" target="_blank" rel="noopener"><b>视频号 · 一</b><span>讲解节奏参考</span><em>取「一屏一个点，先结论后过程」</em></a>
-          <a href="https://weixin.qq.com/sph/AwV9cIu9L6" target="_blank" rel="noopener"><b>视频号 · 二</b><span>讲解节奏参考</span><em>取「讲一段就停下给实物，不连着念完」</em></a>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section class="sec alt" id="move">
+  <section class="sec alt" id="take">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">08</span>
-        <h2>怎么搬到另一个棚</h2>
-        <span class="hint">这套东西没有绑死在 15 个点位上<br/>换一个棚，改三张表</span>
-      </div>
-      <p class="lede" style="margin-bottom:32px">搬走的时候不需要重写一遍系统。点位、阈值、记录字段各是一张表，换掉就能跑；真正要重做的只有三维场景本身——它得按新棚的架体尺寸重搭一次。</p>
-      <div class="moves">
-        <div class="m">
-          <em>01</em>
-          <b>点位表</b>
-          <p>把 3 行 5 列换成新棚的行列与编号，顺带写清层高、朝向、可达性。演示里换一份点位配置，路网与派单顺序跟着重算。</p>
-          <i>改动：1 份点位配置</i>
-        </div>
-        <div class="m">
-          <em>02</em>
-          <b>告警阈值</b>
-          <p>沿用平台既有的分级口径（提醒 → 需现场处理），把阈值按新棚的作物与季节抄一遍，不另起一套告警体系。</p>
-          <i>改动：1 张阈值表</i>
-        </div>
-        <div class="m">
-          <em>03</em>
-          <b>记录字段</b>
-          <p>点位、时间、画面、判断口径四项是骨架。新棚要加「批次」或「品种」，是加一列，不加一套新逻辑。</p>
-          <i>改动：1 列字段</i>
-        </div>
-      </div>
-      <p class="note" style="margin-top:26px">迁移的实话：页面、派单逻辑、记录结构可以直接复用；三维场景按新棚尺寸重搭一次（约 1–2 天）；真机对接不在这一版里，仍是下一步。</p>
-    </div>
-  </section>
-
-  <section class="sec" id="take">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-no">09</span>
-        <h2>取与不取</h2>
-        <span class="hint">评审最容易问「你抄了多少」<br/>答案提前摆在这里</span>
+        <span class="sec-no">06</span>
+        <h2>取与不取，真与模拟</h2>
+        <span class="hint">评审最容易问「你抄了多少、哪些是真的」<br/>答案提前摆在这里</span>
       </div>
       <table class="take">
         <thead><tr><th>来源</th><th>取</th><th>不取</th></tr></thead>
         <tbody>
-          <tr><td class="w">大象机器人</td><td class="a">车体比例、轴距、举升形态的叫法；到点 — 拍照 — 回传的动作顺序</td><td class="b">商品参数、价格、售后条款；官网摄影图与渲染图一概不用</td></tr>
-          <tr><td class="w">OpenHarmony</td><td class="a">分层的讲法：感知、传输、平台、应用各层只做各层的事</td><td class="b">开源协议细节、板卡型号清单、生态伙伴名单</td></tr>
-          <tr><td class="w">开鸿</td><td class="a">行业方案的组织方式：先场景、再能力、最后落地清单</td><td class="b">企业案例与业绩数字，不挪用到本项目</td></tr>
-          <tr><td class="w">两个视频号</td><td class="a">讲解节奏：先说问题、再给动作、最后给边界</td><td class="b">视频画面、配音与品牌素材</td></tr>
-          <tr><td class="w">校本材料</td><td class="a">设备名（百叶箱、光合有效、EC / pH、蠕动泵、水肥一体机、PLC 柜）；告警分级；场景联动口径；NFT 与 3–5 倍、25–40 天、≥1.7 m 等现成指标</td><td class="b">平台账号、内部截图、运维口令；建设方案里尚未建成的效果渲染图</td></tr>
-          <tr><td class="w">现场</td><td class="a">只取事实：95 ㎡、2026.03 建成、约 132 万元、控制柜上的型号与面板功能</td><td class="b">现场照片不上页面——官网门面用示意图，照片留给汇报与答辩</td></tr>
+          <tr><td class="w">大象机器人</td><td class="a">车体比例、轴距、举升形态的叫法；到点 — 拍照 — 回传的动作顺序</td><td class="b">商品参数、价格与售后条款；官网摄影图与渲染图一概不用</td></tr>
+          <tr><td class="w">OpenHarmony · 开鸿</td><td class="a">分层讲法：感知、传输、平台、应用各层只做各层的事；先场景、再能力、最后落地清单</td><td class="b">协议细节、板卡型号清单、企业案例与业绩数字</td></tr>
+          <tr><td class="w">校本材料</td><td class="a">设备名、告警分级、联动口径；NFT 与 3–5 倍、25–40 天、≥1.7 m 等现成指标</td><td class="b">平台账号、内部截图、运维口令；尚未建成的效果渲染图</td></tr>
+          <tr><td class="w">现场</td><td class="a">只取事实：95 ㎡、2026.03 建成、约 132 万元、控制柜上的型号与面板功能</td><td class="b">现场照片不上页面——官网用示意图，照片留给汇报与答辩</td></tr>
         </tbody>
       </table>
-      <p class="note" style="margin-top:22px;max-width:900px">一句话：取的是讲法与顺序，不取的是素材、数据与图。每处引用都在第 5 节参数表里标了出处，可逐行核对。</p>
-    </div>
-  </section>
-
-  <section class="sec" id="bound" style="border-bottom:none">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-no">10</span>
-        <h2>现在是真的是什么，仍是模拟的是什么</h2>
-      </div>
-      <div class="bound">
+      <div class="bound" style="margin-top:26px">
         <div>
           <h3 class="y">现在是真的</h3>
           <ul>
             <li>三维页面、派单逻辑、记录结构都是可运行的真实代码，不是视频。</li>
             <li>设备名、告警分级、9 路 500 ms、联动口径取自实训室手册。</li>
-            <li>NFT、3–5 倍空间利用率、25–40 天、≥1.7 m 取自建设方案。</li>
-            <li>页面体积、下载包体积为打包实测值，线上地址可当场打开核对。</li>
+            <li>NFT、3–5 倍、25–40 天、≥1.7 m 取自建设方案；体积为打包实测值。</li>
           </ul>
         </div>
         <div>
@@ -1101,47 +959,43 @@
           <ul>
             <li>巡检车与路线是三维演示，未接实训车，未做真实导航与避障。</li>
             <li>点位编号与告警阈值按方案设定，未与平台实时对接。</li>
-            <li>无人值守自动巡检、夜间补光下的识别准确率，都还没验证。</li>
-            <li>下一步：接一台实训车，跑通「真告警 → 真到点 → 真记录」。</li>
+            <li>无人值守、夜间识别准确率尚未验证；下一步接一台实训车跑通真链路。</li>
           </ul>
         </div>
       </div>
+      <p class="note" style="margin-top:20px">搬到另一个棚：点位表、阈值表、记录字段各换一份就能跑，只有三维场景要按新棚尺寸重搭（约 1–2 天）；真机对接不在这一版。</p>
     </div>
   </section>
+
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">11</span>
-        <h2>四个常问，直接答</h2>
-        <span class="hint">问的人最多的四条<br/>答完再谈要不要做</span>
+        <span class="sec-no">07</span>
+        <h2>三个常问，直接答</h2>
+        <span class="hint">问的人最多的三条<br/>答完再谈要不要做</span>
       </div>
       <div class="rows">
         <div class="grow">
           <div class="tag">Q1</div>
           <b>固定监测够用吗，为什么还要一台车？</b>
-          <p>15 个固定点位按 3 行 5 列布，量到的是「棚里的均值」。层与层之间、层内最里面，它看不见；机位也不会转。车补的就是这一段：按派单到点、做特写、留下带时间与点位的记录。它不替人判断。</p>
+          <p>15 个固定点位按 3 行 5 列布，量到的是棚里的均值；层间与层内远端看不见，机位也不会转。车补的就是这一段：按派单到点、做特写、留带时间与点位的记录，判断仍由人做。</p>
         </div>
         <div class="grow">
           <div class="tag">Q2</div>
           <b>演示里的数字，哪些能当真？</b>
-          <p>页面体积、下载包体积、15 个点位、6 步流程、五层底座都是可运行、可当场核对的部分。巡检车与路线、点位编号、告警阈值是按方案设定的，没接实训车、没接平台。这一条在第 10 节逐项列了。</p>
+          <p>体积、15 个点位、6 步流程、五层底座都可运行、可当场核对；巡检车与路线、点位编号、告警阈值是按方案设定的，未接实训车与平台，第 06 节逐项列了。</p>
         </div>
         <div class="grow">
           <div class="tag">Q3</div>
-          <b>断网还能不能演示？</b>
-          <p>能。官网页与三维演示都是单文件，渲染库整段内嵌，外部依赖 0 项。离线包解开后双击 index.html 就跑，与本页内嵌的是同一份。</p>
-        </div>
-        <div class="grow">
-          <div class="tag">Q4</div>
-          <b>换个棚要不要重做一遍？</b>
-          <p>不用重写系统。点位、阈值、记录字段各是一张表，换掉就能跑；真正要重做的只有三维场景——它得按新棚的架体尺寸重搭一次。第 08 节写了搬的时候哪几样动、哪几样不动。</p>
+          <b>断网还能演示吗？换个棚要不要重做？</b>
+          <p>断网能跑：官网页与演示都是单文件、渲染库内嵌、外部依赖 0 项。换棚也不用重写系统，三张表换掉即可，只有三维场景要按新棚尺寸重搭一次。</p>
         </div>
       </div>
-      <p class="note" style="margin-top:26px">还有别的问题，写在 <a href="#contact" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px">下面的联系卡</a>里，连同你的棚型一起发过来。</p>
+      <p class="note" style="margin-top:22px">还有别的问题，写在下面联系卡里，连同棚型一起发过来。</p>
     </div>
   </section>
 
-</main>
+  </main>
 
 
   <section class="sec alt" id="log">
@@ -1152,20 +1006,12 @@
       </div>
       <div class="log">
         <ol class="loglist">
+          <li><span class="d">2026-12-01</span><span class="t">按反馈做一次全站瘦身：15 节并成 8 节，删掉数字带、装饰走廊、重复索引与四载体长卡，正文与留白同步收紧</span><span class="g">结构</span></li>
           <li><span class="d">2026-12-01</span><span class="t">出一页 A4 方案（二维码指向官网页、三样交付、参数与第 05 节同口径），脚本可重建，CI 校验页数与体积</span><span class="g">转化</span></li>
           <li><span class="d">2026-12-01</span><span class="t">联系卡改两条通道：邮件草稿与仓库页，都不需要注册；联系方式先剥掉「微信：」再判定，填错当场标红并聚焦</span><span class="g">转化</span></li>
           <li><span class="d">2026-12-01</span><span class="t">云端询盘后端落地：Worker + D1，链路本地验证（校验/限流/CORS/落库）；页面默认仍走仓库通道，配地址即切换</span><span class="g">云端</span></li>
           <li><span class="d">2026-12-01</span><span class="t">云端补上后台：口令鉴权的查询/搜索/统计/CSV 导出，页面显示接口是否真接通；联系方式放宽到“微信：xxx”这类写法</span><span class="g">云端</span></li>
           <li><span class="d">2026-12-01</span><span class="t">首图加 preload，LCP 实测 2.2 s → 0.9 s（同机热连接）；表单补 noscript 兜底；修标题层级跳级与 OpenHarmony 死链</span><span class="g">性能</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">四张图改 WebP（再省 469 KB，图集 −34%），JPEG 留作回退；联系卡补邮箱，点开即写</span><span class="g">发布</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">四张图压到 1.34 MB（省 571 KB），补尺寸标注与懒加载；表单加无障碍标签；社交卡片改大图并指向压后图</span><span class="g">性能</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">首屏补一句规格直述；新增第 11 节「四个常问」与 FAQ 结构化数据；联系卡改为三项生成一条需求</span><span class="g">转化</span></li>
-          <li><span class="d">2026-11-29</span><span class="t">门面补上站点图标、404 页、robots 与 sitemap，站点文件齐了</span><span class="g">站点</span></li>
-          <li><span class="d">2026-11-29</span><span class="t">首屏之后加入程序生成的景深走廊：三层视差、扫描面、零位图</span><span class="g">视觉</span></li>
-          <li><span class="d">2026-11-28</span><span class="t">官网页改为白底十节，演示直接嵌在页内，不再依赖飞书幻灯片</span><span class="g">结构</span></li>
-          <li><span class="d">2026-11-27</span><span class="t">网页版汇报十页上线，左右翻页、F 全屏、N 看讲稿</span><span class="g">载体</span></li>
-          <li><span class="d">2026-11-26</span><span class="t">三维演示页升级到 v1.6.0，底栏收进官方资料与汇报两块面板</span><span class="g">演示</span></li>
-          <li><span class="d">2026-11-25</span><span class="t">四份实训室材料逐条解析，参数表每一行都标了出处与页码</span><span class="g">资料</span></li>
         </ol>
         <div class="contact" id="contact">
           <h3>项目与联系</h3>
@@ -1196,9 +1042,7 @@
             <noscript><p class="tip" style="margin-top:10px">脚本被禁用时：直接写信到 &#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;，或到 <a href="https://github.com/MedianiGray/plant-factory-inspection-demo/issues/new" style="color:inherit;text-decoration:underline">仓库提一条 issue</a>。</p></noscript>
           </div>
           <dl>
-            <dt>单位</dt><dd>广西农业职业技术大学 · 信息工程学院</dd>
-            <dt>专业</dt><dd>网络工程技术（本）2502</dd>
-            <dt>作者</dt><dd>覃祖悦 · 学习委员</dd>
+            <dt>单位</dt><dd>广西农业职业技术大学 · 信息工程学院 · 网络工程技术（本）2502 · 覃祖悦</dd>
             <dt>场景</dt><dd>数字农业创新实训中心 · 95 ㎡ · 高架叶菜 NFT</dd>
             <dt>邮箱</dt><dd><a class="mail" href="m&#97;ilto:&#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;">&#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;</a></dd>
             <dt>源码</dt><dd><a href="https://github.com/MedianiGray/plant-factory-inspection-demo" target="_blank" rel="noopener">github.com/MedianiGray/plant-factory-inspection-demo ↗</a></dd>
@@ -1225,10 +1069,10 @@
     <nav class="fc" aria-label="页脚导航">
       <div>
         <b>页面</b>
-        <a href="#gaps">三个缺口</a>
-        <a href="#role">做与不做</a>
+        <a href="#gaps">补什么 · 不做什么</a>
         <a href="#flow">六步闭环</a>
         <a href="#stack">五层底座</a>
+        <a href="#take">取与不取</a>
       </div>
       <div>
         <b>载体</b>
@@ -1240,7 +1084,7 @@
       <div>
         <b>资料</b>
         <a href="#spec">参数与出处</a>
-        <a href="#take">取与不取</a>
+        <a href="#faq">三个常问</a>
         <a href="README.md">说明文档</a>
         <a href="https://github.com/MedianiGray/plant-factory-inspection-demo" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
       </div>
@@ -1248,7 +1092,7 @@
   </div>
   <div class="wrap foot-base">
     <span>© 2026 覃祖悦 · 单文件站点 · 无第三方统计与追踪</span>
-    <span class="mono">数字键 1–0 跳节 · Ctrl+P 为 A4 八页</span>
+    <span class="mono">数字键 1–8 跳节 · Ctrl+P 打印</span>
   </div>
 </footer>
 
@@ -1345,7 +1189,7 @@
   });
 
   // 数字键 1–0 跳到对应一节；答辩时不用滚着找
-  var secMap = ['gaps','role','demo','flow','spec','stack','res','move','take','bound'];
+  var secMap = ['gaps','demo','flow','spec','stack','res','take','faq'];
   document.addEventListener('keydown', function(e){
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || '';
@@ -1353,7 +1197,6 @@
     var k = e.key;
     var idx = -1;
     if (/^[1-9]$/.test(k)) idx = parseInt(k, 10) - 1;
-    else if (k === '0') idx = 9;
     if (idx < 0) return;
     var el = document.getElementById(secMap[idx]);
     if (!el) return;
