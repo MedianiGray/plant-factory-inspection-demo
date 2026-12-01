@@ -23,7 +23,8 @@ def start():
     print('· 启动 worker')
     p = subprocess.Popen(['npx', '--no-install', 'wrangler', 'dev', '--local', '--port', str(PORT),
                           f'--persist-to={PERSIST}',
-                          '--var', f'ALLOWED_ORIGINS:http://127.0.0.1:{PORT},https://medianigray.github.io'],
+                          '--var', f'ALLOWED_ORIGINS:http://127.0.0.1:{PORT},https://medianigray.github.io',
+                          '--var', 'ADMIN_TOKEN:ci-token', '--test-scheduled'],
                          cwd=CLOUD, env=env,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          preexec_fn=os.setsid)
@@ -93,6 +94,38 @@ def main():
         except urllib.error.HTTPError as e:
             code3 = e.code
         expect('无 token 列表', code3, 401)
+
+        # 授权列表 + CSV
+        def admin(path):
+            req = urllib.request.Request(BASE + path, headers={'Authorization': 'Bearer ci-token'})
+            r = urllib.request.urlopen(req, timeout=10)
+            return r.status, r.headers.get('Content-Type', ''), r.read()
+
+        code4, ctype, raw = admin('/api/inquiries')
+        expect('带 token 列表', code4, 200)
+        items = json.loads(raw).get('items', [])
+        print(f'[ok] 列表条数 {len(items)}')
+
+        code5, ctype5, raw5 = admin('/api/inquiries?format=csv')
+        expect('CSV 导出', code5, 200)
+        expect('CSV Content-Type', ctype5.split(';')[0], 'text/csv')
+        body = raw5.decode('utf-8')
+        expect('CSV 带 BOM', body.startswith('\ufeff'), True)
+        expect('CSV 表头', body.splitlines()[0].strip('\ufeff'), '"id","name","contact","spec","created_at"')
+
+        # 过期清理：插一条 120 天前的记录，触发 scheduled 后应被删掉
+        old_date = '2026-07-01T00:00:00.000Z'
+        subprocess.run(['npx', '--no-install', 'wrangler', 'd1', 'execute', 'plant_factory', '--local',
+                        f'--persist-to={PERSIST}', '--command',
+                        f"INSERT OR REPLACE INTO inquiries (id,name,contact,spec,ip_hash,created_at) "
+                        f"VALUES ('legacy','old-row','a@b.co','s','h','{old_date}')"],
+                       cwd=CLOUD, env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _, _, raw6 = admin('/api/inquiries?format=csv')
+        expect('清理前含过期行', 'legacy' in raw6.decode('utf-8'), True)
+        urllib.request.urlopen(BASE + '/__scheduled?cron=0+3+*+*+*', timeout=10).read()
+        time.sleep(1)
+        _, _, raw7 = admin('/api/inquiries?format=csv')
+        expect('清理后过期行已删', 'legacy' in raw7.decode('utf-8'), False)
     finally:
         os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
 

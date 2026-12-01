@@ -45,7 +45,15 @@ function validContact(s) {
   return /[^\s@]+@[^\s@]+\.[^\s@]{2,}/.test(s) || /^[A-Za-z0-9_-]{4,}$/.test(s) || /\d{6,}/.test(s);
 }
 
+const RETENTION_DAYS = 90;
+
 export default {
+  async scheduled(event, env, ctx) {
+    const cutoff = new Date(Date.now() - RETENTION_DAYS * 86400_000).toISOString();
+    const info = await env.DB.prepare('DELETE FROM inquiries WHERE created_at < ?1').bind(cutoff).run();
+    console.log(`cleanup: deleted ${(info.meta && info.meta.changes) || 0} rows older than ${cutoff}`);
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
@@ -95,9 +103,23 @@ export default {
       const auth = request.headers.get('Authorization') || '';
       if (!env.ADMIN_TOKEN || auth !== `Bearer ${env.ADMIN_TOKEN}`)
         return json({ ok: false, error: 'unauthorized' }, 401, headers);
+      const wantCsv = url.searchParams.get('format') === 'csv';
       const { results } = await env.DB.prepare(
-        'SELECT id, name, contact, spec, created_at FROM inquiries ORDER BY created_at DESC LIMIT 20'
+        `SELECT id, name, contact, spec, created_at FROM inquiries ORDER BY created_at DESC LIMIT ${wantCsv ? 500 : 20}`
       ).all();
+
+      if (wantCsv) {
+        const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+        const rows = [['id', 'name', 'contact', 'spec', 'created_at'].map(esc).join(',')]
+          .concat(results.map(r => [r.id, r.name, r.contact, r.spec, r.created_at].map(esc).join(',')));
+        // BOM 让 Excel 正确识别 UTF-8
+        return new Response('\ufeff' + rows.join('\r\n'), {
+          status: 200,
+          headers: { 'Content-Type': 'text/csv; charset=utf-8',
+                     'Content-Disposition': 'attachment; filename="inquiries.csv"',
+                     ...headers }
+        });
+      }
       return json({ ok: true, count: results.length, items: results }, 200, headers);
     }
 

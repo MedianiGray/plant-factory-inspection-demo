@@ -9,6 +9,8 @@
 | POST | `/api/inquiry` | 入参 `{name, contact, spec}`，校验 → 限流 → 落库，返回 `201 {ok, id}` |
 | GET | `/api/health` | 存活探测，返回 `{ok, ts}` |
 | GET | `/api/inquiries` | 需 `Authorization: Bearer <ADMIN_TOKEN>`，返回最近 20 条 |
+| GET | `/api/inquiries?format=csv` | 同上鉴权，导出最多 500 条 CSV（带 BOM，Excel 直开） |
+| cron | 每日 03:00 | 删除 90 天前的记录 |
 
 ## 行为约定
 
