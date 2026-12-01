@@ -14,7 +14,7 @@ import argparse, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, 
 CLOUD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(CLOUD)
 PAGE = os.path.join(ROOT, 'official.html')
-API = 'https://api.cloudflare.com/client/v4'
+API = os.environ.get('CF_API_BASE', 'https://api.cloudflare.com/client/v4')
 fails, warns = [], []
 def ok(m): print(f'  [ok]   {m}')
 def bad(m, hint=''): fails.append(m); print(f'  [FAIL] {m}' + (f'\n         → {hint}' if hint else ''))
@@ -118,6 +118,17 @@ def api(path, token, method='GET'):
         return None, {'status': 0, 'code': None, 'msg': f'网络不通：{e}'}
 
 
+def discover_account(token):
+    """Token 能访问的账号。只有一个就直接用，省掉手动抄 Account ID 这一步。"""
+    body, err = api('/accounts', token)
+    if err:
+        return None, err
+    accts = body.get('result') or []
+    if len(accts) == 1:
+        return accts[0].get('id'), None
+    return accts or None, None
+
+
 def check_live():
     print('二、凭据与账号权限（联网）')
     token = os.environ.get('CLOUDFLARE_API_TOKEN', '').strip()
@@ -127,14 +138,24 @@ def check_live():
         bad('没有 CLOUDFLARE_API_TOKEN', '去 https://dash.cloudflare.com/profile/api-tokens 创建，'
             '权限至少 Account → Workers Scripts → Edit 与 Account → D1 → Edit；步骤见 cloud/GET-CREDENTIALS.md')
         return
-    if not account:
-        bad('没有 CLOUDFLARE_ACCOUNT_ID', '仪表盘右侧栏或地址栏 dash.cloudflare.com/<32 位 ID> 里那一串就是')
-        return
-    need(bool(re.fullmatch(r'[0-9a-f]{32}', account)), 'Account ID 形如 32 位十六进制',
-         f'当前是 {account!r}，长度 {len(account)}')
 
     if not re.fullmatch(r'[A-Za-z0-9_-]{38,44}', token):
         warn(f'Token 长度 {len(token)}，真 Token 一般 40 个字符左右；若已回显占位符请重设 Secret')
+
+    if not account:
+        got, err = discover_account(token)
+        if err:
+            bad(f"探不出账号：{err['msg']}", 'Token 无效时无法列账号；也可手动配 CLOUDFLARE_ACCOUNT_ID')
+            return
+        if isinstance(got, str):
+            account = got
+            warn(f'未配 CLOUDFLARE_ACCOUNT_ID，已用 Token 唯一可访问的账号：{account}')
+        else:
+            bad(f'Token 可访问 {len(got)} 个账号，无法自动判定',
+                '请显式配 CLOUDFLARE_ACCOUNT_ID；候选：' + ', '.join(f'{a.get("name")}({a.get("id")})' for a in got))
+            return
+    need(bool(re.fullmatch(r'[0-9a-f]{32}', account)), 'Account ID 形如 32 位十六进制',
+         f'当前是 {account!r}，长度 {len(account)}')
 
     body, err = api('/user/tokens/verify', token)
     if err:
@@ -179,7 +200,17 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument('--shape', action='store_true', help='离线检查配置与文件形状')
     g.add_argument('--live', action='store_true', help='联网检查凭据与权限')
+    g.add_argument('--account-only', action='store_true',
+                   help='只把 Token 能访问的账号 ID 打到 stdout（给流水线用），探不到退出码 3')
     a = ap.parse_args()
+    if a.account_only:
+        token = os.environ.get('CLOUDFLARE_API_TOKEN', '').strip()
+        if not token:
+            print('CLOUDFLARE_API_TOKEN 为空', file=sys.stderr); sys.exit(3)
+        got, err = discover_account(token)
+        if err or not isinstance(got, str):
+            print(f'探不到唯一账号：{err or "多个账号，请显式配置"}', file=sys.stderr); sys.exit(3)
+        print(got); sys.exit(0)
     check_shape()
     if a.live:
         print()

@@ -66,7 +66,7 @@ bash cloud/tunnel-dev.sh          # 起 Worker + 自动挑一家免注册隧道�
 | 名称 | 内容 | 必填 |
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | 自定义 Token：`Account → Workers Scripts → Edit` + `Account → D1 → Edit`（官方模板 Edit Cloudflare Workers **不含 D1**，用它建库会 403） | 是 |
-| `CLOUDFLARE_ACCOUNT_ID` | Workers 概览页右栏，或地址栏 `dash.cloudflare.com/<ID>` | 是 |
+| `CLOUDFLARE_ACCOUNT_ID` | 只在 Token 能访问多个账号时需要；单账号由 preflight 自动探出 | 否 |
 | `ADMIN_TOKEN` | 自己定的长随机串，用于读列表/导出 CSV | 否（不填则列表接口恒 401） |
 
 然后 Actions → **Deploy Cloud API** → Run workflow。它会依次：建库（已存在就跳过）→ 把真实 `database_id` 写进 `wrangler.toml` → 远端迁移 → 部署 → 健康检查/入参校验/跨域白名单三项断言 → 自动把 Worker 地址写回 `official.html` 并提交。勾 `dry_run` 则只做建库与迁移。

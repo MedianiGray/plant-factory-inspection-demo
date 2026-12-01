@@ -41,11 +41,14 @@ Write（Zone）、Workers Scripts Write、Workers KV Storage Write、Workers Tai
 Workers R2 Storage Write、Account Settings Read——**没有 D1** [3]。所以照模板建出来的 Token
 会在 `d1 create/migrations` 那一步 403。自定义 Token 只加两行，权限面反而更小。
 
-### A2 找 Account ID
+### A2 Account ID：可以不用管
 
-Workers 概览页 <https://dash.cloudflare.com/?to=/:account/workers-and-pages> **右侧栏**
-有 `Account ID`，32 位十六进制，旁边有复制按钮。也可以直接看浏览器地址栏
-`dash.cloudflare.com/<这一串就是 Account ID>/...`。
+体检脚本会用 Token 自己列出它能访问的账号；**只有一个账号时自动采用**，流水线也会自动带下去。
+所以你只配一个 `CLOUDFLARE_API_TOKEN` 就能部署。
+
+只有当 Token 能访问**多个**账号时才要显式指定：Workers 概览页
+<https://dash.cloudflare.com/?to=/:account/workers-and-pages> 右侧栏的 `Account ID`
+（32 位十六进制），或地址栏 `dash.cloudflare.com/<这一串>/...`。
 
 ### A3 灌进仓库 Secrets
 
@@ -53,8 +56,8 @@ Workers 概览页 <https://dash.cloudflare.com/?to=/:account/workers-and-pages> 
 
 | Name | Value | 必填 |
 |---|---|---|
-| `CLOUDFLARE_API_TOKEN` | A1 复制的 40 位字符串 | 是 |
-| `CLOUDFLARE_ACCOUNT_ID` | A2 的 32 位十六进制 | 是 |
+| `CLOUDFLARE_API_TOKEN` | A1 复制的 40 位字符串 | **是（只需这一个）** |
+| `CLOUDFLARE_ACCOUNT_ID` | A2 的 32 位十六进制 | 仅多账号时 |
 | `ADMIN_TOKEN` | 自己定，≥24 位随机字符 | 建议 |
 
 `ADMIN_TOKEN` 是 `/admin` 后台和列表接口的唯一钥匙。不配也能收询盘，但后台永远 401。
@@ -110,7 +113,7 @@ CLOUDFLARE_API_TOKEN=xxx CLOUDFLARE_ACCOUNT_ID=yyy python3 cloud/preflight.py --
 | `Authentication error` / 10000 | Token 已过期或被停用 | 新建一枚，TTL 设长一点 |
 | 建库时 403 / `10000` | Token 缺 `D1 → Edit` | 编辑 Token 权限，重新保存 |
 | 部署时 `not authorized` | Token 缺 `Workers Scripts → Edit` | 同上 |
-| `Unable to determine account` | Account ID 写错或没配 | 按 A2 重取，32 位十六进制 |
+| `无法自动判定` / `Unable to determine account` | Token 能访问多个账号 | 按 A2 显式配 32 位 Account ID |
 | Secret 显示 `***` 但对不上 | Secret 不可回读，只能重设 | 删掉重建 |
 
 ---

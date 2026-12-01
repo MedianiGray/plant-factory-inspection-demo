@@ -25,8 +25,8 @@
 
 | Name | Value |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | 第 1 步复制的 Token |
-| `CLOUDFLARE_ACCOUNT_ID` | 你的 Account ID |
+| `CLOUDFLARE_API_TOKEN` | 第 1 步复制的 Token（必需，配这一个就能跑） |
+| `CLOUDFLARE_ACCOUNT_ID` | 只有 Token 能访问多个账号时才需要；否则流水线自动探出 |
 | `ADMIN_TOKEN` | 自己定一串口令（至少 24 位随机字符，别用弱口令） |
 
 `ADMIN_TOKEN` 是后台 `/admin` 和 `/api/inquiries` 的唯一钥匙；不填流水线会跳过，

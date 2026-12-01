@@ -1,6 +1,7 @@
 name: Deploy Cloud API
 
-# 手动触发。缺 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 时明确报错停下，不会静默失败。
+# 手动触发。必需 Secret 只有 CLOUDFLARE_API_TOKEN 一个：Account ID 缺省时由 preflight 从 Token 探出。
+# 缺 Token 会明确报错停下，不会静默失败。
 # 成功路径：建库（幂等）→ 写真实 database_id → 远端迁移 → 部署 → 探活断言 → 自动把 Worker 地址写回官网页。
 on:
   workflow_dispatch:
@@ -21,6 +22,8 @@ jobs:
   preflight:
     name: 部署前置体检
     runs-on: ubuntu-latest
+    outputs:
+      account_id: ${{ steps.acct.outputs.account_id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,17 +31,24 @@ jobs:
           python-version: '3.12'
       - name: 配置与文件形状（不需要凭据）
         run: python3 cloud/preflight.py --shape
-      - name: 凭据与权限
+      - name: 凭据与权限（只配 Token 也能跑）
+        id: acct
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ needs.preflight.outputs.account_id }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::缺少 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID。按 cloud/GET-CREDENTIALS.md 的 A 路三步拿凭据，配进 Secrets 后重跑。"
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::缺少 CLOUDFLARE_API_TOKEN。按 cloud/GET-CREDENTIALS.md 的 A1 建 Token，配进 Secrets 后重跑。"
             echo "::notice::不想建账号也能先看效果：bash cloud/tunnel-dev.sh（演示级通道）"
             exit 1
           fi
           python3 cloud/preflight.py --live
+          ID="$CLOUDFLARE_ACCOUNT_ID"
+          if [ -z "$ID" ]; then
+            ID=$(python3 cloud/preflight.py --account-only)
+            echo "::notice::未配 ACCOUNT_ID，已从 Token 探到 $ID"
+          fi
+          echo "account_id=$ID" >> "$GITHUB_OUTPUT"
 
   deploy:
     name: 部署 Worker + 远端 D1 迁移
@@ -60,7 +70,7 @@ jobs:
         working-directory: cloud
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ needs.preflight.outputs.account_id }}
         run: |
           set -euo pipefail
           npx wrangler d1 list > /tmp/dbs.txt 2>&1 || true
@@ -81,7 +91,7 @@ jobs:
         working-directory: cloud
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ needs.preflight.outputs.account_id }}
         run: npx wrangler d1 migrations apply plant_factory --remote
 
       - name: 写入管理口令（有就写，没有就跳过）
@@ -89,7 +99,7 @@ jobs:
         working-directory: cloud
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ needs.preflight.outputs.account_id }}
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
         run: |
           if [ -n "${ADMIN_TOKEN:-}" ]; then
@@ -104,7 +114,7 @@ jobs:
         working-directory: cloud
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ needs.preflight.outputs.account_id }}
         run: |
           set -o pipefail
           npx wrangler deploy 2>&1 | tee /tmp/deploy.txt

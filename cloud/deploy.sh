@@ -19,6 +19,13 @@ die()  { printf '  \033[31m×\033[0m %s\n' "$*" >&2; exit 1; }
 step "① 部署前置体检（离线）"
 python3 preflight.py --shape | sed 's/^/  /' || die "形状检查没过，按上面的提示改完再来"
 
+if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+  step "①a 从 Token 探账号 ID"
+  CLOUDFLARE_ACCOUNT_ID=$(python3 preflight.py --account-only) || die "探不到账号 ID，请显式设置 CLOUDFLARE_ACCOUNT_ID"
+  export CLOUDFLARE_ACCOUNT_ID
+  ok "Account ID = $CLOUDFLARE_ACCOUNT_ID"
+fi
+
 if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
   step "①b 凭据与权限（联网）"
   python3 preflight.py --live | sed 's/^/  /' || die "凭据检查没过：缺权限就按 cloud/GET-CREDENTIALS.md 补"
