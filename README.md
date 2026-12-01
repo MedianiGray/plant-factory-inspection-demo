@@ -295,6 +295,34 @@ python3 scripts/build_offline_pkg.py --check   # 校验：包内 index.html 与�
 
 没配 `FEISHU_WEBHOOK` 时脚本直接跳过、退出码 0，不会让巡检因为“没配通知”而变红。
 
+## 询盘后端与“在国内打不开 workers.dev 怎么办”
+
+官网页的联系卡接的是 Cloudflare Worker（`plant-factory-inquiry.3534226279.workers.dev`），
+数据落在 D1 库 `plant_factory` 的 `inquiries` 表；后台页 `/admin` 需要 `ADMIN_TOKEN`。
+
+实测过的两件事，写下来免得下次又怀疑人生：
+
+1. **本机 / 部分校园网对 `*.workers.dev` 的 DNS 被改写**，访问一律是 `envoy` 的 503，
+   连不存在的子域 `definitely-not-exist-xyz987.workers.dev` 也一样返回 503。所以**本地 curl 打不通不代表部署失败**。
+   判断 Worker 死活只认两处：GitHub Actions 的 `Cloud Smoke`（外部视角，7 条断言），
+   以及 `api.cloudflare.com`（Cloudflare 自家接口，本机是通的）。
+2. **不改 hosts 也能看询盘**：`cloud/inbox.py` 直接走 D1 的 HTTP API 读写，绕过 `workers.dev`。
+
+```bash
+python3 cloud/inbox.py                 # 最近 20 条，时间已转成本机时区
+python3 cloud/inbox.py --limit 200
+python3 cloud/inbox.py --csv inbox.csv  # 导出 CSV，Excel 直接开（带 BOM）
+```
+
+凭据放 `~/.cloudflare/token`（600，`Account → D1 → Edit` 权限即可）。
+
+页面这边对“打不通”的处理是**静默降级**：探测 `/api/health` 成功才显示绿色“已接通”，
+不通就把这行收起来，不挂红字吓人；真点了提交再失败，才展开邮件 / 仓库两条通道。
+这样在国内打开页面看到的是一张干净的联系卡，而不是一条“不可达”。
+
+Cloud Smoke 每次跑会真写一条 `[自检]` 询盘（用来证明“接口 → D1”整条链是通的），
+Worker 的每日任务会把 2 小时以上的 `[自检]` 行清掉，90 天的正常清理照旧。
+
 ## 作者
 
 覃祖悦 · 网络工程技术（本）2502 · 广西农业职业技术大学 信息工程学院
