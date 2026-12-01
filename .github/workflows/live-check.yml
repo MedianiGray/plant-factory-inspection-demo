@@ -42,6 +42,21 @@ jobs:
           python3 scripts/live_audit.py $extra 2>&1 | tee .verify/live-audit.log
           exit "${PIPESTATUS[0]}"
 
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        if: inputs.quick != true
+
+      - name: 体感体检（首次字节 / 静置不自启 / 整页重量）
+        id: perf
+        if: inputs.quick != true
+        continue-on-error: true
+        shell: bash
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          python3 scripts/live_perf.py --json .verify/perf.json 2>&1 | tee -a .verify/live-audit.log
+          exit "${PIPESTATUS[0]}"
+
       - name: 把结论写进 job 摘要
         if: always()
         run: |
@@ -54,7 +69,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 失败时开一条 issue
-        if: steps.audit.outcome == 'failure'
+        if: steps.audit.outcome == 'failure' || steps.perf.outcome == 'failure'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -74,7 +89,7 @@ jobs:
           fi
 
       - name: 失败时推一条到飞书（配了 FEISHU_WEBHOOK 才发）
-        if: steps.audit.outcome == 'failure'
+        if: steps.audit.outcome == 'failure' || steps.perf.outcome == 'failure'
         shell: bash
         env:
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
@@ -82,7 +97,7 @@ jobs:
         run: bash scripts/notify_feishu.sh .verify/live-audit.log "线上体检失败（$(date -u +%F)）"
 
       - name: 恢复后自动收尾
-        if: steps.audit.outcome == 'success'
+        if: steps.audit.outcome == 'success' && steps.perf.outcome == 'success'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -96,5 +111,5 @@ jobs:
           fi
 
       - name: 体检没过就让本作业红
-        if: steps.audit.outcome == 'failure'
+        if: steps.audit.outcome == 'failure' || steps.perf.outcome == 'failure'
         run: exit 1
