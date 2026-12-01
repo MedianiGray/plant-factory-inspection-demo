@@ -39,6 +39,10 @@ jobs:
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: python3 scripts/ci_a11y.py
+      - name: 体感预算（首次字节 / 静置不自启 / 整页重量 / CLS）
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: python3 scripts/live_perf.py --serve --http-port 8798
 
   ui-test:
     name: 联系卡交互回归（真浏览器）

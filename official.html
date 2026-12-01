@@ -1310,8 +1310,20 @@
   }
   fr.addEventListener('load', function(){ if(started){ tLoad=performance.now(); setTimeout(ready, 400); } });
   document.getElementById('load-demo').addEventListener('click', loadDemo);
-  // 不等滚到本节：页面打开 3 秒就先把演示拉起来，答辩时走过去已经就绪
-  function autoStart(){ setTimeout(function(){ if(!started) loadDemo(); }, 3000); }
+  // 桌面 + 快网才提前把演示拉起来（答辩时走过去已经就绪）。
+  // 手机或省流/慢网一律等你滚到本节或点按钮：演示页体量 1 MB 级，不该让不看的人付这笔流量。
+  function mayPrewarm(){
+    try{
+      var c = navigator.connection || {};
+      if (c.saveData) return false;
+      if (/^(slow-2g|2g|3g)$/.test(c.effectiveType || '')) return false;
+    }catch(e){}
+    return window.innerWidth >= 1024;
+  }
+  function autoStart(){
+    if(!mayPrewarm()){ txt.textContent='演示未载入 · 滚到本节或点按钮开始'; return; }
+    setTimeout(function(){ if(!started) loadDemo(); }, 3000);
+  }
   if (document.readyState === 'complete') autoStart();
   else window.addEventListener('load', autoStart, {once:true});
   if ('IntersectionObserver' in window) {
