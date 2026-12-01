@@ -161,6 +161,7 @@
 
   /* ── 图片位：三维渲染示意（非现场照片） ── */
   .hero-shot{margin:0;}
+  picture{display:block;}
   .hero-shot img{display:block;width:100%;height:auto;border-radius:12px;
     border:1px solid rgba(255,255,255,.16);box-shadow:0 44px 96px -54px rgba(0,0,0,.95);}
   .hero-shot figcaption{margin-top:13px;font-size:10.5px;line-height:1.85;color:#8299b2;}
@@ -720,7 +721,10 @@
         </nav>
       </div>
       <figure class="hero-shot">
-        <img src="assets/opt/hero-hall.jpg" alt="高架叶菜种植架与移动巡检车的三维渲染示意，不是现场照片" width="1800" height="1013" fetchpriority="high" decoding="async"/>
+        <picture>
+          <source type="image/webp" srcset="assets/opt/hero-hall.webp"/>
+          <img src="assets/opt/hero-hall.jpg" alt="高架叶菜种植架与移动巡检车的三维渲染示意，不是现场照片" width="1800" height="1013" fetchpriority="high" decoding="async"/>
+        </picture>
         <figcaption><b>三维渲染示意，不是现场照片。</b>多层架体、通道里的巡检车、第 2 层第 4 格的琥珀提示，对应下方 09 号位的讲法。</figcaption>
       </figure>
     </div>
@@ -776,7 +780,10 @@
       </div>
       <div class="panels">
         <figure class="plate" style="margin:0">
-          <img src="assets/opt/coverage-gap.jpg" alt="固定摄像头视锥在层间的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
+          <picture>
+            <source type="image/webp" srcset="assets/opt/coverage-gap.webp"/>
+            <img src="assets/opt/coverage-gap.jpg" alt="固定摄像头视锥在层间的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
+          </picture>
           <figcaption><b>覆盖示意，不是现场照片。</b>架顶固定机位各自往下打一束视锥，蓝色之外就是没有数据的地方。</figcaption>
         </figure>
         <div class="panel-side">
@@ -879,7 +886,10 @@
       </div>
       <div class="flowfigs">
         <figure class="plate">
-          <img src="assets/opt/agv-point.jpg" alt="移动巡检车停在架位前做近距离拍摄的三维渲染示意" width="1800" height="1581" loading="lazy" decoding="async"/>
+          <picture>
+            <source type="image/webp" srcset="assets/opt/agv-point.webp"/>
+            <img src="assets/opt/agv-point.jpg" alt="移动巡检车停在架位前做近距离拍摄的三维渲染示意" width="1800" height="1581" loading="lazy" decoding="async"/>
+          </picture>
           <figcaption><b>到点复核示意，不是现场照片。</b>车停在架位前、相机正对叶片，取景框角标落在叶面上；记录板只是轮廓，避免暗示已有硬件。</figcaption>
         </figure>
 <figure class="boards">
@@ -959,7 +969,10 @@
           <div class="v"><span>本方案新增。</span>把告警翻译成任务卡、把画面与口径整理成记录草稿；不直接控制任何执行机构，结论由人给出。对应建设方案里「数字孪生」实训模块再往前一步。</div></div>
       </div>
       <figure class="plate" style="margin:0;max-width:100%">
-        <img src="assets/opt/stack-five.jpg" alt="五层技术底座的等距剖面示意" width="1424" height="2106" loading="lazy" decoding="async"/>
+        <picture>
+          <source type="image/webp" srcset="assets/opt/stack-five.webp"/>
+          <img src="assets/opt/stack-five.jpg" alt="五层技术底座的等距剖面示意" width="1424" height="2106" loading="lazy" decoding="async"/>
+        </picture>
         <figcaption><b>剖面示意，不是现场照片。</b>自下而上：感知 → 传输 → 平台 → 智能体 → 应用；每层只做各层的事，跨层不越权。</figcaption>
       </figure>
       </div>
