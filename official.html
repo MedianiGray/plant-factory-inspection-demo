@@ -1136,6 +1136,7 @@
       </div>
       <div class="log">
         <ol class="loglist">
+          <li><span class="d">2026-12-01</span><span class="t">云端询盘后端落地：Worker + D1，链路本地验证（校验/限流/CORS/落库）；页面默认仍走仓库通道，配地址即切换</span><span class="g">云端</span></li>
           <li><span class="d">2026-12-01</span><span class="t">首图加 preload，LCP 实测 2.2 s → 0.9 s（同机热连接）；表单补 noscript 兜底；修标题层级跳级与 OpenHarmony 死链</span><span class="g">性能</span></li>
           <li><span class="d">2026-12-01</span><span class="t">四张图改 WebP（再省 469 KB，图集 −34%），JPEG 留作回退；联系卡补邮箱，点开即写</span><span class="g">发布</span></li>
           <li><span class="d">2026-12-01</span><span class="t">四张图压到 1.34 MB（省 571 KB），补尺寸标注与懒加载；表单加无障碍标签；社交卡片改大图并指向压后图</span><span class="g">性能</span></li>
@@ -1552,10 +1553,30 @@
             + '&body=' + encodeURIComponent(body);
     return { url: url, body: body };
   }
+  var CLOUD = ''; /* 部署云端接口后填地址，如 https://plant-factory-inquiry.xxx.workers.dev */
+  if (CLOUD) tip.textContent = '只填这三项；提交到本项目自建接口，只存必要信息，不统计访问。';
+  if (CLOUD) tip.textContent = '只填这三项；提交到本项目自建接口，只存必要信息，不统计访问。';
   f.addEventListener('submit', function(e){
     e.preventDefault();
     if (!elName.value.trim() || !elCont.value.trim() || !elSpec.value.trim()){
       tip.textContent = '三项都填一下：称呼、联系方式、棚型。'; return;
+    }
+    if (CLOUD){
+      tip.textContent = '正在提交…';
+      fetch(CLOUD.replace(/\/$/, '') + '/api/inquiry', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name: elName.value.trim(), contact: elCont.value.trim(), spec: elSpec.value.trim(), hp: '' })
+      }).then(function(r){ return r.json().catch(function(){ return {}; }); })
+        .then(function(d){
+          if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
+          tip.textContent = '已收到，按这个棚型回你；不必再开仓库页。';
+        })
+        .catch(function(){
+          window.open(build().url, '_blank', 'noopener');
+          tip.textContent = '云接口没接通，已改走仓库通道：点 Submit 就发出去。';
+        });
+      return;
     }
     window.open(build().url, '_blank', 'noopener');
     tip.textContent = '已打开仓库页，点 Submit 就发出去；不想提交就复制文字走别的渠道。';

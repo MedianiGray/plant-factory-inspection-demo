@@ -1,0 +1,14 @@
+{
+  "name": "plant-factory-inquiry",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8788",
+    "db:local": "wrangler d1 execute plant_factory --local --file=migrations/0001_init.sql",
+    "deploy": "wrangler deploy",
+    "db:remote": "wrangler d1 execute plant_factory --remote --file=migrations/0001_init.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

@@ -1,0 +1,13 @@
+name = "plant-factory-inquiry"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "plant_factory"
+database_id = "00000000-0000-4000-8000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+IP_SALT = "salt-b"
+ALLOWED_ORIGINS = "https://medianigray.github.io,https://www.medianigray.github.io,http://127.0.0.1:8788,http://localhost:8788,null"
