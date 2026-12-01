@@ -1632,7 +1632,7 @@ window.addEventListener('message', function(e){
          + '?subject=' + encodeURIComponent('要方案：' + elSpec.value.trim().slice(0, 28))
          + '&body=' + encodeURIComponent(b.body);
   }
-  var CLOUD = ''; /* 部署云端接口后填地址，如 https://plant-factory-inquiry.xxx.workers.dev */
+  var CLOUD = 'https://plant-factory-inquiry.3534226279.workers.dev'; /* 部署云端接口后填地址，如 https://plant-factory-inquiry.xxx.workers.dev */
   var state = document.getElementById('cloud-state');
   function setState(text, cls){ if (!state) return; state.hidden = false; state.textContent = text; state.className = 'tip' + (cls ? ' ' + cls : ''); }
   function offerChannels(msg){ if (go) go.hidden = false; tip.className = 'tip'; tip.textContent = msg; }

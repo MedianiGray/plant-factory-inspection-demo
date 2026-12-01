@@ -6,7 +6,7 @@
 后端用本脚本内置的小桩（/api/health、/api/inquiry、可切失败），
 所以不碰真实网络，也不会产生任何真实询盘。
 """
-import base64, json, os, random, shutil, subprocess, sys, tempfile, threading, time
+import base64, json, os, random, re, shutil, subprocess, sys, tempfile, threading, time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -59,9 +59,12 @@ class Stub(BaseHTTPRequestHandler):
         if not os.path.isfile(f):
             self.send_response(404); self.end_headers(); return
         body = open(f, 'rb').read()
-        if f == PAGE and 'CLOUD_OVERRIDE' in os.environ:
-            body = body.replace(b"var CLOUD = '';",
-                                ("var CLOUD = '%s';" % os.environ['CLOUD_OVERRIDE']).encode(), 1)
+        if f == PAGE:
+            # 测试自己控制 CLOUD：默认态强制置空（否则会去打线上 Worker，本机网络到不了），
+            # 云端态换成桩地址。这样用例与生产配置解耦。
+            target = os.environ.get('CLOUD_OVERRIDE', '')
+            body = re.sub(rb"var CLOUD = '[^']*';",
+                          ("var CLOUD = '%s';" % target).encode(), body, count=1)
         self.send_response(200)
         ct = 'text/html; charset=utf-8' if f.endswith('.html') else 'application/octet-stream'
         self.send_header('Content-Type', ct)

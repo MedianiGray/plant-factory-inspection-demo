@@ -65,6 +65,12 @@ jobs:
           [ "$code" = "401" ] || { echo "无口令读列表应 401，实际 $code"; exit 1; }
           echo "后台页 200 + CSP/DENY，无口令 401"
 
+      - name: 官网页确实接了这台 Worker
+        run: |
+          curl -sL --retry 3 --retry-all-errors "$SITE/plant-factory-inspection-demo/official.html" -o /tmp/off.html
+          grep -q "var CLOUD = '$WORKER';" /tmp/off.html || { echo "::error::官网页 CLOUD 没指向 $WORKER"; grep -o "var CLOUD = '[^']*'" /tmp/off.html || true; exit 1; }
+          echo "页面已接：$(grep -o "var CLOUD = '[^']*'" /tmp/off.html)"
+
       - name: 未知路径 404
         run: |
           code=$(curl -s -o /dev/null -w '%{http_code}' "$WORKER/nope")
