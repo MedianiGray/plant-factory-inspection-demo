@@ -16,6 +16,7 @@ on:
 
 env:
   WORKER: https://plant-factory-inquiry.3534226279.workers.dev
+  PAGES: https://plant-factory-api.pages.dev
   SITE: https://medianigray.github.io
 
 jobs:
@@ -81,6 +82,30 @@ jobs:
           echo "::error::官网页 CLOUD 没指向 $WORKER"
           grep -o "var CLOUD = '[^']*'" /tmp/off.html || true
           exit 1
+
+      - name: Pages 镜像也活着（国产网络主线）
+        run: |
+          set -e
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /tmp/ph.json -w '%{http_code}' --retry 3 --retry-all-errors "$PAGES/api/health" || true)
+            [ "$code" = "200" ] && break
+            echo "第 $i 次：HTTP $code，15 秒后再看"; sleep 15
+          done
+          [ "$code" = "200" ] || { echo "::error::Pages 健康检查 $code"; exit 1; }
+          python3 -c "import json;d=json.load(open('/tmp/ph.json'));assert d.get('ok') is True, d"
+          echo "Pages 健康检查 200"
+
+      - name: Pages 镜像：提交与鉴权
+        run: |
+          set -e
+          c1=$(curl -s -o /tmp/pp1 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" \
+               -d '{"name":"Pages","contact":"pages@example.com","spec":"[自检] Pages 镜像，2 小时后自动清"}' "$PAGES/api/inquiry")
+          [ "$c1" = "201" ] || { echo "::error::Pages 提交 $c1"; cat /tmp/pp1; exit 1; }
+          c2=$(curl -s -o /dev/null -w '%{http_code}' "$PAGES/api/inquiries")
+          [ "$c2" = "401" ] || { echo "::error::Pages 无口令应 401，实际 $c2"; exit 1; }
+          c3=$(curl -s -o /dev/null -w '%{http_code}' "$PAGES/admin")
+          [ "$c3" = "200" ] || { echo "::error::Pages 后台页 $c3"; exit 1; }
+          echo "Pages 提交 201 / 无口令 401 / 后台 200"
 
       - name: 未知路径 404
         run: |
