@@ -17,6 +17,8 @@ jobs:
           python-version: '3.12'
       - name: 静态检查
         run: python3 scripts/ci_check.py
+      - name: 整站验收
+        run: python3 scripts/site_audit.py
 
   a11y:
     name: 无障碍门禁（axe）
