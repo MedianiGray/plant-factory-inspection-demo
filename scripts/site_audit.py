@@ -137,5 +137,12 @@ need('raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/d
      '离线包主按钮走仓库镜像（直链被边缘限流时不至于下坏）')
 need('download/plant-factory-demo-1.6.0.zip' in ohtml, '本站直链仍保留（镜像被墙时还有一条路）')
 
+# 下载要先核对哈希：页面 JS 里的期望值、每个入口挂的通道列表，都得跟真实文件对齐
+need(f"var SHA='{zsha}'" in ohtml, '页面核对逻辑里的 SHA-256 与离线包真实哈希一致')
+chs = re.findall(r'data-ch="([^"]+)"', ohtml)
+need(len(chs) == 4, f'四个下载入口都挂了通道列表（实际 {len(chs)} 个）', chs)
+need(all('raw.githubusercontent.com' in c and 'download/plant-factory-demo-1.6.0.zip' in c for c in chs),
+     '每个入口都同时备着镜像与本站直链两条通道')
+
 print('\n结果：' + ('通过' if not fails else f'{len(fails)} 项失败'))
 sys.exit(0 if not fails else 1)

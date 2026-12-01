@@ -263,6 +263,8 @@
   .print-only{display:none;}      /* 只给纸面看的段落：屏幕上不出现 */
   .lede{font-size:15px;line-height:1.95;color:var(--ink2);max-width:760px;}
   .note{font-size:11.5px;line-height:1.9;color:var(--dim);}
+  .dl-state.ok{color:#7fe0b0;font-weight:600}
+  .dl-state.warn{color:#ffb4a8;font-weight:600}
   .note a{text-decoration:underline;text-underline-offset:2px;}
   .q{border-left:1px solid var(--accent);padding:2px 0 2px 22px;font-size:17.5px;line-height:1.8;color:var(--ink);max-width:900px;}
 
@@ -716,7 +718,7 @@
           <a class="btn p" href="#demo">进入在线演示 ↓</a>
           <a class="btn" href="#contact">要方案 / 约参观 →</a>
           <a class="btn" href="slides.html" target="_blank" rel="noopener">看十页 PPT ↗</a>
-          <a class="link" href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip">下载离线包 · 396 KB</a>
+          <a class="link" href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip|download/plant-factory-demo-1.6.0.zip">下载离线包 · 396 KB</a>
         </div>
         <p class="trust">参数逐条标出处 · 断网可演示 · 单文件，无第三方统计与追踪</p>
         <div class="meta">
@@ -1006,10 +1008,11 @@
       <div class="res">
         <div class="c"><b>官网页</b><i>official.html</i><p>你正在看的这页。门面与内嵌演示放在一起，参数标出处。</p><a href="official.html">当前页面</a></div>
         <div class="c"><b>在线演示</b><i>index.html</i><p>可操作的三维巡检：点位、场景编辑、图片与记录面板。</p><a href="index.html" target="_blank" rel="noopener">打开 ↗</a></div>
-        <div class="c"><b>离线包</b><i>plant-factory-demo-1.6.0.zip</i><p>405,110 字节，解压双击「启动演示.bat」，断网教室可用。校验值 <span class="mono">SHA-256 96ad 254c 4bc9 5526…</span></p><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip">下载 ↗</a><a href="download/plant-factory-demo-1.6.0.zip" style="margin-left:10px">本站直链</a></div>
+        <div class="c"><b>离线包</b><i>plant-factory-demo-1.6.0.zip</i><p>405,110 字节，解压双击「启动演示.bat」，断网教室可用。校验值 <span class="mono">SHA-256 96ad 254c 4bc9 5526…</span></p><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip|download/plant-factory-demo-1.6.0.zip">下载 ↗</a><a href="download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-left:10px">本站直链</a></div>
         <div class="c"><b>网页版 PPT</b><i>slides.html · 10 页</i><p>浏览器里翻页投屏，<span class="mono">F</span> 全屏、<span class="mono">N</span> 讲稿、<span class="mono">P</span> 打印；不依赖飞书。</p><a href="slides.html" target="_blank" rel="noopener">打开 ↗</a></div>
       </div>
-      <p class="note" style="margin-top:14px">离线包 396 KB，本站直链偶发被 GitHub Pages 边缘限流（可能中途断开或返回 503），所以主按钮走仓库镜像；两条都是同一个文件，下载后可核对 <span class="mono">SHA-256 96ad 254c 4bc9 5526…</span>（完整值 96ad254c4bc95526b7c982c50de556b8…）。</p>
+      <p class="note" style="margin-top:14px">离线包 396 KB。点下载会先把包取进内存、用浏览器自带的 SHA-256 核对，<b>对得上才存盘</b>：对不上或通道 503，会自动换另一条（仓库镜像 ↔ 本站直链），两条都不行才交回浏览器直接下载。页面声明的完整值 <span class="mono">96ad254c4bc95526b7c982c50de556b8…f87</span>，存下的文件可自行复核。</p>
+      <p class="note dl-state" id="dl-state" aria-live="polite" style="display:none"></p>
       <div class="refs">
         <div class="h">参考的五个入口 · 老师提供，原样引用</div>
         <div class="list">
@@ -1232,7 +1235,7 @@
         <a href="official.html">官网页</a>
         <a href="index.html">三维巡检演示</a>
         <a href="slides.html">网页版 PPT · 十页</a>
-        <a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip">离线包 · 396 KB</a>
+        <a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip|download/plant-factory-demo-1.6.0.zip">离线包 · 396 KB</a>
       </div>
       <div>
         <b>资料</b>
@@ -1693,6 +1696,89 @@ window.addEventListener('message', function(e){
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, fallback);
     } else { fallback(); }
+  });
+})();
+</script>
+
+<script>
+/* 离线包下载：先取进内存、核对 SHA-256，对得上才存盘；通道不通或给错版本就换下一条。
+   没有 WebCrypto / fetch 的老浏览器直接放行锚点，退回浏览器原生下载。 */
+(function(){
+  var NAME='plant-factory-demo-1.6.0.zip';
+  var SHA='96ad254c4bc95526b7c982c50de556b8956205d4d99d4379c2528f4700c61f87';
+  var st=document.getElementById('dl-state');
+  var busy=false;
+  function say(t, tone){
+    if(!st) return;
+    st.style.display='block';
+    st.className='note dl-state'+(tone?' '+tone:'');
+    st.textContent=t;
+  }
+  function hex(d){
+    var a=new Uint8Array(d), s='', i;
+    for(i=0;i<a.length;i++) s+=(a[i]<16?'0':'')+a[i].toString(16);
+    return s;
+  }
+  function get(u){
+    return new Promise(function(res, rej){
+      var ctl=null, tid;
+      try{ if(window.AbortController) ctl=new AbortController(); }catch(e){}
+      tid=setTimeout(function(){ if(ctl) ctl.abort(); rej(new Error('超时')); }, 30000);
+      fetch(u,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.arrayBuffer();
+      }).then(function(b){ clearTimeout(tid); res(b); }, function(e){ clearTimeout(tid); rej(e); });
+    });
+  }
+  function save(buf){
+    var url=URL.createObjectURL(new Blob([buf],{type:'application/zip'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=NAME;
+    a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 5000);
+  }
+  function run(el){
+    var ch=(el.getAttribute('data-ch')||'').split('|').filter(Boolean);
+    if(!ch.length) return;
+    busy=true;
+    say('正在取包并核对 SHA-256…');
+    var i=0, why='';
+    function step(){
+      if(i>=ch.length){
+        busy=false;
+        say('两条通道都没核对通过（'+why+'）。已交回浏览器直接下载：它会自己重试，下完请核对 SHA-256。','warn');
+        window.location.href=ch[0];
+        return;
+      }
+      var u=ch[i];
+      get(u).then(function(buf){
+        return crypto.subtle.digest('SHA-256', buf).then(function(d){
+          var got=hex(d);
+          if(got===SHA){
+            busy=false; save(buf);
+            say('已核对通过（SHA-256 '+SHA.slice(0,8)+'…），文件正在保存。','ok');
+          }else{
+            i++; why='收到的文件哈希是 '+got.slice(0,8)+'…，与页面声明不符';
+            say('这条通道给的不是这一版（'+got.slice(0,8)+'…），换下一条…');
+            step();
+          }
+        });
+      }, function(e){
+        i++; why='通道不可用（'+e.message+'）';
+        say('这条通道不通（'+e.message+'），换下一条…');
+        step();
+      });
+    }
+    step();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ch]'), function(el){
+    el.addEventListener('click', function(ev){
+      if(busy){ ev.preventDefault(); return; }
+      if(!(window.fetch&&window.crypto&&crypto.subtle&&crypto.subtle.digest&&window.Blob&&window.URL&&URL.createObjectURL)) return;
+      ev.preventDefault();
+      run(el);
+    });
   });
 })();
 </script>

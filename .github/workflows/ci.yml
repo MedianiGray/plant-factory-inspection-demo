@@ -61,6 +61,10 @@ jobs:
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: python3 scripts/ui_test.py
+      - name: 离线包下载核对（正常 / 换道 / 全失败 / 无 WebCrypto）
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: python3 scripts/dl_test.py
 
   worker-test:
     name: 云端接口回归（本地 D1）
