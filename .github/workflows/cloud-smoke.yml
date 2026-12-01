@@ -9,6 +9,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/cloud-smoke.yml'
+  schedule:
+    # 每 6 小时自动验一次线上 Worker：本机验不了的地方，让 GitHub 的机器替我们验
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 env:
