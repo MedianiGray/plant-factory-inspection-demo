@@ -172,6 +172,18 @@ try:
          seen[:160])
     need('himegikudirtsir@outlook.com' in seen, '邮箱在运行时还原（不是删掉了）')
 
+    # ── A2. 参数表折叠：默认 6 行，展开给全表 ──
+    load(f'http://127.0.0.1:{PORT}/official.html', wait=2)
+    need(ev("getComputedStyle(document.querySelector('#spec-table tr.extra')).display") == 'none',
+         '参数表默认只露 6 行',
+         ev("getComputedStyle(document.querySelector('#spec-table tr.extra')).display"))
+    ev("document.getElementById('spec-more').click()")
+    time.sleep(0.2)
+    need(ev("getComputedStyle(document.querySelector('#spec-table tr.extra')).display") != 'none',
+         '点展开后 12 行全部可见')
+    need(ev("document.getElementById('spec-more').getAttribute('aria-expanded')") == 'true',
+         '展开按钮的 aria-expanded 同步')
+
     # ── B. 云端已配置态 ──
     Stub.failing = False
     os.environ['CLOUD_OVERRIDE'] = f'http://127.0.0.1:{PORT}'
