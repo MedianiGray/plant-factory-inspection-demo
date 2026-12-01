@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """云端接口回归测试：起本地 wrangler（miniflare + 本地 D1），逐条打接口并断言状态码。"""
 import json, os, shutil, signal, subprocess, sys, time, urllib.request, urllib.error
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLOUD = os.path.join(ROOT, 'cloud')
@@ -16,6 +17,10 @@ def prep():
     print('· 建本地 D1 表')
     subprocess.run(['npx', '--no-install', 'wrangler', 'd1', 'execute', 'plant_factory',
                     '--local', f'--persist-to={PERSIST}', '--file=migrations/0001_init.sql'],
+                   cwd=CLOUD, env=env, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(['npx', '--no-install', 'wrangler', 'd1', 'execute', 'plant_factory',
+                    '--local', f'--persist-to={PERSIST}', '--file=migrations/0002_indexes.sql'],
                    cwd=CLOUD, env=env, check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -65,6 +70,8 @@ def main():
         expect('缺字段', post({'name': 'x', 'contact': '', 'spec': ''})[0], 422)
         expect('联系非法', post({'name': 'x', 'contact': 'abc', 'spec': 'y'})[0], 422)
         expect('超长棚型', post({'name': 'x', 'contact': 'a@b.co', 'spec': '长' * 300})[0], 422)
+        expect('微信号带前缀可接受', post({'name': 'x', 'contact': '微信：wang_agri', 'spec': 'y'})[0], 201)
+        expect('手机带前缀可接受', post({'name': 'x', 'contact': '手机 13800138000', 'spec': 'y'})[0], 201)
         expect('蜜罐', post({'name': 'bot', 'contact': 'a@b.co', 'spec': 'x', 'hp': '1'})[0], 400)
 
         for i in range(4):
@@ -112,6 +119,39 @@ def main():
         body = raw5.decode('utf-8')
         expect('CSV 带 BOM', body.startswith('\ufeff'), True)
         expect('CSV 表头', body.splitlines()[0].strip('\ufeff'), '"id","name","contact","spec","created_at"')
+
+        # 分页 / 搜索 / 统计 / 后台页
+        code_l, _, raw_l = admin('/api/inquiries?limit=2')
+        expect('limit=2 生效', len(json.loads(raw_l)['items']), 2)
+        _, _, raw_q = admin('/api/inquiries?q=' + quote('6 层'))
+        expect('搜索命中', any('6 层' in r['spec'] for r in json.loads(raw_q)['items']), True)
+        _, _, raw_q0 = admin('/api/inquiries?q=zzz-not-exist')
+        expect('搜索落空', len(json.loads(raw_q0)['items']), 0)
+        _, _, raw_c = admin('/api/inquiries?format=csv&q=' + quote('6 层'))
+        expect('CSV 支持过滤', '6 层' in raw_c.decode('utf-8'), True)
+
+        def code_of(path, headers=None):
+            req = urllib.request.Request(BASE + path, headers=headers or {})
+            try:
+                return urllib.request.urlopen(req, timeout=10).status
+            except urllib.error.HTTPError as e:
+                return e.code
+
+        expect('无 token 统计', code_of('/api/stats'), 401)
+        expect('错误 token 列表', code_of('/api/inquiries', {'Authorization': 'Bearer wrong'}), 401)
+        _, _, raw_s = admin('/api/stats')
+        st = json.loads(raw_s)
+        expect('统计可读', st.get('ok'), True)
+        expect('累计条数 > 0', st.get('total', 0) > 0, True)
+        expect('近 7 日有数据', isinstance(st.get('last7'), list), True)
+
+        req_adm = urllib.request.Request(BASE + '/admin')
+        r_adm = urllib.request.urlopen(req_adm, timeout=10)
+        expect('后台页 200', r_adm.status, 200)
+        expect('后台页 Content-Type', r_adm.headers.get('Content-Type','').split(';')[0], 'text/html')
+        expect('后台页带 CSP', 'Content-Security-Policy' in dict(r_adm.headers), True)
+        expect('后台页禁 iframe', r_adm.headers.get('X-Frame-Options'), 'DENY')
+        expect('未知路由 404', code_of('/api/nope'), 404)
 
         # 过期清理：插一条 120 天前的记录，触发 scheduled 后应被删掉
         old_date = '2026-07-01T00:00:00.000Z'

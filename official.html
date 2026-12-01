@@ -220,6 +220,10 @@
   .ask .send{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:4px;}
   .ask .send .btn{cursor:pointer;font:inherit;}
   .ask .tip{font-size:11px;color:#8299b2;line-height:1.7;}
+  .ask .tip.ok,.ask .tip.bad{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-family:var(--mono,ui-monospace,Menlo,monospace)}
+  .ask .tip.ok::before,.ask .tip.bad::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .ask .tip.ok{color:#0f7b49}
+  .ask .tip.bad{color:#a8352b}
   .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
   @media (min-width:901px){ #faq .rows{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:520px){ .ask .row2{grid-template-columns:1fr;} }
@@ -1139,6 +1143,7 @@
       <div class="log">
         <ol class="loglist">
           <li><span class="d">2026-12-01</span><span class="t">云端询盘后端落地：Worker + D1，链路本地验证（校验/限流/CORS/落库）；页面默认仍走仓库通道，配地址即切换</span><span class="g">云端</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">云端补上后台：口令鉴权的查询/搜索/统计/CSV 导出，页面显示接口是否真接通；联系方式放宽到“微信：xxx”这类写法</span><span class="g">云端</span></li>
           <li><span class="d">2026-12-01</span><span class="t">首图加 preload，LCP 实测 2.2 s → 0.9 s（同机热连接）；表单补 noscript 兜底；修标题层级跳级与 OpenHarmony 死链</span><span class="g">性能</span></li>
           <li><span class="d">2026-12-01</span><span class="t">四张图改 WebP（再省 469 KB，图集 −34%），JPEG 留作回退；联系卡补邮箱，点开即写</span><span class="g">发布</span></li>
           <li><span class="d">2026-12-01</span><span class="t">四张图压到 1.34 MB（省 571 KB），补尺寸标注与懒加载；表单加无障碍标签；社交卡片改大图并指向压后图</span><span class="g">性能</span></li>
@@ -1169,6 +1174,7 @@
                 <button class="btn s" type="button" id="copy-ask">复制这段文字</button>
               </div>
               <span class="tip" id="ask-tip">只填这三项；内容写进你点开的那条链接，本页不收集、不统计。</span>
+              <span class="tip" id="cloud-state" aria-live="polite">接口：未启用，表单走仓库通道</span>
             </form>
             <noscript><p class="tip" style="margin-top:10px">脚本被禁用时：直接写信到 &#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;，或到 <a href="https://github.com/MedianiGray/plant-factory-inspection-demo/issues/new" style="color:inherit;text-decoration:underline">仓库提一条 issue</a>。</p></noscript>
           </div>
@@ -1564,8 +1570,18 @@ window.addEventListener('message', function(e){
     return { url: url, body: body };
   }
   var CLOUD = ''; /* 部署云端接口后填地址，如 https://plant-factory-inquiry.xxx.workers.dev */
-  if (CLOUD) tip.textContent = '只填这三项；提交到本项目自建接口，只存必要信息，不统计访问。';
-  if (CLOUD) tip.textContent = '只填这三项；提交到本项目自建接口，只存必要信息，不统计访问。';
+  var state = document.getElementById('cloud-state');
+  function setState(text, cls){ if (!state) return; state.textContent = text; state.className = 'tip' + (cls ? ' ' + cls : ''); }
+  if (CLOUD){
+    tip.textContent = '只填这三项；提交到本项目自建接口，只存必要信息，不统计访问。';
+    var host = CLOUD.replace(/^https?:\/\//,'').replace(/\/$/,'');
+    setState('接口：探测中 · ' + host);
+    var timer = setTimeout(function(){ setState('接口：探测超时，表单会回落到仓库通道', 'bad'); }, 5000);
+    fetch(CLOUD.replace(/\/$/,'') + '/api/health', {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ clearTimeout(timer); if (d && d.ok) setState('接口：已接通 · ' + host, 'ok'); else setState('接口：不可达，表单会回落到仓库通道', 'bad'); })
+      .catch(function(){ clearTimeout(timer); setState('接口：不可达，表单会回落到仓库通道', 'bad'); });
+  }
   f.addEventListener('submit', function(e){
     e.preventDefault();
     if (!elName.value.trim() || !elCont.value.trim() || !elSpec.value.trim()){
