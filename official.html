@@ -1640,13 +1640,13 @@ window.addEventListener('message', function(e){
     tip.textContent = '只填这三项，提交到本项目自建接口；只存必要信息，不统计访问。';
     var host = CLOUD.replace(/^https?:\/\//, '').replace(/\/$/, '');
     setState('在线登记：探测中 · ' + host);
-    var timer = setTimeout(function(){ setState('在线登记：探测超时，可用下面两条通道', 'bad'); offerChannels('在线登记没响应，选一条通道发出去：'); }, 5000);
+    var timer = setTimeout(function(){ setState('在线登记：本次网络没通，下方两条通道照旧可用'); }, 5000);
     fetch(CLOUD.replace(/\/$/, '') + '/api/health', {cache: 'no-store'})
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){ clearTimeout(timer);
         if (d && d.ok) setState('在线登记：已接通 · ' + host, 'ok');
-        else { setState('在线登记：不可达，可用下面两条通道', 'bad'); offerChannels('在线登记没接通，选一条通道发出去：'); } })
-      .catch(function(){ clearTimeout(timer); setState('在线登记：不可达，可用下面两条通道', 'bad'); offerChannels('在线登记没接通，选一条通道发出去：'); });
+        else { setState('在线登记：本次网络没通，下方两条通道照旧可用'); } })
+      .catch(function(){ clearTimeout(timer); setState('在线登记：本次网络没通，下方两条通道照旧可用'); });
   }
   f.addEventListener('submit', function(e){
     e.preventDefault();
