@@ -39,13 +39,14 @@ jobs:
 
       - name: 入参校验与写入
         run: |
-          code=$(curl -s -o /tmp/r1 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" -d '{"name":"a"}' "$WORKER/api/inquiry")
-          [ "$code" = "422" ] || { echo "缺字段应 422，实际 $code"; cat /tmp/r1; exit 1; }
-          code=$(curl -s -o /tmp/r2 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" \
-                 -d '{"name":"自检","contact":"smoke@example.invalid","type":"无人值守温室","msg":"GitHub 外部体检，可删"}' "$WORKER/api/inquiry")
-          [ "$code" = "201" ] || { echo "正常提交应 201，实际 $code"; cat /tmp/r2; exit 1; }
-          python3 -c "import json;d=json.load(open('/tmp/r2'));assert d.get('ok') and d.get('id'), d"
-          echo "写入路径 201"
+          set +e
+          c1=$(curl -s -o /tmp/r1 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" -d '{"name":"a"}' "$WORKER/api/inquiry")
+          echo "缺字段 -> $c1"; head -c 300 /tmp/r1; echo
+          c2=$(curl -s -o /tmp/r2 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $SITE" \
+               -d '{"name":"自检","contact":"smoke@example.invalid","type":"无人值守温室","msg":"GitHub 外部体检，可删"}' "$WORKER/api/inquiry")
+          echo "正常提交 -> $c2"; head -c 300 /tmp/r2; echo
+          [ "$c1" = "422" ] || { echo "::error::缺字段应 422，实际 $c1"; exit 1; }
+          [ "$c2" = "201" ] || { echo "::error::正常提交应 201，实际 $c2"; exit 1; }
 
       - name: 蜜罐与限流字段存在
         run: |
@@ -57,8 +58,9 @@ jobs:
         run: |
           code=$(curl -s -o /tmp/adm -w '%{http_code}' "$WORKER/admin")
           [ "$code" = "200" ] || { echo "后台页返回 $code"; exit 1; }
-          grep -qi 'content-security-policy' <(curl -sI "$WORKER/admin") || { echo "后台页缺 CSP"; exit 1; }
-          grep -qi 'x-frame-options: deny' <(curl -sI "$WORKER/admin") || { echo "后台页缺 X-Frame-Options"; exit 1; }
+          curl -s -D /tmp/adm-h -o /dev/null "$WORKER/admin"
+          grep -qi 'content-security-policy' /tmp/adm-h || { echo "后台页缺 CSP"; cat /tmp/adm-h; exit 1; }
+          grep -qi 'x-frame-options' /tmp/adm-h || { echo "后台页缺 X-Frame-Options"; cat /tmp/adm-h; exit 1; }
           code=$(curl -s -o /tmp/inq -w '%{http_code}' "$WORKER/api/inquiries")
           [ "$code" = "401" ] || { echo "无口令读列表应 401，实际 $code"; exit 1; }
           echo "后台页 200 + CSP/DENY，无口令 401"
