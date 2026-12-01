@@ -66,6 +66,8 @@ def main():
     ap.add_argument('--limit', type=int, default=20)
     ap.add_argument('--csv')
     ap.add_argument('--purge', action='store_true')
+    ap.add_argument('--new', action='store_true',
+                    help='只报上次之后新到的询盘；有新记录时退出码 3，没有时 0（给定时任务用）')
     a = ap.parse_args()
 
     if a.purge:
@@ -74,10 +76,33 @@ def main():
         print(f'已删 {r.get("meta", {}).get("changes", 0)} 条 90 天前的记录')
         return
 
-    rows = query(
-        'SELECT id, name, contact, spec, created_at FROM inquiries ORDER BY id DESC LIMIT ?1',
-        [a.limit],
-    )['results']
+    state_path = os.path.join(os.path.dirname(TOKEN_PATH), 'inbox_state.json')
+    since = None
+    if a.new and os.path.exists(state_path):
+        try:
+            since = json.load(open(state_path, encoding='utf-8')).get('last_created_at')
+        except Exception:
+            since = None
+
+    if a.new and not since:
+        # 第一次跑：把当前时间记成水位，不把历史（尤其自检行）当新询盘报出来
+        json.dump({'last_created_at': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')},
+                  open(state_path, 'w', encoding='utf-8'))
+        print('第一次运行，已把当前时间记为起点；之后只报新到的。')
+        return
+
+    if a.new:
+        rows = query(
+            "SELECT id, name, contact, spec, created_at FROM inquiries "
+            "WHERE created_at > ?1 AND spec NOT LIKE '[自检]%' "
+            "ORDER BY created_at ASC LIMIT 200",
+            [since],
+        )['results']
+    else:
+        rows = query(
+            'SELECT id, name, contact, spec, created_at FROM inquiries ORDER BY id DESC LIMIT ?1',
+            [a.limit],
+        )['results']
 
     if a.csv:
         with open(a.csv, 'w', encoding='utf-8-sig', newline='') as f:
@@ -86,6 +111,17 @@ def main():
             for r in rows:
                 w.writerow([local(r['created_at']), r['name'], r['contact'], r['spec'], r['id']])
         print(f'已导出 {len(rows)} 条到 {a.csv}')
+        return
+
+    if a.new:
+        if rows:
+            json.dump({'last_created_at': rows[-1]['created_at']},
+                      open(state_path, 'w', encoding='utf-8'))
+            print(f'新询盘 {len(rows)} 条（新→旧）')
+            for r in reversed(rows):
+                print(f'[{local(r["created_at"])}] {r["name"]}  <{r["contact"]}>  {r["spec"]}')
+            sys.exit(3)
+        print('没有新询盘')
         return
 
     if not rows:
