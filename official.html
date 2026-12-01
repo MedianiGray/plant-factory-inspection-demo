@@ -224,8 +224,12 @@
   .ask .tip{font-size:11px;color:#8299b2;line-height:1.7;}
   .ask .tip.ok,.ask .tip.bad{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-family:var(--mono,ui-monospace,Menlo,monospace)}
   .ask .tip.ok::before,.ask .tip.bad::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-  .ask .tip.ok{color:#0f7b49}
-  .ask .tip.bad{color:#a8352b}
+  .ask .tip.ok{color:#7fe0b0}
+  .ask .tip.bad{color:#ffb4a8}
+  .ask input[aria-invalid="true"]{border-color:#ff8a7a;background:#160e12;}
+  .ask .send2{display:flex;gap:9px;flex-wrap:wrap;margin-top:2px;}
+  .ask .send2[hidden]{display:none;}
+  .ask .send2 .btn{cursor:pointer;font:inherit;}
   .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
   @media (min-width:901px){ #faq .rows{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:520px){ .ask .row2{grid-template-columns:1fr;} }
@@ -1144,6 +1148,7 @@
       </div>
       <div class="log">
         <ol class="loglist">
+          <li><span class="d">2026-12-01</span><span class="t">联系卡改两条通道：邮件草稿与仓库页，都不需要注册；联系方式先剥掉「微信：」再判定，填错当场标红并聚焦</span><span class="g">转化</span></li>
           <li><span class="d">2026-12-01</span><span class="t">云端询盘后端落地：Worker + D1，链路本地验证（校验/限流/CORS/落库）；页面默认仍走仓库通道，配地址即切换</span><span class="g">云端</span></li>
           <li><span class="d">2026-12-01</span><span class="t">云端补上后台：口令鉴权的查询/搜索/统计/CSV 导出，页面显示接口是否真接通；联系方式放宽到“微信：xxx”这类写法</span><span class="g">云端</span></li>
           <li><span class="d">2026-12-01</span><span class="t">首图加 preload，LCP 实测 2.2 s → 0.9 s（同机热连接）；表单补 noscript 兜底；修标题层级跳级与 OpenHarmony 死链</span><span class="g">性能</span></li>
@@ -1167,16 +1172,20 @@
               <label class="sr" for="f-contact">联系方式：邮箱或微信</label>
               <label class="sr" for="f-spec">棚型：几层、多少 ㎡、种什么</label>
               <div class="row2">
-                <input id="f-name" type="text" placeholder="怎么称呼你" autocomplete="name" required/>
-                <input id="f-contact" type="text" placeholder="邮箱或微信" autocomplete="email" inputmode="email" required/>
+                <input id="f-name" type="text" placeholder="怎么称呼你" autocomplete="name" required aria-describedby="ask-tip"/>
+                <input id="f-contact" type="text" placeholder="邮箱或微信" autocomplete="email" inputmode="email" required aria-describedby="ask-tip"/>
               </div>
-              <input id="f-spec" type="text" placeholder="棚型：几层、多少 ㎡、种什么" required/>
+              <input id="f-spec" type="text" placeholder="棚型：几层、多少 ㎡、种什么" required aria-describedby="ask-tip"/>
               <div class="send">
                 <button class="btn p" type="submit">生成需求 →</button>
                 <button class="btn s" type="button" id="copy-ask">复制这段文字</button>
               </div>
-              <span class="tip" id="ask-tip">只填这三项；内容写进你点开的那条链接，本页不收集、不统计。</span>
-              <span class="tip" id="cloud-state" aria-live="polite">接口：未启用，表单走仓库通道</span>
+              <div class="send2" id="ask-go" hidden>
+                <button class="btn s" type="button" id="go-mail">写邮件发出 · 不用账号</button>
+                <button class="btn s" type="button" id="go-issue">去仓库页提交</button>
+              </div>
+              <span class="tip" id="ask-tip" aria-live="polite">填三项即可。提交后给你两条通道：写邮件，或去仓库页，都不需要注册。</span>
+              <span class="tip" id="cloud-state" aria-live="polite" hidden></span>
             </form>
             <noscript><p class="tip" style="margin-top:10px">脚本被禁用时：直接写信到 &#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;，或到 <a href="https://github.com/MedianiGray/plant-factory-inspection-demo/issues/new" style="color:inherit;text-decoration:underline">仓库提一条 issue</a>。</p></noscript>
           </div>
@@ -1560,7 +1569,31 @@ window.addEventListener('message', function(e){
   var elName = document.getElementById('f-name'),
       elCont = document.getElementById('f-contact'),
       elSpec = document.getElementById('f-spec'),
-      tip = document.getElementById('ask-tip');
+      tip = document.getElementById('ask-tip'),
+      go = document.getElementById('ask-go');
+  /* 与后端同一套判定：先剥掉“微信：/手机 ”这类标签，再认邮箱、账号、手机号 */
+  function stripLabel(s){
+    return String(s || '').replace(/^\s*(微信|wechat|wx|vx|qq|邮箱|email|e-?mail|手机|电话|tel|phone)\s*[:：]?\s*/i, '').trim();
+  }
+  function validContact(raw){
+    var s = stripLabel(raw);
+    return /[^\s@]+@[^\s@]+\.[^\s@]{2,}/.test(s)      /* 邮箱 */
+        || /^[A-Za-z0-9_-]{4,}$/.test(s)                /* 微信号 / 账号 */
+        || /\d{6,}/.test(s);                             /* 手机号 */
+  }
+  function mark(el, isBad){
+    if (isBad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+  function validate(){
+    var msgs = [], first = null, nm = elName.value.trim(), ct = elCont.value.trim(), sp = elSpec.value.trim();
+    if (!nm){ msgs.push('称呼'); mark(elName, true); first = first || elName; } else mark(elName, false);
+    if (!ct){ msgs.push('联系方式'); mark(elCont, true); first = first || elCont; }
+    else if (!validContact(ct)){ msgs.push('联系方式（要邮箱、微信号或手机号）'); mark(elCont, true); first = first || elCont; }
+    else mark(elCont, false);
+    if (!sp){ msgs.push('棚型'); mark(elSpec, true); first = first || elSpec; } else mark(elSpec, false);
+    if (nm.length > 40 || ct.length > 90 || sp.length > 240) msgs.push('有一项太长（称呼≤40、联系≤90、棚型≤240 字）');
+    return { msgs: msgs, first: first };
+  }
   function build(){
     var body = '称呼：' + elName.value.trim()
              + '\n联系方式：' + elCont.value.trim()
@@ -1571,47 +1604,70 @@ window.addEventListener('message', function(e){
             + '&body=' + encodeURIComponent(body);
     return { url: url, body: body };
   }
+  /* 邮件通道：邮箱地址运行时从已编码的 mailto 链接里取，页面源码不含明文 */
+  function mailHref(){
+    var raw = (document.querySelector('.mail') || {}).getAttribute
+            ? document.querySelector('.mail').getAttribute('href') : '';
+    var base = String(raw).replace(/^mailto:/, '');
+    var b = build();
+    return 'mailto:' + base
+         + '?subject=' + encodeURIComponent('要方案：' + elSpec.value.trim().slice(0, 28))
+         + '&body=' + encodeURIComponent(b.body);
+  }
   var CLOUD = ''; /* 部署云端接口后填地址，如 https://plant-factory-inquiry.xxx.workers.dev */
   var state = document.getElementById('cloud-state');
-  function setState(text, cls){ if (!state) return; state.textContent = text; state.className = 'tip' + (cls ? ' ' + cls : ''); }
+  function setState(text, cls){ if (!state) return; state.hidden = false; state.textContent = text; state.className = 'tip' + (cls ? ' ' + cls : ''); }
+  function offerChannels(msg){ if (go) go.hidden = false; tip.className = 'tip'; tip.textContent = msg; }
   if (CLOUD){
-    tip.textContent = '只填这三项；提交到本项目自建接口，只存必要信息，不统计访问。';
-    var host = CLOUD.replace(/^https?:\/\//,'').replace(/\/$/,'');
-    setState('接口：探测中 · ' + host);
-    var timer = setTimeout(function(){ setState('接口：探测超时，表单会回落到仓库通道', 'bad'); }, 5000);
-    fetch(CLOUD.replace(/\/$/,'') + '/api/health', {cache:'no-store'})
+    tip.textContent = '只填这三项，提交到本项目自建接口；只存必要信息，不统计访问。';
+    var host = CLOUD.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    setState('在线登记：探测中 · ' + host);
+    var timer = setTimeout(function(){ setState('在线登记：探测超时，可用下面两条通道', 'bad'); offerChannels('在线登记没响应，选一条通道发出去：'); }, 5000);
+    fetch(CLOUD.replace(/\/$/, '') + '/api/health', {cache: 'no-store'})
       .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){ clearTimeout(timer); if (d && d.ok) setState('接口：已接通 · ' + host, 'ok'); else setState('接口：不可达，表单会回落到仓库通道', 'bad'); })
-      .catch(function(){ clearTimeout(timer); setState('接口：不可达，表单会回落到仓库通道', 'bad'); });
+      .then(function(d){ clearTimeout(timer);
+        if (d && d.ok) setState('在线登记：已接通 · ' + host, 'ok');
+        else { setState('在线登记：不可达，可用下面两条通道', 'bad'); offerChannels('在线登记没接通，选一条通道发出去：'); } })
+      .catch(function(){ clearTimeout(timer); setState('在线登记：不可达，可用下面两条通道', 'bad'); offerChannels('在线登记没接通，选一条通道发出去：'); });
   }
   f.addEventListener('submit', function(e){
     e.preventDefault();
-    if (!elName.value.trim() || !elCont.value.trim() || !elSpec.value.trim()){
-      tip.textContent = '三项都填一下：称呼、联系方式、棚型。'; return;
-    }
-    if (CLOUD){
-      tip.textContent = '正在提交…';
-      fetch(CLOUD.replace(/\/$/, '') + '/api/inquiry', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ name: elName.value.trim(), contact: elCont.value.trim(), spec: elSpec.value.trim(), hp: '' })
-      }).then(function(r){ return r.json().catch(function(){ return {}; }); })
-        .then(function(d){
-          if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
-          tip.textContent = '已收到，按这个棚型回你；不必再开仓库页。';
-        })
-        .catch(function(){
-          window.open(build().url, '_blank', 'noopener');
-          tip.textContent = '云接口没接通，已改走仓库通道：点 Submit 就发出去。';
-        });
+    var v = validate();
+    if (v.msgs.length){
+      tip.className = 'tip bad';
+      tip.textContent = '还差这些：' + v.msgs.join('、') + '。补齐了再点生成需求。';
+      if (v.first && v.first.focus) v.first.focus();
       return;
     }
+    tip.className = 'tip';
+    if (!CLOUD){ offerChannels('内容齐了，选一条通道发出去：'); return; }
+    tip.textContent = '正在提交…';
+    fetch(CLOUD.replace(/\/$/, '') + '/api/inquiry', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ name: elName.value.trim(), contact: elCont.value.trim(), spec: elSpec.value.trim(), hp: '' })
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(d){
+        if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
+        if (go) go.hidden = true;
+        tip.className = 'tip ok';
+        tip.textContent = '已收到，按这个棚型回你；不必再开别的页面。';
+      })
+      .catch(function(){ offerChannels('在线登记没接通，选一条通道发出去：'); });
+  });
+  document.getElementById('go-mail').addEventListener('click', function(){
+    location.href = mailHref();
+    tip.className = 'tip';
+    tip.textContent = '已调起邮件草稿；没弹出邮件窗口就点「复制这段文字」，粘到聊天窗口发给作者。';
+  });
+  document.getElementById('go-issue').addEventListener('click', function(){
     window.open(build().url, '_blank', 'noopener');
-    tip.textContent = '已打开仓库页，点 Submit 就发出去；不想提交就复制文字走别的渠道。';
+    tip.className = 'tip';
+    tip.textContent = '已打开仓库页，点 Submit 就发出去。';
   });
   document.getElementById('copy-ask').addEventListener('click', function(){
     var text = build().body;
-    function done(){ tip.textContent = '文字已复制，粘到聊天窗口发给作者即可。'; }
+    function done(){ tip.className = 'tip'; tip.textContent = '文字已复制，粘到聊天窗口发给作者即可。'; }
     function fallback(){
       var t = document.createElement('textarea');
       t.value = text; document.body.appendChild(t); t.select();
