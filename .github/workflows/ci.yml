@@ -34,6 +34,22 @@ jobs:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: python3 scripts/ci_a11y.py
 
+  ui-test:
+    name: 联系卡交互回归（真浏览器）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install websocket-client
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+      - name: 跑联系卡用例（默认态 + 云端态 + 390 窄屏）
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: python3 scripts/ui_test.py
+
   worker-test:
     name: 云端接口回归（本地 D1）
     runs-on: ubuntu-latest
