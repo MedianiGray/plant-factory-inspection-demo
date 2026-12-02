@@ -673,9 +673,9 @@
   .readbar[data-idle="1"]{opacity:0;}
   figure img{cursor:zoom-in;}
   .lightbox{border:0;padding:0;background:#0a1220;color:#fff;border-radius:12px;
-    max-width:min(1120px,94vw);max-height:92vh;box-shadow:0 40px 100px -40px #000;}
+    width:min(1120px,94vw);max-height:92vh;box-shadow:0 40px 100px -40px #000;}
   .lightbox::backdrop{background:rgba(4,8,14,.86);}
-  .lightbox img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto;margin:0 auto;}
+  .lightbox img{display:block;width:100%;height:auto;max-height:74vh;object-fit:contain;background:#060c14;margin:0 auto;}
   .lightbox .lb-cap{padding:14px 20px 18px;font-size:12px;line-height:1.8;color:#a9bdd3;max-width:70ch;}
   .lightbox .lb-close{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;
     border:1px solid rgba(255,255,255,.24);background:rgba(10,18,32,.8);color:#fff;font:inherit;font-size:16px;cursor:pointer;}
@@ -1957,8 +1957,11 @@ window.addEventListener('message', function(e){
       ents.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, {rootMargin: '0px 0px -12% 0px', threshold: 0.08});
     targets.forEach(el => io.observe(el));
+    const revealAll = () => targets.forEach(el => { el.classList.add('in'); io.unobserve(el); });
+    addEventListener('hashchange', revealAll);
+    if (location.hash) revealAll();
     const st = document.createElement('style');
-    st.textContent = '[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1)}[data-reveal].in{opacity:1;transform:none}';
+    st.textContent = '[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1)}[data-reveal].in{opacity:1;transform:none}' + '@media print{[data-reveal]{opacity:1!important;transform:none!important}}';
     document.head.appendChild(st);
   }
 
@@ -1974,7 +1977,19 @@ window.addEventListener('message', function(e){
     if (!img || img.classList.contains('hero-bg')) return;
     const fig = img.closest('figure');
     const cap = fig && fig.querySelector('figcaption');
-    dImg.src = img.currentSrc || img.src;
+    let big = img.currentSrc || img.src;
+    const pic = img.closest('picture');
+    const sets = [];
+    if (pic) pic.querySelectorAll('source[srcset]').forEach(x => sets.push(x.getAttribute('srcset')));
+    if (img.getAttribute('srcset')) sets.push(img.getAttribute('srcset'));
+    sets.forEach(ss => {
+      let best = -1;
+      ss.split(',').forEach(part => {
+        const t = part.trim().split(/\s+/); const w = parseFloat(t[1]) || 0;
+        if (w > best) { best = w; big = new URL(t[0], location.href).href; }
+      });
+    });
+    dImg.src = big;
     dImg.alt = img.alt || '';
     dCap.textContent = cap ? cap.textContent.trim() : '';
     dCap.hidden = !cap;
