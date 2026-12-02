@@ -113,6 +113,15 @@
   .link:hover{color:var(--accent);border-bottom-color:var(--accent);}
 
   /* ── 首屏：一件事，一句主张 ── */
+
+  /* 中段满幅暗图：把"白纸"断开 */
+  .fullband{position:relative;display:block;margin:0;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);background:#0a1220;overflow:hidden;}
+  .fullband img{display:block;width:100%;height:clamp(280px,36vw,500px);object-fit:cover;object-position:38% 58%;opacity:.94;}
+  .fullband::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,15,27,.86) 0%,rgba(8,15,27,.52) 42%,rgba(8,15,27,.12) 70%),linear-gradient(0deg,rgba(8,15,27,.72),rgba(8,15,27,0) 46%);pointer-events:none;}
+  .fullband figcaption{position:absolute;left:max(40px,calc((100vw - 1200px)/2 + 40px));bottom:clamp(28px,5vw,64px);z-index:2;color:#fff;max-width:min(560px,86vw);}
+  .fullband .fb-k{display:block;font-family:Consolas,monospace;font-size:10px;letter-spacing:2.4px;color:#8fb6f0;}
+  .fullband figcaption p{margin:12px 0 10px;font-size:clamp(20px,2.6vw,30px);line-height:1.3;letter-spacing:-.4px;color:#fff;font-weight:600;}
+  .fullband .fb-s{display:block;font-size:12px;line-height:1.8;color:#a9bdd3;}
   .hero{position:relative;padding:84px 0 0;overflow:hidden;color:var(--deepInk);
     background:radial-gradient(900px 420px at 82% -12%,rgba(18,87,216,.42),rgba(18,87,216,0) 68%),
       radial-gradient(700px 380px at 8% 110%,rgba(18,87,216,.16),rgba(18,87,216,0) 70%),
@@ -427,6 +436,38 @@
   .print-head{display:none;}
 
   /* ── 版式节奏：两条浅色带，把长页切成段 ── */
+
+  /* 04 技术底座：反白，五层剖面当产品剖视图看 */
+  #stack{background:#0a1220;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);}
+  #stack .sec-head{border-top-color:rgba(255,255,255,.22);}
+  #stack .sec-head h2{color:#eaf1f9;}
+  #stack .sec-no{color:#8fb0d6;border-left-color:#4f8dff;}
+  #stack .chips{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.09);}
+  #stack .chips > div{background:#0b1524;border-top-color:rgba(255,255,255,.12)!important;}
+  #stack .chips b{color:#ffffff;}
+  #stack .chips span{color:#b3c4d6;}
+  #stack .chips span em{color:#79a8ff;}
+  #stack .stackgrid .plate img{border-color:rgba(255,255,255,.16);}
+  #stack .plate figcaption{color:#93a7bf;}
+  #stack .plate figcaption b{color:#c3d3e4;}
+
+  /* 05 载体：整段品牌蓝，做全页唯一一块高饱和 */
+  #res{background:linear-gradient(160deg,#0b4bc4 0%,#1257d8 46%,#0a3f9e 100%);border:none;color:#fff;}
+  #res .sec-head{border-top-color:rgba(255,255,255,.3);}
+  #res .sec-head h2{color:#ffffff;}
+  #res .sec-no{color:#cfe0ff;border-left-color:#ffffff;}
+  #res .res .c{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);}
+  #res .res b{color:#ffffff;}
+  #res .res i{color:#b9cdf2;}
+  #res .res a{color:#ffffff;border:1px solid rgba(255,255,255,.38);border-radius:6px;padding:0 11px;height:30px;align-items:center;
+    width:max-content;margin-left:0;font-size:11.5px;letter-spacing:.4px;background:rgba(255,255,255,.08);}
+  #res .res a:hover{background:rgba(255,255,255,.2);border-color:#ffffff;}
+  #res .res .c{position:relative;overflow:hidden;}
+  #res .res .no{position:absolute;right:14px;top:12px;font-family:Consolas,monospace;font-size:22px;line-height:1;color:rgba(255,255,255,.34);}
+  #res .note{color:#d3e0f6;}
+  #res .note b{color:#ffffff;}
+  #res .note .mono{color:#ffffff;}
+  #res .dl-state{color:#ffffff;}
   /* 06 取与不取：整段反白，把"边界说明"做成严谨，而不是自贬 */
   #take{background:#0a1220;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);}
   #take .sec-head{border-top-color:rgba(255,255,255,.22);}
@@ -653,7 +694,7 @@
     body > footer{background:#fff!important;color:#0c1626!important;border-top:1px solid #ddd!important;}
     body > footer .foot .l b,body > footer .foot .l p,body > footer .foot .l .sign,
     body > footer .fc a,body > footer .foot-base{color:#0c1626!important;}
-    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens,#log,.plate,.flowfigs,.hero-shot{display:none!important;}
+    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens,#log,.plate,.flowfigs,.hero-shot,.fullband{display:none!important;}
     .wrap{max-width:none;padding:0;}
     .hero{padding:0 0 6mm;}
     .hero .grid{grid-template-columns:1fr;}
@@ -675,6 +716,14 @@
     .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.hero .meta,.hero .boards{opacity:1!important;transform:none!important;}
     *{box-shadow:none!important;animation:none!important;}
 
+    #stack,#take,#res{background:#fff!important;border-color:#fff!important;}
+    #stack .sec-head h2,#take .sec-head h2,#res .sec-head h2,#stack .chips b,
+    #stack .chips span,#take .take td,#take .bound ul li,#res .res b,#res .res i,
+    #res .note{color:#0c1626!important;}
+    #stack .chips{background:#e6ebf2!important;border-color:#e6ebf2!important;}
+    #stack .chips > div{background:#fff!important;}
+    #res .res .c{border-color:#e6ebf2!important;background:#fff!important;}
+    #res .res a{color:#0c1626!important;border-color:#ddd!important;background:#fff!important;}
     body.print-spec .hero,body.print-spec .band,
     body.print-spec #gaps,body.print-spec #role,body.print-spec #demo,
     body.print-spec #flow,body.print-spec #stack,body.print-spec #res,
@@ -882,6 +931,18 @@
     </div>
   </section>
 
+  <figure class="fullband" aria-label="实训室三维场景全景">
+    <picture>
+      <source type="image/webp" srcset="assets/opt/hero-hall-1120.webp 1120w, assets/opt/hero-hall.webp 1672w" sizes="100vw"/>
+      <img src="assets/opt/hero-hall.jpg" srcset="assets/opt/hero-hall-1120.jpg 1120w, assets/opt/hero-hall.jpg 1672w" sizes="100vw" alt="实训室三维场景全景：多层高架叶菜与巡检车" width="1672" height="941" loading="lazy" decoding="async"/>
+    </picture>
+    <figcaption>
+      <span class="fb-k">三维场景 · 3 行 × 5 列 · 15 个点位</span>
+      <p>架子挡住的是视线，不是问题。</p>
+      <span class="fb-s">多层高架叶菜棚，巡检车沿通道走，到点位停一次、拍一张。</span>
+    </figcaption>
+  </figure>
+
   <section class="sec" id="flow">
     <div class="wrap">
       <div class="sec-head">
@@ -996,10 +1057,10 @@
         <span class="hint">都能当场打开<br/>不需要装软件</span>
       </div>
       <div class="res">
-        <div class="c" style="padding:20px 20px 18px"><b>官网页</b><i>official.html</i><a href="official.html" style="margin-top:10px">当前页面</a></div>
-        <div class="c" style="padding:20px 20px 18px"><b>在线演示</b><i>index.html</i><a href="index.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
-        <div class="c" style="padding:20px 20px 18px"><b>离线包</b><i>1.6.0.zip · 405 KB</i><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:10px">下载 ↗</a><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:6px">仓库镜像</a></div>
-        <div class="c" style="padding:20px 20px 18px"><b>网页版 PPT</b><i>slides.html · 10 页</i><a href="slides.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
+        <div class="c" style="padding:20px 20px 18px"><span class="no">01</span><b>官网页</b><i>official.html</i><a href="official.html" style="margin-top:10px">当前页面</a></div>
+        <div class="c" style="padding:20px 20px 18px"><span class="no">02</span><b>在线演示</b><i>index.html</i><a href="index.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
+        <div class="c" style="padding:20px 20px 18px"><span class="no">03</span><b>离线包</b><i>1.6.0.zip · 405 KB</i><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:10px">下载 ↗</a><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:6px">仓库镜像</a></div>
+        <div class="c" style="padding:20px 20px 18px"><span class="no">04</span><b>网页版 PPT</b><i>slides.html · 10 页</i><a href="slides.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
       </div>
       <p class="note" style="margin-top:14px">离线包 405,110 字节（约 396 KB），解压双击「启动演示.bat」，断网教室可用。下载前先用浏览器自带 SHA-256 核对，<b>对得上才存盘</b>，对不上或 503 自动换另一条。校验值 <span class="mono">96ad 254c 4bc9 5526…</span>。</p>
       <p class="note dl-state" id="dl-state" aria-live="polite" style="display:none"></p>
