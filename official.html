@@ -60,7 +60,7 @@
     /* 一套 4 档间距 */
     --s1:10px; --s2:18px; --s3:34px; --s4:64px; --s5:96px;
     /* 一套颜色：1 主色 + 3 中性 */
-    --bg:#ffffff; --surface:#fafbfd; --ink:#0c1626; --ink2:#47586f; --dim:#5f6f85;
+    --bg:#f5f7fb; --surface:#ffffff; --ink:#0c1626; --ink2:#47586f; --dim:#5f6f85;
     --line:#e6ebf2; --line2:#f1f4f9; --accent:#1257d8; --accent-soft:#eef3ff;
     --ok:#0f7a56; --amber:#a86a14;
     /* 深色区用这一套 */
@@ -116,13 +116,13 @@
 
   /* 中段满幅暗图：把"白纸"断开 */
   .fullband{position:relative;display:block;margin:0;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);background:#0a1220;overflow:hidden;}
-  .fullband img{display:block;width:100%;height:clamp(280px,36vw,500px);object-fit:cover;object-position:38% 58%;opacity:.94;}
+  .fullband img{display:block;width:100%;height:clamp(280px,36vw,500px);object-fit:cover;object-position:52% 62%;opacity:.94;}
   .fullband::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,15,27,.86) 0%,rgba(8,15,27,.52) 42%,rgba(8,15,27,.12) 70%),linear-gradient(0deg,rgba(8,15,27,.72),rgba(8,15,27,0) 46%);pointer-events:none;}
   .fullband figcaption{position:absolute;left:max(40px,calc((100vw - 1200px)/2 + 40px));bottom:clamp(28px,5vw,64px);z-index:2;color:#fff;max-width:min(560px,86vw);}
   .fullband .fb-k{display:block;font-family:Consolas,monospace;font-size:10px;letter-spacing:2.4px;color:#8fb6f0;}
   .fullband figcaption p{margin:12px 0 10px;font-size:clamp(20px,2.6vw,30px);line-height:1.3;letter-spacing:-.4px;color:#fff;font-weight:600;}
   .fullband .fb-s{display:block;font-size:12px;line-height:1.8;color:#a9bdd3;}
-  .hero{position:relative;padding:84px 0 0;overflow:hidden;color:var(--deepInk);
+  .hero{position:relative;min-height:min(90vh,860px);display:flex;align-items:center;padding:0;overflow:hidden;color:var(--deepInk);
     background:radial-gradient(900px 420px at 82% -12%,rgba(18,87,216,.42),rgba(18,87,216,0) 68%),
       radial-gradient(700px 380px at 8% 110%,rgba(18,87,216,.16),rgba(18,87,216,0) 70%),
       linear-gradient(180deg,#0b1526 0%,#0a1220 58%,#080f1b 100%);}
@@ -133,7 +133,11 @@
     mask-image:radial-gradient(120% 90% at 50% 0,#000 30%,transparent 82%);
     -webkit-mask-image:radial-gradient(120% 90% at 50% 0,#000 30%,transparent 82%);}
   .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.14);}
-  .hero-copy{position:relative;z-index:2;max-width:var(--wrap,1200px);}
+  .hero-copy{position:relative;z-index:3;width:100%;padding:76px 0 64px;}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 56%;z-index:0;}
+  .hero-veil{position:absolute;inset:0;z-index:1;background:
+    linear-gradient(96deg,rgba(6,12,22,.94) 0%,rgba(6,12,22,.88) 34%,rgba(6,12,22,.52) 58%,rgba(6,12,22,.22) 78%,rgba(6,12,22,.42) 100%),
+    linear-gradient(0deg,rgba(6,12,22,.86) 0%,rgba(6,12,22,0) 58%);}
   .hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:80px;align-items:start;}
   .hero .eyebrow{color:#79a8ff;}
   .hero h1{color:#ffffff;font-size:clamp(34px,4.5vw,60px);}
@@ -601,13 +605,15 @@
   }
   /* 首屏铭牌：产品页的规格条 */
   .hero .hero-copy{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.58fr);gap:56px;align-items:start;}
-  .hero-spec{align-self:end;padding-left:34px;border-left:1px solid rgba(255,255,255,.12);}
+  .hero-spec{align-self:end;padding:18px 22px 14px;border-left:1px solid rgba(255,255,255,.22);
+    background:linear-gradient(120deg,rgba(6,12,22,.74),rgba(6,12,22,.42));
+    border-radius:10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
   .hero-spec dl{margin:0;display:grid;}
   .hero-spec dl > div{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);}
   .hero-spec dl > div:last-child{border-bottom:none;}
-  .hero-spec dt{font-size:11px;letter-spacing:1.4px;color:#8aa0b8;grid-column:1;grid-row:1;}
+  .hero-spec dt{font-size:11px;letter-spacing:1.4px;color:#b7c7da;grid-column:1;grid-row:1;}
   .hero-spec dd{margin:0;grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:Consolas,"SFMono-Regular",monospace;font-size:30px;line-height:1;color:#ffffff;font-weight:400;}
-  .hero-spec dd span{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:11px;line-height:1.6;color:#71879f;font-weight:400;}
+  .hero-spec dd span{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:11px;line-height:1.6;color:#93a7bf;font-weight:400;}
   @media (max-width:640px){
     body{font-size:14.5px;}
     .wrap{padding:0 22px;}
@@ -630,6 +636,8 @@
     .hero .acts .btn,.hero .acts .link{width:auto;}
     .band b{font-size:30px;}
     .hero h1{font-size:34px;letter-spacing:-.6px;}
+    .hero-bg{object-position:36% 52%;}
+    .hero{min-height:auto;}
     .hero-copy{grid-template-columns:1fr!important;gap:22px;}
     .hero-spec{padding-left:0;border-left:none;border-top:1px solid rgba(255,255,255,.12);padding-top:4px;}
     .hero-spec dl{grid-template-columns:1fr 1fr;column-gap:20px;}
@@ -687,7 +695,10 @@
   @media print{
     @page{size:A4 portrait;margin:16mm 14mm;}
     html,body{background:#fff;}
-    .hero{background:#fff!important;color:#0c1626!important;padding:0 0 6mm!important;overflow:visible;}
+    .hero{background:#fff!important;color:#0c1626!important;padding:0 0 6mm!important;overflow:visible;min-height:0;display:block;}
+    .hero-bg,.hero-veil{display:none!important;}
+    .hero-copy{padding:0!important;}
+    .hero-spec{background:none!important;border-left:0!important;padding:0!important;}
     .hero::before,.hero::after{display:none!important;}
     .hero h1{color:#0c1626!important;}
     .hero .lead{color:#333!important;}
@@ -700,7 +711,7 @@
     .hero .grid{grid-template-columns:1fr;}
     .hero h1{font-size:20pt;margin-top:4mm;}
     .hero .lead{font-size:10pt;line-height:1.7;max-width:none;}
-    .hero .acts,.hero .meta,.boards,.band{display:none;}
+    .hero .acts,.hero .meta,.boards,.band,.hero-spec{display:none;}
     .sec{padding:6mm 0 0;border-bottom:none;}
     .sec-head{padding-top:0;border-top:none;margin-bottom:4mm;}
     .sec-head h2{font-size:14pt;}
@@ -806,6 +817,8 @@
 
 <main id="top">
   <section class="hero">
+    <img class="hero-bg" src="assets/opt/hero-hall.jpg" srcset="assets/opt/hero-hall-1120.jpg 1120w, assets/opt/hero-hall.jpg 1672w" sizes="100vw" alt="" aria-hidden="true" width="1672" height="941" fetchpriority="high" decoding="async"/>
+    <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-copy">
       <div class="hero-main">
         <div class="eyebrow">高架叶菜 · FIXED MONITORING ＋ MOBILE VERIFY</div>
@@ -827,13 +840,7 @@
         </dl>
       </aside>
     </div>
-    <figure class="hero-shot">
-      <picture>
-        <source type="image/webp" srcset="assets/opt/agv-point-480.webp 480w, assets/opt/agv-point-640.webp 640w, assets/opt/agv-point-960.webp 960w, assets/opt/agv-point.webp 1800w" sizes="100vw"/>
-        <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-480.jpg 480w, assets/opt/agv-point-640.jpg 640w, assets/opt/agv-point-960.jpg 960w, assets/opt/agv-point.jpg 1800w" sizes="100vw" alt="巡检车停在架位前、相机正对叶片的三维渲染示意" width="1800" height="1581" fetchpriority="high" decoding="async"/>
-      </picture>
-      <figcaption><b>三维渲染示意。</b>车停在架位前、相机正对叶片，取景框落在叶面上；记录板只是轮廓。</figcaption>
-    </figure>
+
   </section>
 
   <section class="sec" id="gaps">
@@ -933,8 +940,8 @@
 
   <figure class="fullband" aria-label="实训室三维场景全景">
     <picture>
-      <source type="image/webp" srcset="assets/opt/hero-hall-1120.webp 1120w, assets/opt/hero-hall.webp 1672w" sizes="100vw"/>
-      <img src="assets/opt/hero-hall.jpg" srcset="assets/opt/hero-hall-1120.jpg 1120w, assets/opt/hero-hall.jpg 1672w" sizes="100vw" alt="实训室三维场景全景：多层高架叶菜与巡检车" width="1672" height="941" loading="lazy" decoding="async"/>
+      <source type="image/webp" srcset="assets/opt/agv-point-960.webp 960w, assets/opt/agv-point.webp 1800w" sizes="100vw"/>
+      <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-960.jpg 960w, assets/opt/agv-point.jpg 1800w" sizes="100vw" alt="巡检车停在架位前、相机正对叶片的三维渲染特写" width="1800" height="1581" loading="lazy" decoding="async"/>
     </picture>
     <figcaption>
       <span class="fb-k">三维场景 · 3 行 × 5 列 · 15 个点位</span>
