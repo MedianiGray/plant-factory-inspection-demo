@@ -48,7 +48,7 @@
     { "@type": "Question",
       "name": "演示里的数字，哪些能当真？",
       "acceptedAnswer": { "@type": "Answer",
-        "text": "体积、点位、六步、五层底座都可当场核对；巡检车与路线、点位编号、阈值是按方案设定的，第 06 节逐项列出。" } },
+        "text": "体积、点位、六步、五层底座都可当场核对；巡检车与路线、点位编号、阈值是按方案设定的，第 07 节逐项列出。" } },
     { "@type": "Question",
       "name": "断网还能演示吗？换个棚要不要重做？",
       "acceptedAnswer": { "@type": "Answer",
@@ -650,6 +650,22 @@
     .faqwrap{grid-template-columns:1fr;gap:26px;}
     .faqfig img{height:clamp(220px,54vw,300px);}
   }
+
+  /* ── 两种视角：01 与 02 之间的暗色双图带 ── */
+  .gal{background:#080f1b;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:56px 0 46px;}
+  .galhead{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin-bottom:26px;}
+  .galhead .gal-k{font-family:Consolas,monospace;font-size:10px;letter-spacing:2.4px;color:#8fb6f0;}
+  .galhead p{margin:0;font-size:clamp(18px,2.2vw,26px);line-height:1.4;letter-spacing:-.3px;color:#ffffff;font-weight:600;}
+  .galgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .galgrid figure{margin:0;}
+  .galgrid img{display:block;width:100%;height:clamp(220px,24vw,320px);object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.12);}
+  .galgrid figcaption{margin-top:12px;font-size:12px;line-height:1.8;color:#9db0c6;}
+  .galgrid figcaption b{display:block;color:#ffffff;font-weight:600;margin-bottom:3px;letter-spacing:.2px;}
+  .gal-note{margin:20px 0 0;font-size:10.5px;color:#71879f;letter-spacing:.3px;}
+  @media (max-width:860px){
+    .galgrid{grid-template-columns:1fr;gap:18px;}
+    .galgrid img{height:clamp(200px,52vw,260px);}
+  }
   @media (max-width:640px){
     body{font-size:14.5px;}
     .wrap{padding:0 22px;}
@@ -741,7 +757,7 @@
     body > footer{background:#fff!important;color:#0c1626!important;border-top:1px solid #ddd!important;}
     body > footer .foot .l b,body > footer .foot .l p,body > footer .foot .l .sign,
     body > footer .fc a,body > footer .foot-base{color:#0c1626!important;}
-    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens,#log,.plate,.flowfigs,.hero-shot,.fullband,.specfig,.unitfig,.faqfig,.logfig{display:none!important;}
+    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens,#log,.plate,.flowfigs,.hero-shot,.fullband,.specfig,.unitfig,.faqfig,.logfig,.gal{display:none!important;}
     .wrap{max-width:none;padding:0;}
     .hero{padding:0 0 6mm;}
     .hero .grid{grid-template-columns:1fr;}
@@ -936,10 +952,36 @@
     </div>
   </section>
 
+  <section class="gal" id="views" aria-label="两种视角">
+    <div class="wrap">
+      <div class="galhead">
+        <span class="gal-k">两种视角</span>
+        <p>一侧是夜里它自己在走，一侧是它停下来看到的那一眼。</p>
+      </div>
+      <div class="galgrid">
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="assets/opt/night-aisle-640.webp 640w, assets/opt/night-aisle-960.webp 960w, assets/opt/night-aisle.webp 1800w" sizes="(max-width:860px) 100vw, 560px"/>
+            <img src="assets/opt/night-aisle.jpg" alt="夜间架间通道的三维渲染：巡检车车灯照亮地面与两侧栽培槽" width="1800" height="1012" loading="lazy" decoding="async"/>
+          </picture>
+          <figcaption><b>夜里它自己在走。</b>通道窄、灯只开顶部几盏；车灯照的是下一段路，不照整间棚。</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="assets/opt/camera-pov-640.webp 640w, assets/opt/camera-pov-960.webp 960w, assets/opt/camera-pov.webp 1800w" sizes="(max-width:860px) 100vw, 560px"/>
+            <img src="assets/opt/camera-pov.jpg" alt="镜头视角的三维渲染：取景框内是叶菜叶面特写，右侧是相机" width="1800" height="1012" loading="lazy" decoding="async"/>
+          </picture>
+          <figcaption><b>它停下来看到的那一眼。</b>取景框落在叶面，不再是一棚的均值。</figcaption>
+        </figure>
+      </div>
+      <p class="gal-note">两张均为三维渲染示意，不是现场照片。</p>
+    </div>
+  </section>
+
   <section class="sec" id="demo">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">03</span>
+        <span class="sec-no">02</span>
         <h2>在线演示</h2>
         <span class="hint">这一块是页面本身<br/>不是视频，也不是截图</span>
       </div>
@@ -989,7 +1031,7 @@
   <section class="sec" id="flow">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">02</span>
+        <span class="sec-no">03</span>
         <h2>从告警到确认，六步</h2>
         <span class="hint">每步都有落点<br/>不靠口头衔接</span>
       </div>
@@ -1032,7 +1074,7 @@
   <section class="sec alt" id="spec">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">03</span>
+        <span class="sec-no">04</span>
         <h2>参数，以及每个数字的出处</h2>
         <span class="hint">能标出处的一律标<br/>标不出的不写</span>
       </div>
@@ -1076,7 +1118,7 @@
   <section class="sec" id="stack">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">04</span>
+        <span class="sec-no">05</span>
         <h2>技术底座：五层，各层只做各层的事</h2>
         <span class="hint">沿用实训室既有平台<br/>本方案只在应用与智能体层加东西</span>
       </div>
@@ -1102,7 +1144,7 @@
   <section class="sec" id="res">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">05</span>
+        <span class="sec-no">06</span>
         <h2>四个载体，同一份内容</h2>
         <span class="hint">都能当场打开<br/>不需要装软件</span>
       </div>
@@ -1142,7 +1184,7 @@
   <section class="sec alt" id="take">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">06</span>
+        <span class="sec-no">07</span>
         <h2>取与不取，真与模拟</h2>
         <span class="hint">评审最容易问「你抄了多少、哪些是真的」<br/>答案提前摆在这里</span>
       </div>
@@ -1177,7 +1219,7 @@
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">07</span>
+        <span class="sec-no">08</span>
         <h2>三个常问，直接答</h2>
         <span class="hint">问的人最多的三条<br/>答完再谈要不要做</span>
       </div>
@@ -1191,7 +1233,7 @@
         <div class="grow">
           <div class="tag">Q2</div>
           <b>演示里的数字，哪些能当真？</b>
-          <p>体积、点位、六步、五层底座都可当场核对；巡检车与路线、点位编号、阈值是按方案设定的，第 06 节逐项列了。</p>
+          <p>体积、点位、六步、五层底座都可当场核对；巡检车与路线、点位编号、阈值是按方案设定的，第 07 节逐项列了。</p>
         </div>
         <div class="grow">
           <div class="tag">Q3</div>
@@ -1230,7 +1272,7 @@
       <div class="log">
         <ol class="loglist">
           <li><span class="d">2026-12-01</span><span class="t">按反馈做一次全站瘦身：15 节并成 8 节，删掉数字带、装饰走廊、重复索引与四载体长卡，正文与留白同步收紧</span><span class="g">结构</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">出一页 A4 方案（二维码指向官网页、三样交付、参数与第 05 节同口径），脚本可重建，CI 校验页数与体积</span><span class="g">转化</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">出一页 A4 方案（二维码指向官网页、三样交付、参数与第 04 节同口径），脚本可重建，CI 校验页数与体积</span><span class="g">转化</span></li>
           <li><span class="d">2026-12-01</span><span class="t">联系卡改两条通道：邮件草稿与仓库页，都不需要注册；联系方式先剥掉「微信：」再判定，填错当场标红并聚焦</span><span class="g">转化</span></li>
           <li><span class="d">2026-12-01</span><span class="t">云端询盘后端落地：Worker + D1，链路本地验证（校验/限流/CORS/落库）；页面默认仍走仓库通道，配地址即切换</span><span class="g">云端</span></li>
         </ol>
