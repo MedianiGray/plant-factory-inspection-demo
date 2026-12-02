@@ -1,0 +1,73 @@
+{
+ "updated": "2026-12-03",
+ "note": "权威副本 = GitHub main；本清单由 core_check.py 校验；in_git=false 表示刻意不入库；maybe_partial 表示稀疏检出时可能未落盘",
+ "items": [
+  {
+   "path": "official.html",
+   "kind": "file",
+   "desc": "产品官网首页，对外主站",
+   "in_git": true,
+   "bytes": 119504,
+   "sha256": "17cff52a16f7379833eb1fa3345d16d7fb24fbca63cd75f290b6df858301016d"
+  },
+  {
+   "path": "index.html",
+   "kind": "file",
+   "desc": "单文件三维演示，断网可跑",
+   "in_git": true,
+   "bytes": 1511927,
+   "sha256": "c9f7cee20c12beb3ae48234402f223ba73380263c0866a02d7c0b2ab5266ce86"
+  },
+  {
+   "path": "download/plant-factory-demo-1.6.0.zip",
+   "kind": "file",
+   "desc": "离线包 v1.6.0",
+   "in_git": true,
+   "bytes": 405110,
+   "sha256": "96ad254c4bc95526b7c982c50de556b8956205d4d99d4379c2528f4700c61f87",
+   "maybe_partial": true
+  },
+  {
+   "path": "download/plant-factory-onepager-a4.pdf",
+   "kind": "file",
+   "desc": "一页方案 A4",
+   "in_git": true,
+   "bytes": 437544,
+   "sha256": "d0cb6a4bbb0101c0e06ebb70af18afdcbd44b50200782e4088e5e803bf87fead",
+   "maybe_partial": true
+  },
+  {
+   "path": "assets/opt/",
+   "kind": "dir",
+   "desc": "图片资产（10 组 480/640/960 变体）",
+   "in_git": true,
+   "files": 74,
+   "bytes": 7076207,
+   "maybe_partial": true
+  },
+  {
+   "path": "cloud/",
+   "kind": "dir",
+   "desc": "询盘后端（Worker + Pages + D1）",
+   "in_git": true,
+   "files": 23,
+   "bytes": 168212,
+   "maybe_partial": true
+  },
+  {
+   "path": "README.md",
+   "kind": "file",
+   "desc": "改造记录",
+   "in_git": true,
+   "bytes": 36764,
+   "sha256": "2e38dc836c8829100a81cd1a1c2469b5edc243e0cd0775203a77c60936c054cc"
+  },
+  {
+   "path": "询盘后端与后台口令.md",
+   "kind": "file",
+   "desc": "后台地址与口令（禁止入库）",
+   "in_git": false,
+   "bytes": 3188
+  }
+ ]
+}
