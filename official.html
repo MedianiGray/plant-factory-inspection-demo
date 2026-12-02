@@ -327,6 +327,11 @@
   /* ── 06 五层：细线行 ── */
   .spec tbody tr.extra{display:none;}
   .spec.open tbody tr.extra{display:table-row;}
+  .stackgrid .chips{grid-template-columns:1fr;}
+  .stackgrid .chips > div{border-top:1px solid var(--line2);}
+  .gapwrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start;margin-bottom:26px;}
+  .gapwrap .rows{grid-template-columns:1fr;margin:0;}
+  @media (max-width:900px){ .gapwrap{grid-template-columns:1fr;gap:22px;} }
   .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:var(--r-card);overflow:hidden;}
   .chips > div{background:#fff;padding:16px 18px 18px;}
   .chips b{display:block;font-size:13.5px;letter-spacing:.4px;margin-bottom:6px;}
@@ -732,14 +737,13 @@
         <div class="meta">
           <span><b>15</b> 固定点位</span><span><b>1</b> 台移动车</span><span><b>6</b> 步闭环</span><span><b>0</b> 外部依赖</span>
         </div>
-        </nav>
       </div>
       <figure class="hero-shot">
         <picture>
-          <source type="image/webp" srcset="assets/opt/hero-hall-640.webp 640w, assets/opt/hero-hall-1120.webp 1120w, assets/opt/hero-hall.webp 1800w" sizes="(max-width: 760px) 100vw, 520px"/>
-          <img src="assets/opt/hero-hall.jpg" srcset="assets/opt/hero-hall-640.jpg 640w, assets/opt/hero-hall-1120.jpg 1120w, assets/opt/hero-hall.jpg 1800w" sizes="(max-width: 760px) 100vw, 520px" alt="高架叶菜种植架与移动巡检车的三维渲染示意，不是现场照片" width="1800" height="1013" fetchpriority="high" decoding="async"/>
+          <source type="image/webp" srcset="assets/opt/agv-point-480.webp 480w, assets/opt/agv-point-640.webp 640w, assets/opt/agv-point-960.webp 960w, assets/opt/agv-point.webp 1800w" sizes="(max-width: 760px) 100vw, 520px"/>
+          <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-480.jpg 480w, assets/opt/agv-point-640.jpg 640w, assets/opt/agv-point-960.jpg 960w, assets/opt/agv-point.jpg 1800w" sizes="(max-width: 760px) 100vw, 520px" alt="巡检车停在架位前、相机正对叶片的三维渲染示意" width="1800" height="1581" fetchpriority="high" decoding="async"/>
         </picture>
-        <figcaption><b>三维渲染示意，不是现场照片。</b>多层架体、通道里的巡检车、第 2 层第 4 格的琥珀提示，对应下方 09 号位的讲法。</figcaption>
+        <figcaption><b>三维渲染示意。</b>车停在架位前、相机正对叶片，取景框落在叶面上；记录板只是轮廓。</figcaption>
       </figure>
     </div>
   </section>
@@ -751,6 +755,7 @@
         <h2>补什么，不做什么</h2>
         <span class="hint">不是替代固定监测<br/>是补它够不到的那一段</span>
       </div>
+      <div class="gapwrap">
       <div class="rows">
         <div class="grow">
           <div class="tag">POINT</div>
@@ -767,6 +772,14 @@
           <b>时间盲区</b>
           <p>人工巡检一天次数有限，夜间与无人时段发现滞后；固定机位不能转，做不了近距离特写。</p>
         </div>
+      </div>
+      <figure class="plate" style="margin:0">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/coverage-gap-480.webp 480w, assets/opt/coverage-gap-640.webp 640w, assets/opt/coverage-gap-960.webp 960w" sizes="(max-width: 760px) 100vw, 420px"/>
+          <img src="assets/opt/coverage-gap.jpg" srcset="assets/opt/coverage-gap-480.jpg 480w, assets/opt/coverage-gap-640.jpg 640w, assets/opt/coverage-gap-960.jpg 960w" sizes="(max-width: 760px) 100vw, 420px" alt="固定机位视锥在层间留下的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
+        </picture>
+        <figcaption><b>覆盖示意。</b>架顶机位各打一束视锥，蓝色之外没有数据；一台车共享给全部点位。</figcaption>
+      </figure>
       </div>
       <div class="dodont">
         <div class="col">
@@ -845,7 +858,15 @@
         <div class="step"><em>05</em><b>写成记录</b><p>点位、时间、画面、口径</p></div>
         <div class="step"><em>06</em><b>人工确认</b><p>人判定，结果回写</p></div>
       </div>
-      <figure class="boards" style="margin:22px auto 0;max-width:560px">
+      <div class="flowfigs">
+      <figure class="plate" style="margin:0">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/agv-point-480.webp 480w, assets/opt/agv-point-640.webp 640w, assets/opt/agv-point-960.webp 960w" sizes="(max-width: 760px) 100vw, 480px"/>
+          <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-480.jpg 480w, assets/opt/agv-point-640.jpg 640w, assets/opt/agv-point-960.jpg 960w" sizes="(max-width: 760px) 100vw, 480px" alt="巡检车停在架位前做近距离拍摄的三维渲染示意" width="1800" height="1581" loading="lazy" decoding="async"/>
+        </picture>
+        <figcaption><b>到点复核示意。</b>停位、朝向、取景框角标落在叶面上；记录板只是轮廓，不暗示已有硬件。</figcaption>
+      </figure>
+      <figure class="boards" style="margin:0">
         <div class="board back">
           <div class="bh"><span>ALERT · 15:24:22</span><span class="lv">需现场处理</span></div>
           <h3>09 号点位 · 湿度低于设定阈值</h3>
@@ -860,6 +881,7 @@
           <p class="mgcap">3 层 × 5 列，每格一个架位；09 落在第 2 层第 4 格。</p>
         </div>
       </figure>
+      </div>
       <p class="note" style="margin-top:16px">第 5 步只写「疑似」与「依据」，结论永远在第 6 步由人给出。</p>
     </div>
   </section>
@@ -908,12 +930,21 @@
         <h2>技术底座：五层，各层只做各层的事</h2>
         <span class="hint">沿用实训室既有平台<br/>本方案只在应用与智能体层加东西</span>
       </div>
+      <div class="stackgrid" style="margin-top:0">
       <div class="chips">
         <div><b>感知层</b><span>百叶箱四合一、光合有效、EC 与 pH、液温液位；固定摄像头补公共视野</span></div>
         <div><b>传输层</b><span>边缘网关聚合，Modbus / MQTT 上行，4G DTU 兜底；断网缓存、恢复补传</span></div>
         <div><b>平台层</b><span>沿用既有平台：阈值、联动、日志、报表；<em>只读告警，不迁数据</em></span></div>
         <div><b>应用层</b><span>巡检看板、派单、记录确认；在线与离线两个入口，同一份页面</span></div>
         <div><b>智能体层</b><span><em>本方案新增</em>：告警翻成任务卡、画面整理成记录草稿，不控执行机构</span></div>
+      </div>
+      <figure class="plate" style="margin:0;max-width:100%">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/stack-five-480.webp 480w, assets/opt/stack-five-640.webp 640w, assets/opt/stack-five-960.webp 960w" sizes="(max-width: 760px) 100vw, 380px"/>
+          <img src="assets/opt/stack-five.jpg" srcset="assets/opt/stack-five-480.jpg 480w, assets/opt/stack-five-640.jpg 640w, assets/opt/stack-five-960.jpg 960w" sizes="(max-width: 760px) 100vw, 380px" alt="五层技术底座的等距剖面示意" width="1424" height="2106" loading="lazy" decoding="async"/>
+        </picture>
+        <figcaption><b>剖面示意。</b>自下而上：感知 → 传输 → 平台 → 应用 → 智能体，每层只做各层的事。</figcaption>
+      </figure>
       </div>
     </div>
   </section>
