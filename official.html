@@ -614,6 +614,42 @@
   .hero-spec dt{font-size:11px;letter-spacing:1.4px;color:#b7c7da;grid-column:1;grid-row:1;}
   .hero-spec dd{margin:0;grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:Consolas,"SFMono-Regular",monospace;font-size:30px;line-height:1;color:#ffffff;font-weight:400;}
   .hero-spec dd span{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:11px;line-height:1.6;color:#93a7bf;font-weight:400;}
+
+  /* ── 03 剖面线稿 ── */
+  .specfig{max-width:760px;margin:36px auto 4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 22px 16px;}
+  .specfig img{display:block;width:100%;height:auto;}
+  .specfig figcaption{margin-top:12px;font-size:10.5px;line-height:1.8;color:var(--dim);text-align:center;}
+  /* ── 05→06 产品单元 ── */
+  .product{background:#070d17;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);}
+  .unitwrap{display:grid;grid-template-columns:.86fr 1.14fr;gap:64px;align-items:center;}
+  .unitfig{margin:0;}
+  .unitfig img{display:block;width:100%;height:clamp(360px,42vw,560px);object-fit:cover;object-position:center 42%;border-radius:12px;border:1px solid rgba(255,255,255,.14);}
+  .unitcopy .sec-no{color:#8fb0d6;border-left-color:#4f8dff;margin-bottom:12px;}
+  .unitcopy h2{color:#ffffff;font-size:clamp(26px,3.2vw,40px);line-height:1.24;letter-spacing:-.4px;}
+  .unit-lede{margin:16px 0 22px;font-size:15px;line-height:1.95;color:#c3d3e4;max-width:46ch;}
+  .unitspec{margin:0;display:grid;border-top:1px solid rgba(255,255,255,.1);}
+  .unitspec > div{display:grid;grid-template-columns:76px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+  .unitspec dt{font-family:Consolas,monospace;font-size:11px;letter-spacing:1.6px;color:#79a8ff;padding-top:3px;}
+  .unitspec dd{margin:0;font-size:13.5px;line-height:1.9;color:#b9c9db;}
+  .product .note{margin-top:18px;color:#93a7bf;font-size:11.5px;}
+  /* ── 07 FAQ 两栏 ── */
+  .faqwrap{display:grid;grid-template-columns:1.22fr .78fr;gap:44px;align-items:start;}
+  #faq .faqwrap .rows{grid-template-columns:1fr!important;}
+  .faqfig{margin:0;}
+  .faqfig img{display:block;width:100%;height:clamp(240px,24vw,330px);object-fit:cover;object-position:center 45%;border:1px solid var(--line);border-radius:var(--r-card);}
+  .faqfig figcaption{margin-top:12px;font-size:10.5px;line-height:1.8;color:var(--dim);}
+  .faqfig figcaption b{color:var(--ink2);font-weight:400;}
+  /* ── 08 值班室 ── */
+  .logfig{margin:0 0 40px;}
+  .logfig img{display:block;width:100%;height:clamp(280px,36vw,420px);object-fit:cover;object-position:center 46%;border-radius:12px;border:1px solid rgba(255,255,255,.14);}
+  .logfig figcaption{margin-top:12px;font-size:10.5px;line-height:1.8;color:#8299b2;}
+  .logfig figcaption b{color:#c3d3e4;font-weight:400;}
+  @media (max-width:900px){
+    .unitwrap{grid-template-columns:1fr;gap:26px;}
+    .unitfig img{height:clamp(280px,64vw,360px);}
+    .faqwrap{grid-template-columns:1fr;gap:26px;}
+    .faqfig img{height:clamp(220px,54vw,300px);}
+  }
   @media (max-width:640px){
     body{font-size:14.5px;}
     .wrap{padding:0 22px;}
@@ -705,7 +741,7 @@
     body > footer{background:#fff!important;color:#0c1626!important;border-top:1px solid #ddd!important;}
     body > footer .foot .l b,body > footer .foot .l p,body > footer .foot .l .sign,
     body > footer .fc a,body > footer .foot-base{color:#0c1626!important;}
-    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens,#log,.plate,.flowfigs,.hero-shot,.fullband{display:none!important;}
+    header,.demo-tools,.fallback,.stage,#move .note,.idx,.skip,.lens,#log,.plate,.flowfigs,.hero-shot,.fullband,.specfig,.unitfig,.faqfig,.logfig{display:none!important;}
     .wrap{max-width:none;padding:0;}
     .hero{padding:0 0 6mm;}
     .hero .grid{grid-template-columns:1fr;}
@@ -727,8 +763,8 @@
     .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.hero .meta,.hero .boards{opacity:1!important;transform:none!important;}
     *{box-shadow:none!important;animation:none!important;}
 
-    #stack,#take,#res{background:#fff!important;border-color:#fff!important;}
-    #stack .sec-head h2,#take .sec-head h2,#res .sec-head h2,#stack .chips b,
+    #stack,#take,#res,#unit{background:#fff!important;border-color:#fff!important;}
+    #stack .sec-head h2,#take .sec-head h2,#res .sec-head h2,#unit h2,#unit .unit-lede,#unit .unitspec dd,#unit .note,#unit .unitspec dt,#stack .chips b,
     #stack .chips span,#take .take td,#take .bound ul li,#res .res b,#res .res i,
     #res .note{color:#0c1626!important;}
     #stack .chips{background:#e6ebf2!important;border-color:#e6ebf2!important;}
@@ -1027,6 +1063,13 @@
           <tr class="extra"><td class="k">页面体积</td><td class="v">1,511,927 字节 · 单文件</td><td class="s">2026-12-01 打包实测</td></tr>
         </tbody>
       </table>
+      <figure class="specfig">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/plot-section-640.webp 640w, assets/opt/plot-section-960.webp 960w, assets/opt/plot-section.webp 1500w" sizes="(max-width:860px) 100vw, 760px"/>
+          <img src="assets/opt/plot-section-960.webp" alt="多层高架叶菜棚的等距剖面线稿：三层栽培槽、顶部 LED 灯管、水循环管路与地面导轨" width="1500" height="1100" loading="lazy" decoding="async"/>
+        </picture>
+        <figcaption>剖面示意：多层栽培槽 ／ 顶部 LED 灯管 ／ 水循环管路 ／ 地面巡检导轨。棚体口径按校本材料（95 ㎡ · 3 行 5 列），图为示意线稿。</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1074,6 +1117,28 @@
     </div>
   </section>
 
+  <section class="sec product" id="unit">
+    <div class="wrap unitwrap">
+      <figure class="unitfig">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/agv-portrait-640.webp 640w, assets/opt/agv-portrait-960.webp 960w, assets/opt/agv-portrait.webp 1773w" sizes="(max-width:900px) 100vw, 460px"/>
+          <img src="assets/opt/agv-portrait.jpg" alt="移动巡检单元的三维渲染产品肖像：白色车体、抬升镜头、车侧记录板" width="1773" height="2364" loading="lazy" decoding="async"/>
+        </picture>
+      </figure>
+      <div class="unitcopy">
+        <span class="sec-no">产品 · UNIT</span>
+        <h2>移动巡检单元</h2>
+        <p class="unit-lede">不新装一套系统，只给现有监测加一双能走到点位的眼睛。</p>
+        <dl class="unitspec">
+          <div><dt>到点</dt><dd>告警落到行／列，车沿通道走到该架位，停一次。</dd></div>
+          <div><dt>取景</dt><dd>镜头抬到叶面高度正对拍摄，固定机位并排补一张对照。</dd></div>
+          <div><dt>留档</dt><dd>照片 ＋ 点位 ＋ 时间 ＋ 口径，生成一条记录草稿，等人确认。</dd></div>
+        </dl>
+        <p class="note">外形与比例取自实训室现车；此图为三维渲染，未接真车。</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec alt" id="take">
     <div class="wrap">
       <div class="sec-head">
@@ -1116,6 +1181,7 @@
         <h2>三个常问，直接答</h2>
         <span class="hint">问的人最多的三条<br/>答完再谈要不要做</span>
       </div>
+      <div class="faqwrap">
       <div class="rows">
         <div class="grow">
           <div class="tag">Q1</div>
@@ -1133,6 +1199,14 @@
           <p>断网能跑：单文件、渲染库内嵌、外部依赖 0 项。换棚三张表换掉即可，只有三维场景要按新棚尺寸重搭。</p>
         </div>
       </div>
+      <figure class="faqfig">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/record-tablet-640.webp 640w, assets/opt/record-tablet-960.webp 960w, assets/opt/record-tablet.webp 1800w" sizes="(max-width:900px) 100vw, 380px"/>
+          <img src="assets/opt/record-tablet.jpg" alt="现场用平板核对巡检记录的三维渲染示意：屏幕上是叶片照片与记录信息条" width="1800" height="1350" loading="lazy" decoding="async"/>
+        </picture>
+        <figcaption>记录草稿在平板上核对：照片、点位、时间、口径四栏。<b>三维渲染示意</b>，屏幕上不出现真实编号。</figcaption>
+      </figure>
+      </div>
       <p class="note" style="margin-top:22px">还有别的问题，写在下面联系卡里，连同棚型一起发过来。</p>
     </div>
   </section>
@@ -1146,6 +1220,13 @@
         <h2>近况与联系</h2>
         <span class="hint">按日期倒序<br/>每条都能对上仓库里的改动</span>
       </div>
+      <figure class="logfig">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/control-room-960.webp 960w, assets/opt/control-room.webp 1800w" sizes="100vw"/>
+          <img src="assets/opt/control-room.jpg" alt="夜间值班室的三维渲染示意：值班员站在大屏前，屏上是温室平面图与告警点" width="1800" height="1012" loading="lazy" decoding="async"/>
+        </picture>
+        <figcaption><b>三维渲染示意。</b>值班视角：大屏看点位与告警，小屏看叶片照片；处置仍在人这一端。</figcaption>
+      </figure>
       <div class="log">
         <ol class="loglist">
           <li><span class="d">2026-12-01</span><span class="t">按反馈做一次全站瘦身：15 节并成 8 节，删掉数字带、装饰走廊、重复索引与四载体长卡，正文与留白同步收紧</span><span class="g">结构</span></li>
