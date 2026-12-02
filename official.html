@@ -666,6 +666,19 @@
     .galgrid{grid-template-columns:1fr;gap:18px;}
     .galgrid img{height:clamp(200px,52vw,260px);}
   }
+
+  /* ── 网页才有的三件：阅读进度、进场、看图 ── */
+  .readbar{position:fixed;left:0;top:0;height:2px;width:0;background:var(--accent);z-index:70;
+    transition:width .12s linear;pointer-events:none;}
+  .readbar[data-idle="1"]{opacity:0;}
+  figure img{cursor:zoom-in;}
+  .lightbox{border:0;padding:0;background:#0a1220;color:#fff;border-radius:12px;
+    max-width:min(1120px,94vw);max-height:92vh;box-shadow:0 40px 100px -40px #000;}
+  .lightbox::backdrop{background:rgba(4,8,14,.86);}
+  .lightbox img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto;margin:0 auto;}
+  .lightbox .lb-cap{padding:14px 20px 18px;font-size:12px;line-height:1.8;color:#a9bdd3;max-width:70ch;}
+  .lightbox .lb-close{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.24);background:rgba(10,18,32,.8);color:#fff;font:inherit;font-size:16px;cursor:pointer;}
   @media (max-width:640px){
     body{font-size:14.5px;}
     .wrap{padding:0 22px;}
@@ -1919,6 +1932,59 @@ window.addEventListener('message', function(e){
       run(el);
     });
   });
+})();
+</script>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.createElement('div');
+  bar.className = 'readbar'; bar.setAttribute('aria-hidden','true');
+  document.body.appendChild(bar);
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const p = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
+    bar.style.width = (p * 100) + '%';
+    bar.dataset.idle = p > 0.02 ? '0' : '1';
+  };
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll); onScroll();
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    const targets = [...document.querySelectorAll('.sec, .gal, .fullband, .product')];
+    targets.forEach(el => { el.dataset.reveal = '1'; });
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin: '0px 0px -12% 0px', threshold: 0.08});
+    targets.forEach(el => io.observe(el));
+    const st = document.createElement('style');
+    st.textContent = '[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1)}[data-reveal].in{opacity:1;transform:none}';
+    document.head.appendChild(st);
+  }
+
+  const dlg = document.createElement('dialog');
+  dlg.className = 'lightbox';
+  dlg.setAttribute('aria-label','查看大图');
+  dlg.innerHTML = '<button class="lb-close" type="button" aria-label="关闭">×</button><img alt=""><p class="lb-cap"></p>';
+  document.body.appendChild(dlg);
+  const dImg = dlg.querySelector('img'), dCap = dlg.querySelector('.lb-cap');
+  let lastFocus = null;
+  document.addEventListener('click', (ev) => {
+    const img = ev.target.closest('figure img');
+    if (!img || img.classList.contains('hero-bg')) return;
+    const fig = img.closest('figure');
+    const cap = fig && fig.querySelector('figcaption');
+    dImg.src = img.currentSrc || img.src;
+    dImg.alt = img.alt || '';
+    dCap.textContent = cap ? cap.textContent.trim() : '';
+    dCap.hidden = !cap;
+    lastFocus = img;
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', (ev) => {
+    if (ev.target === dlg || ev.target.closest('.lb-close')) dlg.close();
+  });
+  dlg.addEventListener('close', () => { if (lastFocus) lastFocus.focus(); dImg.removeAttribute('src'); });
 })();
 </script>
 </body>
