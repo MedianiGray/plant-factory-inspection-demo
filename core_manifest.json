@@ -7,8 +7,8 @@
    "kind": "file",
    "desc": "产品官网首页，对外主站",
    "in_git": true,
-   "bytes": 119504,
-   "sha256": "17cff52a16f7379833eb1fa3345d16d7fb24fbca63cd75f290b6df858301016d"
+   "bytes": 122783,
+   "sha256": "16d33c8f219bfc48e78edc0b249f390b4f68bbe537bbf1dfe29f9bb85befec68"
   },
   {
    "path": "index.html",
@@ -39,11 +39,10 @@
   {
    "path": "assets/opt/",
    "kind": "dir",
-   "desc": "图片资产（10 组 480/640/960 变体）",
+   "desc": "图片资产（13 组 480/640/960 变体）",
    "in_git": true,
-   "files": 74,
-   "bytes": 7076207,
-   "maybe_partial": true
+   "files": 97,
+   "bytes": 8836964
   },
   {
    "path": "cloud/",
@@ -59,8 +58,8 @@
    "kind": "file",
    "desc": "改造记录",
    "in_git": true,
-   "bytes": 36764,
-   "sha256": "2e38dc836c8829100a81cd1a1c2469b5edc243e0cd0775203a77c60936c054cc"
+   "bytes": 37997,
+   "sha256": "b6fe446e7d631b4de2e029913bfbab87f841ccc8e0be7508394f938b33d4e9b0"
   },
   {
    "path": "询盘后端与后台口令.md",
