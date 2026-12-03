@@ -343,6 +343,26 @@
   .spec.open tbody tr.extra{display:table-row;}
   .stackgrid .chips{grid-template-columns:1fr;}
   .stackgrid .chips > div{border-top:1px solid var(--line2);}
+  /* 01 三格图证 */
+  .gapband{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin:4px 0 30px;}
+  .gapband figure{margin:0;}
+  .gapband .gb-img{position:relative;overflow:hidden;border-radius:var(--r-card);background:#0b1220;border:1px solid var(--line);}
+  .gapband .gb-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;}
+  .gapband .gb-no{position:absolute;left:12px;top:12px;font-family:Consolas,monospace;font-size:9.5px;
+    letter-spacing:2px;color:#eaf1fb;background:rgba(6,12,22,.62);border:1px solid rgba(255,255,255,.18);
+    border-radius:4px;padding:5px 8px;backdrop-filter:blur(6px);}
+  .gapband figcaption{margin-top:12px;font-size:13px;line-height:1.85;color:var(--ink2);}
+  .gapband figcaption b{display:block;color:var(--ink);font-size:15px;letter-spacing:.3px;margin-bottom:3px;}
+  .gapmap{max-width:520px;margin:34px auto 0;background:#fff;border:1px solid var(--line);
+    border-radius:var(--r-card);padding:20px 20px 16px;}
+  .gapmap img{border:0;border-radius:0;}
+  .gapmap figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);}
+  @media (max-width:760px){
+    .gapband{grid-auto-flow:column;grid-auto-columns:76%;grid-template-columns:none;gap:12px;
+      overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;}
+    .gapband figure{scroll-snap-align:start;}
+    .gapmap{max-width:100%;margin-top:24px;padding:14px 14px 12px;}
+  }
   .gapwrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start;margin-bottom:26px;}
   .gapwrap .rows{grid-template-columns:1fr;margin:0;}
   @media (max-width:900px){ .gapwrap{grid-template-columns:1fr;gap:22px;} }
@@ -915,30 +935,36 @@
         <h2>补什么，不做什么</h2>
         <span class="hint">不是替代固定监测<br/>是补它够不到的那一段</span>
       </div>
-      <div class="gapwrap">
-      <div class="rows">
-        <div class="grow">
-          <div class="tag">POINT</div>
-          <b>点位盲区</b>
-          <p>传感器按点位装，多层架体之间、层内远端覆盖不到；量到的是棚里均值，代表不了这一株、这一层。</p>
+      <div class="gapband">
+      <figure>
+        <div class="gb-img">
+          <picture>
+            <source type="image/webp" srcset="assets/opt/gap-layer-480.webp 480w, assets/opt/gap-layer-640.webp 640w, assets/opt/gap-layer-960.webp 960w" sizes="(max-width:760px) 76vw, 355px"/>
+            <img src="assets/opt/gap-layer.jpg" srcset="assets/opt/gap-layer-480.jpg 480w, assets/opt/gap-layer-640.jpg 640w, assets/opt/gap-layer-960.jpg 960w" sizes="(max-width:760px) 76vw, 355px" alt="低机位仰拍：栽培槽边缘与叶菜挡住向上的视线，上层架体与灯管在深处" width="1831" height="2289" loading="lazy" decoding="async"/>
+          </picture>
+          <span class="gb-no">POINT</span>
         </div>
-        <div class="grow">
-          <div class="tag">CONFIRM</div>
-          <b>确认盲区</b>
-          <p>阈值告警只给「数值异常」，误报、探头故障与真异常混在一起，仍要有人走到架位前用眼确认。</p>
+        <figcaption><b>点位盲区</b>多层架体之间、层内远端覆盖不到；传感器量到的是棚里均值，代表不了这一株、这一层。</figcaption>
+      </figure>
+      <figure>
+        <div class="gb-img">
+          <picture>
+            <source type="image/webp" srcset="assets/opt/gap-alarm-480.webp 480w, assets/opt/gap-alarm-640.webp 640w, assets/opt/gap-alarm-960.webp 960w" sizes="(max-width:760px) 76vw, 355px"/>
+            <img src="assets/opt/gap-alarm.jpg" srcset="assets/opt/gap-alarm-480.jpg 480w, assets/opt/gap-alarm-640.jpg 640w, assets/opt/gap-alarm-960.jpg 960w" sizes="(max-width:760px) 76vw, 355px" alt="深色监控终端特写：屏幕中央一条红色告警，旁边的现场画面框是空的" width="1831" height="2289" loading="lazy" decoding="async"/>
+          </picture>
+          <span class="gb-no">CONFIRM</span>
         </div>
-        <div class="grow">
-          <div class="tag">TIME</div>
-          <b>时间盲区</b>
-          <p>人工巡检一天次数有限，夜间与无人时段发现滞后；固定机位不能转，做不了近距离特写。</p>
+        <figcaption><b>确认盲区</b>阈值告警只给「数值异常」，误报、探头故障与真异常混在一起，仍要有人走到架位前用眼确认。</figcaption>
+      </figure>
+      <figure>
+        <div class="gb-img">
+          <picture>
+            <source type="image/webp" srcset="assets/opt/gap-time-480.webp 480w, assets/opt/gap-time-640.webp 640w, assets/opt/gap-time-960.webp 960w" sizes="(max-width:760px) 76vw, 355px"/>
+            <img src="assets/opt/gap-time.jpg" srcset="assets/opt/gap-time-480.jpg 480w, assets/opt/gap-time-640.jpg 640w, assets/opt/gap-time-960.jpg 960w" sizes="(max-width:760px) 76vw, 355px" alt="夜间棚内通道：只有顶部几盏灯，中段以后完全沉进黑暗，无人无车" width="1831" height="2289" loading="lazy" decoding="async"/>
+          </picture>
+          <span class="gb-no">TIME</span>
         </div>
-      </div>
-      <figure class="plate" style="margin:0">
-        <picture>
-          <source type="image/webp" srcset="assets/opt/coverage-gap-480.webp 480w, assets/opt/coverage-gap-640.webp 640w, assets/opt/coverage-gap-960.webp 960w" sizes="(max-width: 760px) 100vw, 420px"/>
-          <img src="assets/opt/coverage-gap.jpg" srcset="assets/opt/coverage-gap-480.jpg 480w, assets/opt/coverage-gap-640.jpg 640w, assets/opt/coverage-gap-960.jpg 960w" sizes="(max-width: 760px) 100vw, 420px" alt="固定机位视锥在层间留下的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
-        </picture>
-        <figcaption><b>覆盖示意。</b>架顶机位各打一束视锥，蓝色之外没有数据；一台车共享给全部点位。</figcaption>
+        <figcaption><b>时间盲区</b>人工巡检一天次数有限，夜间与无人时段发现滞后；固定机位不能转，做不了近距离特写。</figcaption>
       </figure>
       </div>
       <div class="dodont">
@@ -961,6 +987,13 @@
           </ul>
         </div>
       </div>
+      <figure class="plate gapmap">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/coverage-gap-480.webp 480w, assets/opt/coverage-gap-640.webp 640w, assets/opt/coverage-gap-960.webp 960w" sizes="(max-width:760px) 100vw, 560px"/>
+          <img src="assets/opt/coverage-gap.jpg" srcset="assets/opt/coverage-gap-480.jpg 480w, assets/opt/coverage-gap-640.jpg 640w, assets/opt/coverage-gap-960.jpg 960w" sizes="(max-width:760px) 100vw, 560px" alt="固定机位视锥在层间留下的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
+        </picture>
+        <figcaption><b>覆盖示意。</b>架顶机位各打一束视锥，蓝色之外没有数据；一台车共享给全部点位。</figcaption>
+      </figure>
       <p class="note" style="margin-top:16px">一辆车共享给全部固定点位：比每个架位各装一套便宜，扩容时也不用再加机位。</p>
     </div>
   </section>
