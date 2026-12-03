@@ -65,6 +65,10 @@ jobs:
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: python3 scripts/dl_test.py
+      - name: 纸面门禁（白字 / 01 图证留字 / 页数）
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: python3 scripts/print_test.py
 
   worker-test:
     name: 云端接口回归（本地 D1）

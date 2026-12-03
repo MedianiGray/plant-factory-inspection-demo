@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="深底分享卡：告警之后，有人到点。右侧为高架叶菜与巡检车渲染图"/>
 <link rel="canonical" href="https://medianigray.github.io/plant-factory-inspection-demo/official.html"/>
 <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/opt/hero-hall-640.webp 640w, assets/opt/hero-hall-1120.webp 1120w, assets/opt/hero-hall.webp 1800w"
+        imagesrcset="assets/opt/hero-hall-320.webp 320w, assets/opt/hero-hall-640.webp 640w, assets/opt/hero-hall-1120.webp 1120w, assets/opt/hero-hall.webp 1800w"
         imagesizes="(max-width: 760px) 100vw, 520px"/>
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "WebSite",
@@ -787,6 +787,8 @@
     .hero::before,.hero::after{display:none!important;}
     .hero h1{color:#0c1626!important;}
     .hero .lead{color:#333!important;}
+    .hero .lead b,.hero .say b{color:#0c1626!important;box-shadow:none!important;}
+    .hero .say{color:#333!important;}
     body > footer{background:#fff!important;color:#0c1626!important;border-top:1px solid #ddd!important;}
     body > footer .foot .l b,body > footer .foot .l p,body > footer .foot .l .sign,
     body > footer .fc a,body > footer .foot-base{color:#0c1626!important;}
@@ -802,6 +804,10 @@
     .sec-head h2{font-size:14pt;}
     .spec tbody tr.extra{display:table-row!important;}
     .grow,.dodont,.moves .m,.res .c,.bound > div{border:none;padding:0;border-radius:0;}
+    .gapband{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6mm;margin:0 0 4mm;overflow:visible;}
+    .gapband .gb-img{display:none!important;}
+    .gapband figcaption{margin:0;font-size:8.6pt;line-height:1.65;border-top:.4pt solid #bbb;padding-top:2mm;color:#333;}
+    .gapband figcaption b{font-size:9.6pt;color:#0c1626;}
     .rows,.moves,.res,.steps,.dodont,.bound{page-break-inside:avoid;}
     .grow{border-top:.4pt solid #bbb;padding-top:3mm;}
     .grow p,.lede,.q,.dodont li,.layer .v,.res p,.moves p,.bound li{font-size:9pt;line-height:1.7;}
@@ -819,6 +825,9 @@
     #stack .chips{background:#e6ebf2!important;border-color:#e6ebf2!important;}
     #stack .chips > div{background:#fff!important;}
     #res .res .c{border-color:#e6ebf2!important;background:#fff!important;}
+    /* 纸面不靠深底托白字：卡片号与校验值原来在白底上等于没印 */
+    #res .res .c .no{color:#2f6bd8!important;}
+    #res .note b,#res .note .mono{color:#16202f!important;background:none!important;}
     #res .res a{color:#0c1626!important;border-color:#ddd!important;background:#fff!important;}
     body.print-spec .hero,body.print-spec .band,
     body.print-spec #gaps,body.print-spec #role,body.print-spec #demo,
@@ -902,7 +911,7 @@
 
 <main id="top">
   <section class="hero">
-    <img class="hero-bg" src="assets/opt/hero-hall.jpg" srcset="assets/opt/hero-hall-1120.jpg 1120w, assets/opt/hero-hall.jpg 1672w" sizes="100vw" alt="" aria-hidden="true" width="1672" height="941" fetchpriority="high" decoding="async"/>
+    <img class="hero-bg" src="assets/opt/hero-hall.jpg" srcset="assets/opt/hero-hall-320.jpg 320w, assets/opt/hero-hall-640.jpg 640w, assets/opt/hero-hall-1120.jpg 1120w, assets/opt/hero-hall.jpg 1672w" sizes="100vw" alt="" aria-hidden="true" width="1672" height="941" fetchpriority="high" decoding="async"/>
     <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-copy">
       <div class="hero-main">
@@ -939,8 +948,8 @@
       <figure>
         <div class="gb-img">
           <picture>
-            <source type="image/webp" srcset="assets/opt/gap-layer-480.webp 480w, assets/opt/gap-layer-640.webp 640w, assets/opt/gap-layer-960.webp 960w" sizes="(max-width:760px) 76vw, 355px"/>
-            <img src="assets/opt/gap-layer.jpg" srcset="assets/opt/gap-layer-480.jpg 480w, assets/opt/gap-layer-640.jpg 640w, assets/opt/gap-layer-960.jpg 960w" sizes="(max-width:760px) 76vw, 355px" alt="低机位仰拍：栽培槽边缘与叶菜挡住向上的视线，上层架体与灯管在深处" width="1831" height="2289" loading="lazy" decoding="async"/>
+            <source type="image/webp" srcset="assets/opt/gap-layer-320.webp 320w, assets/opt/gap-layer-480.webp 480w, assets/opt/gap-layer-640.webp 640w, assets/opt/gap-layer-960.webp 960w" sizes="(max-width:760px) 76vw, 355px"/>
+            <img src="assets/opt/gap-layer.jpg" srcset="assets/opt/gap-layer-320.jpg 320w, assets/opt/gap-layer-480.jpg 480w, assets/opt/gap-layer-640.jpg 640w, assets/opt/gap-layer-960.jpg 960w" sizes="(max-width:760px) 76vw, 355px" alt="低机位仰拍：栽培槽边缘与叶菜挡住向上的视线，上层架体与灯管在深处" width="1831" height="2289" loading="lazy" decoding="async"/>
           </picture>
           <span class="gb-no">POINT</span>
         </div>
@@ -949,8 +958,8 @@
       <figure>
         <div class="gb-img">
           <picture>
-            <source type="image/webp" srcset="assets/opt/gap-alarm-480.webp 480w, assets/opt/gap-alarm-640.webp 640w, assets/opt/gap-alarm-960.webp 960w" sizes="(max-width:760px) 76vw, 355px"/>
-            <img src="assets/opt/gap-alarm.jpg" srcset="assets/opt/gap-alarm-480.jpg 480w, assets/opt/gap-alarm-640.jpg 640w, assets/opt/gap-alarm-960.jpg 960w" sizes="(max-width:760px) 76vw, 355px" alt="深色监控终端特写：屏幕中央一条红色告警，旁边的现场画面框是空的" width="1831" height="2289" loading="lazy" decoding="async"/>
+            <source type="image/webp" srcset="assets/opt/gap-alarm-320.webp 320w, assets/opt/gap-alarm-480.webp 480w, assets/opt/gap-alarm-640.webp 640w, assets/opt/gap-alarm-960.webp 960w" sizes="(max-width:760px) 76vw, 355px"/>
+            <img src="assets/opt/gap-alarm.jpg" srcset="assets/opt/gap-alarm-320.jpg 320w, assets/opt/gap-alarm-480.jpg 480w, assets/opt/gap-alarm-640.jpg 640w, assets/opt/gap-alarm-960.jpg 960w" sizes="(max-width:760px) 76vw, 355px" alt="深色监控终端特写：屏幕中央一条红色告警，旁边的现场画面框是空的" width="1831" height="2289" loading="lazy" decoding="async"/>
           </picture>
           <span class="gb-no">CONFIRM</span>
         </div>
@@ -959,8 +968,8 @@
       <figure>
         <div class="gb-img">
           <picture>
-            <source type="image/webp" srcset="assets/opt/gap-time-480.webp 480w, assets/opt/gap-time-640.webp 640w, assets/opt/gap-time-960.webp 960w" sizes="(max-width:760px) 76vw, 355px"/>
-            <img src="assets/opt/gap-time.jpg" srcset="assets/opt/gap-time-480.jpg 480w, assets/opt/gap-time-640.jpg 640w, assets/opt/gap-time-960.jpg 960w" sizes="(max-width:760px) 76vw, 355px" alt="夜间棚内通道：只有顶部几盏灯，中段以后完全沉进黑暗，无人无车" width="1831" height="2289" loading="lazy" decoding="async"/>
+            <source type="image/webp" srcset="assets/opt/gap-time-320.webp 320w, assets/opt/gap-time-480.webp 480w, assets/opt/gap-time-640.webp 640w, assets/opt/gap-time-960.webp 960w" sizes="(max-width:760px) 76vw, 355px"/>
+            <img src="assets/opt/gap-time.jpg" srcset="assets/opt/gap-time-320.jpg 320w, assets/opt/gap-time-480.jpg 480w, assets/opt/gap-time-640.jpg 640w, assets/opt/gap-time-960.jpg 960w" sizes="(max-width:760px) 76vw, 355px" alt="夜间棚内通道：只有顶部几盏灯，中段以后完全沉进黑暗，无人无车" width="1831" height="2289" loading="lazy" decoding="async"/>
           </picture>
           <span class="gb-no">TIME</span>
         </div>
@@ -989,8 +998,8 @@
       </div>
       <figure class="plate gapmap">
         <picture>
-          <source type="image/webp" srcset="assets/opt/coverage-gap-480.webp 480w, assets/opt/coverage-gap-640.webp 640w, assets/opt/coverage-gap-960.webp 960w" sizes="(max-width:760px) 100vw, 560px"/>
-          <img src="assets/opt/coverage-gap.jpg" srcset="assets/opt/coverage-gap-480.jpg 480w, assets/opt/coverage-gap-640.jpg 640w, assets/opt/coverage-gap-960.jpg 960w" sizes="(max-width:760px) 100vw, 560px" alt="固定机位视锥在层间留下的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
+          <source type="image/webp" srcset="assets/opt/coverage-gap-320.webp 320w, assets/opt/coverage-gap-480.webp 480w, assets/opt/coverage-gap-640.webp 640w, assets/opt/coverage-gap-960.webp 960w" sizes="(max-width:760px) 100vw, 560px"/>
+          <img src="assets/opt/coverage-gap.jpg" srcset="assets/opt/coverage-gap-320.jpg 320w, assets/opt/coverage-gap-480.jpg 480w, assets/opt/coverage-gap-640.jpg 640w, assets/opt/coverage-gap-960.jpg 960w" sizes="(max-width:760px) 100vw, 560px" alt="固定机位视锥在层间留下的覆盖空白示意" width="1536" height="1560" loading="lazy" decoding="async"/>
         </picture>
         <figcaption><b>覆盖示意。</b>架顶机位各打一束视锥，蓝色之外没有数据；一台车共享给全部点位。</figcaption>
       </figure>
@@ -1064,8 +1073,8 @@
 
   <figure class="fullband" aria-label="实训室三维场景全景">
     <picture>
-      <source type="image/webp" srcset="assets/opt/agv-point-960.webp 960w, assets/opt/agv-point.webp 1800w" sizes="100vw"/>
-      <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-960.jpg 960w, assets/opt/agv-point.jpg 1800w" sizes="100vw" alt="巡检车停在架位前、相机正对叶片的三维渲染特写" width="1800" height="1581" loading="lazy" decoding="async"/>
+      <source type="image/webp" srcset="assets/opt/agv-point-320.webp 320w, assets/opt/agv-point-480.webp 480w, assets/opt/agv-point-640.webp 640w, assets/opt/agv-point-960.webp 960w, assets/opt/agv-point.webp 1800w" sizes="100vw"/>
+      <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-320.jpg 320w, assets/opt/agv-point-480.jpg 480w, assets/opt/agv-point-640.jpg 640w, assets/opt/agv-point-960.jpg 960w, assets/opt/agv-point.jpg 1800w" sizes="100vw" alt="巡检车停在架位前、相机正对叶片的三维渲染特写" width="1800" height="1581" loading="lazy" decoding="async"/>
     </picture>
     <figcaption>
       <span class="fb-k">三维场景 · 3 行 × 5 列 · 15 个点位</span>
@@ -1092,8 +1101,8 @@
       <div class="flowfigs">
       <figure class="plate" style="margin:0">
         <picture>
-          <source type="image/webp" srcset="assets/opt/agv-point-480.webp 480w, assets/opt/agv-point-640.webp 640w, assets/opt/agv-point-960.webp 960w" sizes="(max-width: 760px) 100vw, 480px"/>
-          <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-480.jpg 480w, assets/opt/agv-point-640.jpg 640w, assets/opt/agv-point-960.jpg 960w" sizes="(max-width: 760px) 100vw, 480px" alt="巡检车停在架位前做近距离拍摄的三维渲染示意" width="1800" height="1581" loading="lazy" decoding="async"/>
+          <source type="image/webp" srcset="assets/opt/agv-point-320.webp 320w, assets/opt/agv-point-480.webp 480w, assets/opt/agv-point-640.webp 640w, assets/opt/agv-point-960.webp 960w" sizes="(max-width: 760px) 100vw, 480px"/>
+          <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-320.jpg 320w, assets/opt/agv-point-480.jpg 480w, assets/opt/agv-point-640.jpg 640w, assets/opt/agv-point-960.jpg 960w" sizes="(max-width: 760px) 100vw, 480px" alt="巡检车停在架位前做近距离拍摄的三维渲染示意" width="1800" height="1581" loading="lazy" decoding="async"/>
         </picture>
         <figcaption><b>到点复核示意。</b>停位、朝向、取景框角标落在叶面上；记录板只是轮廓，不暗示已有硬件。</figcaption>
       </figure>
@@ -1153,7 +1162,7 @@
       </table>
       <figure class="specfig">
         <picture>
-          <source type="image/webp" srcset="assets/opt/plot-section-640.webp 640w, assets/opt/plot-section-960.webp 960w, assets/opt/plot-section.webp 1500w" sizes="(max-width:860px) 100vw, 760px"/>
+          <source type="image/webp" srcset="assets/opt/plot-section-320.webp 320w, assets/opt/plot-section-480.webp 480w, assets/opt/plot-section-640.webp 640w, assets/opt/plot-section-960.webp 960w, assets/opt/plot-section.webp 1500w" sizes="(max-width:860px) 100vw, 760px"/>
           <img src="assets/opt/plot-section-960.webp" alt="多层高架叶菜棚的等距剖面线稿：三层栽培槽、顶部 LED 灯管、水循环管路与地面导轨" width="1500" height="1100" loading="lazy" decoding="async"/>
         </picture>
         <figcaption>剖面示意：多层栽培槽 ／ 顶部 LED 灯管 ／ 水循环管路 ／ 地面巡检导轨。棚体口径按校本材料（95 ㎡ · 3 行 5 列），图为示意线稿。</figcaption>
@@ -1178,8 +1187,8 @@
       </div>
       <figure class="plate" style="margin:0;max-width:100%">
         <picture>
-          <source type="image/webp" srcset="assets/opt/stack-five-480.webp 480w, assets/opt/stack-five-640.webp 640w, assets/opt/stack-five-960.webp 960w" sizes="(max-width: 760px) 100vw, 380px"/>
-          <img src="assets/opt/stack-five.jpg" srcset="assets/opt/stack-five-480.jpg 480w, assets/opt/stack-five-640.jpg 640w, assets/opt/stack-five-960.jpg 960w" sizes="(max-width: 760px) 100vw, 380px" alt="五层技术底座的等距剖面示意" width="1424" height="2106" loading="lazy" decoding="async"/>
+          <source type="image/webp" srcset="assets/opt/stack-five-320.webp 320w, assets/opt/stack-five-480.webp 480w, assets/opt/stack-five-640.webp 640w, assets/opt/stack-five-960.webp 960w" sizes="(max-width: 760px) 100vw, 380px"/>
+          <img src="assets/opt/stack-five.jpg" srcset="assets/opt/stack-five-320.jpg 320w, assets/opt/stack-five-480.jpg 480w, assets/opt/stack-five-640.jpg 640w, assets/opt/stack-five-960.jpg 960w" sizes="(max-width: 760px) 100vw, 380px" alt="五层技术底座的等距剖面示意" width="1424" height="2106" loading="lazy" decoding="async"/>
         </picture>
         <figcaption><b>剖面示意。</b>自下而上：感知 → 传输 → 平台 → 应用 → 智能体，每层只做各层的事。</figcaption>
       </figure>
