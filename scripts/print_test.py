@@ -88,6 +88,10 @@ try:
     call('Page.enable'); call('Runtime.enable')
     call('Page.navigate', {'url': 'file://' + PAGE})
     time.sleep(2.0)
+    # 页面图多，机器慢时 readyState 2 秒内到不了 complete，轮询到 10 秒再判
+    deadline = time.time() + 10
+    while time.time() < deadline and ev("document.readyState") != 'complete':
+        time.sleep(0.4)
     need(ev("document.readyState") == 'complete', '页面加载完成')
 
     # 切到打印媒体

@@ -668,6 +668,14 @@
   .faqfig img{display:block;width:100%;height:clamp(240px,24vw,330px);object-fit:cover;object-position:center 45%;border:1px solid var(--line);border-radius:var(--r-card);}
   .faqfig figcaption{margin-top:12px;font-size:10.5px;line-height:1.8;color:var(--dim);}
   .faqfig figcaption b{color:var(--ink2);font-weight:400;}
+  /* 08 右列补一块快速入口，把图下留白用掉，也顺手给出三个可当面打开的东西 */
+  .faqside{min-width:0;}
+  .quick{margin-top:24px;border-top:1px solid var(--line);}
+  .quick .qk{display:block;margin:13px 0 0;font-size:10.5px;letter-spacing:1.8px;color:#8b98aa;}
+  .quick a{display:block;padding:12px 0;border-bottom:1px solid var(--line2);text-decoration:none;}
+  .quick a span{display:block;font-size:13.5px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px;width:max-content;}
+  .quick a i{display:block;margin-top:5px;font-style:normal;font-size:10.5px;line-height:1.7;color:var(--dim);}
+  .quick a:hover span{color:var(--accent);border-bottom-color:var(--accent);}
   /* ── 08 值班室 ── */
   .logfig{margin:0 0 40px;}
   .logfig img{display:block;width:100%;height:clamp(280px,36vw,420px);object-fit:cover;object-position:center 46%;border-radius:12px;border:1px solid rgba(255,255,255,.14);}
@@ -1232,7 +1240,7 @@
       <div class="res">
         <div class="c" style="padding:20px 20px 18px"><span class="no">01</span><b>官网页</b><i>official.html</i><a href="official.html" style="margin-top:10px">当前页面</a></div>
         <div class="c" style="padding:20px 20px 18px"><span class="no">02</span><b>在线演示</b><i>index.html</i><a href="index.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
-        <div class="c" style="padding:20px 20px 18px"><span class="no">03</span><b>离线包</b><i>1.6.0.zip · 405 KB</i><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:10px">下载 ↗</a><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:6px">仓库镜像</a></div>
+        <div class="c" style="padding:20px 20px 18px"><span class="no">03</span><b>离线包</b><i>1.6.0.zip · 396 KB</i><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:10px">下载 ↗</a><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:6px">仓库镜像</a></div>
         <div class="c" style="padding:20px 20px 18px"><span class="no">04</span><b>网页版 PPT</b><i>slides.html · 10 页</i><a href="slides.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
       </div>
       <p class="note" style="margin-top:14px">离线包 405,110 字节（约 396 KB），解压双击「启动演示.bat」，断网教室可用。下载前先用浏览器自带 SHA-256 核对，<b>对得上才存盘</b>，对不上或 503 自动换另一条。校验值 <span class="mono">96ad 254c 4bc9 5526…</span>。</p>
@@ -1322,6 +1330,7 @@
           <p>断网能跑：单文件、渲染库内嵌、外部依赖 0 项。换棚三张表换掉即可，只有三维场景要按新棚尺寸重搭。</p>
         </div>
       </div>
+      <div class="faqside">
       <figure class="faqfig">
         <picture>
           <source type="image/webp" srcset="assets/opt/record-tablet-640.webp 640w, assets/opt/record-tablet-960.webp 960w, assets/opt/record-tablet.webp 1800w" sizes="(max-width:900px) 100vw, 380px"/>
@@ -1329,6 +1338,13 @@
         </picture>
         <figcaption>记录草稿在平板上核对：照片、点位、时间、口径四栏。<b>三维渲染示意</b>，屏幕上不出现真实编号。</figcaption>
       </figure>
+      <div class="quick">
+        <span class="qk">能当场打开的三样</span>
+        <a href="index.html"><span>三维巡检演示</span><i>1.5 MB 单文件，点一下就走完六步</i></a>
+        <a href="assets/opt/ui-record-960.jpg" target="_blank" rel="noopener"><span>记录与确认界面</span><i>原尺寸截图，不是渲染图</i></a>
+        <a href="download/plant-factory-onepager-a4.pdf" download><span>一页方案 A4</span><i>PDF · 427 KB · 带二维码</i></a>
+      </div>
+      </div>
       </div>
       <p class="note" style="margin-top:22px">还有别的问题，写在下面联系卡里，连同棚型一起发过来。</p>
     </div>
@@ -1352,10 +1368,13 @@
       </figure>
       <div class="log">
         <ol class="loglist">
-          <li><span class="d">2026-12-01</span><span class="t">按反馈做一次全站瘦身：15 节并成 8 节，删掉数字带、装饰走廊、重复索引与四载体长卡，正文与留白同步收紧</span><span class="g">结构</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">出一页 A4 方案（二维码指向官网页、三样交付、参数与第 04 节同口径），脚本可重建，CI 校验页数与体积</span><span class="g">转化</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">联系卡改两条通道：邮件草稿与仓库页，都不需要注册；联系方式先剥掉「微信：」再判定，填错当场标红并聚焦</span><span class="g">转化</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">云端询盘后端落地：Worker + D1，链路本地验证（校验/限流/CORS/落库）；页面默认仍走仓库通道，配地址即切换</span><span class="g">云端</span></li>
+          <li><span class="d">2026-12-03</span><span class="t">02 补上演示自己的界面：记录与确认、场景编辑两张 1440×900 真实截图，占位框改用概览做背景</span><span class="g">界面</span></li>
+          <li><span class="d">2026-12-03</span><span class="t">纸面白字清零：打印前逐元素比字色，三处白底白字改掉，固定 5 页；图片重建，磁盘 8.6 → 4.5 MB</span><span class="g">纸面</span></li>
+          <li><span class="d">2026-12-03</span><span class="t">01 改三格图证：层间、告警、夜间三张 4:5，覆盖示意改白卡，手机横滑</span><span class="g">结构</span></li>
+          <li><span class="d">2026-12-02</span><span class="t">补六张视觉与三件网页独有能力：产品肖像、剖面线稿、记录板、值班室、双图带；加进度条、进场、灯箱</span><span class="g">图</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">全站瘦身：15 节并成 8 节，删数字带、装饰走廊与重复索引</span><span class="g">结构</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">出一页 A4 方案（二维码指向官网页，参数与第 04 节同口径），脚本可重建</span><span class="g">转化</span></li>
+          <li><span class="d">2026-12-01</span><span class="t">云端询盘后端落地：Worker + D1，校验/限流/CORS/落库已验证；配地址即切换</span><span class="g">云端</span></li>
         </ol>
         <div class="contact" id="contact">
           <h3>项目与联系</h3>
@@ -1389,7 +1408,7 @@
             <dt>单位</dt><dd>广西农业职业技术大学 · 信息工程学院 · 网络工程技术（本）2502 · 覃祖悦</dd>
             <dt>邮箱</dt><dd><a class="mail" href="m&#97;ilto:&#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;">&#104;&#105;&#109;&#101;&#103;&#105;&#107;&#117;&#100;&#105;&#114;&#116;&#115;&#105;&#114;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;</a></dd>
             <dt>源码</dt><dd><a href="https://github.com/MedianiGray/plant-factory-inspection-demo" target="_blank" rel="noopener">github.com/MedianiGray/plant-factory-inspection-demo ↗</a></dd>
-            <dt>更新</dt><dd><span class="mono" id="log-date">2026-12-01</span></dd>
+            <dt>更新</dt><dd><span class="mono" id="log-date">2026-12-03</span></dd>
           </dl>
           <p class="note" style="margin-top:20px;max-width:34ch">课程学习与交流用途。页内图示为示意图；现场照片不含在官网页里。</p>
         </div>
@@ -1451,6 +1470,12 @@
   var d=new Date();
   var f=document.getElementById('foot-clock');
   if(f) f.textContent=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  /* 「更新」取本页 Last-Modified，写完发上去就是对的，不用手改 */
+  var ld=document.getElementById('log-date');
+  if(ld && document.lastModified){
+    var m=new Date(document.lastModified);
+    if(!isNaN(m)) ld.textContent=m.getFullYear()+'-'+('0'+(m.getMonth()+1)).slice(-2)+'-'+('0'+m.getDate()).slice(-2);
+  }
 
   var box=document.getElementById('frame-box');
   var state=document.getElementById('state');

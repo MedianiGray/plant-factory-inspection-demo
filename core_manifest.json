@@ -7,8 +7,8 @@
    "kind": "file",
    "desc": "产品官网首页，对外主站",
    "in_git": true,
-   "bytes": 127106,
-   "sha256": "1610d2121a81cec16d5c88876b839808f27a5cf00342e5c337d926454ee53dbb"
+   "bytes": 129200,
+   "sha256": "b2e2b463cae721b1c9c8f4beb3e1c172f9528c3f91e08410afc3bf1c228583ef"
   },
   {
    "path": "index.html",
@@ -58,8 +58,8 @@
    "kind": "file",
    "desc": "改造记录",
    "in_git": true,
-   "bytes": 41563,
-   "sha256": "a2b958ef627e6e19842efd2506d7200d075dc80572098cfd52631b2c763ba3a7"
+   "bytes": 43663,
+   "sha256": "d5f7ee9b879c9ccaf1d8f80c6bbb203e7e7a75b692510fee71745af542b77d4a"
   },
   {
    "path": "询盘后端与后台口令.md",
