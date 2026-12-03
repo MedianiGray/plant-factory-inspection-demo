@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """云端无障碍门禁：启 headless Chrome，注入 axe-core，跑 WCAG 2A/2AA，违规必须为 0。"""
-import json, os, subprocess, sys, time, urllib.request
+import json, os, subprocess, sys, tempfile, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = 'file://' + os.path.join(ROOT, 'official.html')
@@ -16,10 +16,12 @@ def wait_json(retries=40):
             time.sleep(0.5)
     raise SystemExit('Chrome 未就绪')
 
+PROFILE = tempfile.mkdtemp(prefix='a11y-cdp-')
+
 proc = subprocess.Popen(
     [CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
      f'--remote-debugging-port={PORT}', '--remote-allow-origins=*',
-     '--user-data-dir=/tmp/ci-cdp', '--window-size=1440,900', 'about:blank'],
+     f'--user-data-dir={PROFILE}', '--window-size=1440,900', 'about:blank'],
     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
     targets = wait_json()
