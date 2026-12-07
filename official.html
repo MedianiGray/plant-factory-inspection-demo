@@ -26,35 +26,8 @@
 <link rel="preload" as="image" type="image/webp" fetchpriority="high"
         imagesrcset="assets/opt/hero-hall-320.webp 320w, assets/opt/hero-hall-640.webp 640w, assets/opt/hero-hall-1120.webp 1120w, assets/opt/hero-hall.webp 1800w"
         imagesizes="(max-width: 760px) 100vw, 520px"/>
-<script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "WebSite",
-  "name": "数智植物工厂 · 固定监测 ＋ 移动复核",
-  "url": "https://medianigray.github.io/plant-factory-inspection-demo/official.html",
-  "inLanguage": "zh-CN",
-  "description": "高架叶菜植物工厂的巡检方案：固定监测持续盯着，一台移动车补上到点确认。演示在本页直接运行，参数标注出处。",
-  "author": { "@type": "Person", "name": "覃祖悦",
-    "affiliation": { "@type": "CollegeOrUniversity", "name": "广西农业职业技术大学 信息工程学院" },
-    "sameAs": [ "https://github.com/MedianiGray" ] },
-  "isPartOf": { "@type": "WebSite", "name": "数智植物工厂巡检演示", "url": "https://medianigray.github.io/plant-factory-inspection-demo/" } }
-</script>
-<script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "FAQPage",
-  "inLanguage": "zh-CN",
-  "mainEntity": [
-    { "@type": "Question",
-      "name": "固定监测够用吗，为什么还要一台巡检车？",
-      "acceptedAnswer": { "@type": "Answer",
-        "text": "15 个固定点位按 3 行 5 列布，量到的是均值；层间与层内远端看不见，机位不会转。巡检车补的就是这一段，判断仍由人做。" } },
-    { "@type": "Question",
-      "name": "演示里的数字，哪些能当真？",
-      "acceptedAnswer": { "@type": "Answer",
-        "text": "体积、点位、六步、五层底座都可当场核对；巡检车与路线、点位编号、阈值是按方案设定的，第 07 节逐项列出。" } },
-    { "@type": "Question",
-      "name": "断网还能演示吗？换个棚要不要重做？",
-      "acceptedAnswer": { "@type": "Answer",
-        "text": "断网能跑：单文件、渲染库内嵌、外部依赖 0 项。换棚三张表换掉即可，只有三维场景要按新棚尺寸重搭。" } }
-  ] }
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"数智植物工厂 · 固定监测 ＋ 移动复核","url":"https://medianigray.github.io/plant-factory-inspection-demo/official.html","inLanguage":"zh-CN","description":"高架叶菜植物工厂的巡检方案：固定监测持续盯着，一台移动车补上到点确认。演示在本页直接运行，参数标注出处。","author":{"@type":"Person","name":"覃祖悦","affiliation":{"@type":"CollegeOrUniversity","name":"广西农业职业技术大学 信息工程学院"},"sameAs":["https://github.com/MedianiGray"]},"isPartOf":{"@type":"WebSite","name":"数智植物工厂巡检演示","url":"https://medianigray.github.io/plant-factory-inspection-demo/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"固定监测够用吗，为什么还要一台巡检车？","acceptedAnswer":{"@type":"Answer","text":"点位量的是棚里均值，层间与远端看不见，机位也不会转；车补这一眼，判断仍是人。"}},{"@type":"Question","name":"演示里的数字，哪些能当真？","acceptedAnswer":{"@type":"Answer","text":"页面体积、点位、六步、五层可当场核；巡检车与路线、点位编号、阈值是方案设定，第 07 节逐项列。"}},{"@type":"Question","name":"断网还能演示吗？换个棚要不要重做？","acceptedAnswer":{"@type":"Answer","text":"断网能跑：单文件、外部依赖 0 项；换棚换点位表、阈值表、记录字段，三维场景按新棚尺寸重搭。"}}]}</script>
 <style>
   :root{
     /* 一套 4 档间距 */
@@ -81,7 +54,7 @@
   p{margin:0;}
   h1,h2,h3{margin:0;font-weight:600;}
   section{scroll-margin-top:96px;}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
   .stage.kb-focus{outline:2px solid var(--accent);outline-offset:3px;}
   .stage.kb-focus .demo-bar{background:#eef3ff;}
   .skip{position:absolute;left:16px;top:-52px;z-index:60;background:#fff;color:var(--ink);padding:9px 16px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;transition:top .2s;}
@@ -795,6 +768,54 @@
     text-transform:uppercase;color:#8d9aab;white-space:nowrap;}
   @media (max-width:640px){ .lens .cap .k{display:none;} .lens .cap p{font-size:11.5px;} }
 
+  .qa3{margin-top:26px;border-top:1px solid var(--line);}
+  .qa3 p{font-size:13px;line-height:1.9;color:var(--ink2);padding:12px 0;border-bottom:1px solid var(--line2);}
+  .qa3 b{color:var(--ink);display:block;margin-bottom:2px;font-size:13.5px;}
+  /* 02 这一夜：账—秤—界 */
+  .nlede{font-size:16px;line-height:1.95;color:var(--ink2);max-width:820px;margin:0 0 26px;}
+  .nlede b{color:var(--ink);}
+  .calc{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:#fff;}
+  .calc-in{padding:22px 24px;border-right:1px solid var(--line);}
+  .calc-in label{display:block;font-size:12px;color:var(--ink2);margin:0 0 4px;}
+  .calc-in label output{font-family:Consolas,monospace;color:var(--ink);font-weight:700;font-size:13px;}
+  .calc-in input[type=range]{width:100%;margin:0 0 14px;accent-color:var(--accent);height:20px;}
+  .calc-in input:last-of-type{margin-bottom:0;}
+  .calc-out{padding:22px 24px;background:var(--accent-soft);}
+  .co-v{font-size:16px;line-height:1.7;color:var(--ink);}
+  .co-v b{font-family:Consolas,monospace;font-size:21px;font-weight:700;color:var(--accent);}
+  .co-s{font-size:12.5px;line-height:1.85;color:var(--ink2);margin-top:8px;}
+  .co-s b{color:var(--ink);font-family:Consolas,monospace;}
+  .calc-out .note{margin-top:12px;}
+  .nsub{font-size:clamp(18px,2vw,23px);margin:52px 0 10px;letter-spacing:-.2px;}
+  .nnote{font-size:13.5px;line-height:1.95;color:var(--ink2);max-width:840px;margin:0 0 20px;}
+  .nnote b{color:var(--ink);}
+  .sched-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 14px;}
+  .sched-top label{font-size:12px;color:var(--ink2);white-space:nowrap;}
+  .sched-top label output{font-family:Consolas,monospace;font-weight:700;color:var(--accent);font-size:14px;}
+  .sched-top input[type=range]{width:180px;accent-color:var(--accent);}
+  .sched-wrap{display:grid;grid-template-columns:1.4fr .6fr;gap:var(--s2);align-items:start;}
+  .sched{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;}
+  .sched th{font-size:9.5px;letter-spacing:1.5px;color:var(--dim);font-family:Consolas,monospace;text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-weight:400;}
+  .sched td{padding:9px 10px;border-bottom:1px solid var(--line2);font-size:12.5px;vertical-align:middle;}
+  .sched tr:last-child td{border-bottom:none;}
+  .sched .pt{font-family:Consolas,monospace;font-weight:700;color:var(--ink);}
+  .sched .al{color:var(--ink2);}
+  .sched .ctl{display:inline-flex;align-items:center;gap:7px;}
+  .sched .ctl input[type=range]{width:80px;accent-color:var(--accent);margin:0;}
+
+  .sched .rk{font-family:Consolas,monospace;font-weight:700;color:var(--dim);font-size:15px;}
+  .sched .rk.hot{color:#b3261e;}
+  .sched-out{border:1px solid var(--line);border-radius:var(--r-card);padding:20px 20px 18px;background:#fff;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .bound3{grid-template-columns:repeat(3,1fr);}
+  .ntail{margin-top:18px;max-width:820px;}
+  @media (max-width:560px){ .sched th,.sched td{padding:8px 6px;font-size:11.5px;} .sched th:nth-child(5),.sched td:nth-child(5){display:none;} .sched .ctl{gap:4px;} .sched .ctl input[type=range]{width:54px;} }
+  @media (max-width:900px){
+    .calc,.sched-wrap{grid-template-columns:1fr;}
+    .calc-in{border-right:0;border-bottom:1px solid var(--line);}
+    .bound3{grid-template-columns:1fr;}
+  }
+
   @media print{
     @page{size:A4 portrait;margin:16mm 14mm;}
     html,body{background:#fff;}
@@ -834,6 +855,19 @@
     .sec.alt{background:#fff;border-color:#fff;}
     .prog,.poster,.fc,.foot-base,.loadbar{display:none!important;}
     .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.hero .meta,.hero .boards{opacity:1!important;transform:none!important;}
+    .calc-in{display:none!important;}
+    .calc{grid-template-columns:1fr;border:none;}
+    .calc-out{background:#fff!important;padding:0;}
+    .sched-wrap{grid-template-columns:1fr;gap:2mm;}
+    .sched-out{border:none;padding:0;}
+    .sched td,.sched th{font-size:8pt;padding:1.4mm 1.6mm;}
+    .sched input[type=range]{display:none;}
+    .sched .ctl{display:inline;}
+    .nsub{margin:4mm 0 1.5mm;font-size:11pt;}
+    .nlede{font-size:9pt;}
+    .sched-top,.calc-out .note,.sched-out .note,#night .ntail{display:none!important;}
+    .calc-out{padding:0!important;}
+    .bound3 li{font-size:8pt;}
     *{box-shadow:none!important;animation:none!important;}
 
     #stack,#take,#res,#unit{background:#fff!important;border-color:#fff!important;}
@@ -935,13 +969,13 @@
       <div class="hero-main">
         <div class="eyebrow">高架叶菜 · FIXED MONITORING ＋ MOBILE VERIFY</div>
         <h1>告警之后，有人到点。</h1>
-        <p class="say">95 ㎡ 高架叶菜棚：<b>15 个固定点位</b>盯常态，<b>1 台巡检车</b>在告警后到点拍照留证，<b>6 步</b>落成可核对的记录。固定监测守不住层间与层内远端，移动端补的就是这一眼；处置仍由人决定。</p>
+        <p class="say">95 ㎡ 高架叶菜棚：<b>15 个固定点位</b>盯常态，<b>1 台巡检车</b>告警后到点拍照留证，<b>6 步</b>落成记录。固定监测守不住层间与远端，车补的就是这一眼；处置仍由人定。</p>
         <div class="acts">
           <a class="btn p" href="#demo">看在线演示 ↓</a>
           <a class="btn" href="#contact">要方案 / 约参观 →</a>
           <a class="link" href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip">下载离线包 · 396 KB</a>
         </div>
-        <p class="trust">参数逐条标出处 · 断网可演示 · 单文件，无第三方统计与追踪</p>
+        <p class="trust">参数逐条标出处 · 断网可演示 · 无第三方统计</p>
       </div>
       <aside class="hero-spec" aria-label="关键配置">
         <dl>
@@ -962,7 +996,7 @@
         <h2>补什么，不做什么</h2>
         <span class="hint">不是替代固定监测<br/>是补它够不到的那一段</span>
       </div>
-      <div class="gapband">
+      <div class="gapband" tabindex="0" role="group" aria-label="盲区图证，可横向滚动">
       <figure>
         <div class="gb-img">
           <picture>
@@ -971,7 +1005,7 @@
           </picture>
           <span class="gb-no">POINT</span>
         </div>
-        <figcaption><b>点位盲区</b>多层架体之间、层内远端覆盖不到；传感器量到的是棚里均值，代表不了这一株、这一层。</figcaption>
+        <figcaption><b>点位盲区</b>层间与层内远端覆盖不到；传感器量的是棚里均值，代表不了这一株。</figcaption>
       </figure>
       <figure>
         <div class="gb-img">
@@ -981,7 +1015,7 @@
           </picture>
           <span class="gb-no">CONFIRM</span>
         </div>
-        <figcaption><b>确认盲区</b>阈值告警只给「数值异常」，误报、探头故障与真异常混在一起，仍要有人走到架位前用眼确认。</figcaption>
+        <figcaption><b>确认盲区</b>告警只给「数值异常」；误报、探头故障与真异常混在一起，得有人到架位前看一眼。</figcaption>
       </figure>
       <figure>
         <div class="gb-img">
@@ -991,16 +1025,16 @@
           </picture>
           <span class="gb-no">TIME</span>
         </div>
-        <figcaption><b>时间盲区</b>人工巡检一天次数有限，夜间与无人时段发现滞后；固定机位不能转，做不了近距离特写。</figcaption>
+        <figcaption><b>时间盲区</b>人工巡检一天几趟，夜间与无人时段滞后；固定机位不能转，做不了特写。</figcaption>
       </figure>
       </div>
       <div class="dodont">
         <div class="col">
           <h3 class="y">做</h3>
           <ul>
-            <li><b>到点</b>：按告警点位与优先级排路，一条单跑完多个架位。</li>
-            <li><b>拍照</b>：车停稳后拍近距画面，与固定机位同时刻画面并排留底。</li>
-            <li><b>记录</b>：点位、时间、画面、判断口径写成一条结构化记录。</li>
+            <li><b>到点</b>：按点位与优先级排路，一条单跑多个架位。</li>
+            <li><b>拍照</b>：停稳后拍近距，与固定机位同时刻画面并排留底。</li>
+            <li><b>记录</b>：点位、时间、画面、口径写成一条结构化记录。</li>
             <li><b>复核</b>：标记疑似误报交人确认，结果回写同一条记录。</li>
           </ul>
         </div>
@@ -1009,7 +1043,7 @@
           <ul>
             <li><b>不控设备</b>：不开阀、不调光、不改设定值，执行机构仍归原有 PLC。</li>
             <li><b>不替代人</b>：判「是不是真异常」始终由值班人员拍板。</li>
-            <li><b>不接管平台</b>：不迁走原有数据与账号，只读它已给出的告警。</li>
+            <li><b>不接管平台</b>：不迁数据与账号，只读它已给出的告警。</li>
             <li><b>不承诺无人</b>：夜间自动巡检属下一步，当前仍是人工派单。</li>
           </ul>
         </div>
@@ -1021,7 +1055,81 @@
         </picture>
         <figcaption><b>覆盖示意。</b>架顶机位各打一束视锥，蓝色之外没有数据；一台车共享给全部点位。</figcaption>
       </figure>
-      <p class="note" style="margin-top:16px">一辆车共享给全部固定点位：比每个架位各装一套便宜，扩容时也不用再加机位。</p>
+      <p class="note" style="margin-top:16px">一辆车共享给全部点位：比每架位各装一套便宜，扩容不用再加机位。</p>
+    </div>
+  </section>
+
+<section class="sec alt" id="night">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2>这一夜，谁被叫起来</h2>
+      </div>
+
+      <p class="nlede">告警不看人累不累，只按阈值响。夜里来几条就得有人起来几趟；十趟里六趟是探头的事，人也得跑。下面的数都能改。</p>
+
+      <div class="calc">
+        <div class="calc-in">
+          <label for="c1">每夜告警 <output id="c1v" for="c1">5</output> 条</label>
+          <input type="range" id="c1" min="1" max="20" step="1" value="5">
+          <label for="c2">单趟往返 <output id="c2v" for="c2">40</output> 米</label>
+          <input type="range" id="c2" min="10" max="120" step="5" value="40">
+          <label for="c3">一趟耗时 <output id="c3v" for="c3">6</output> 分钟</label>
+          <input type="range" id="c3" min="2" max="20" step="1" value="6">
+          <label for="c4">其中空跑 <output id="c4v" for="c4">60</output>%（口径假设，可改）</label>
+          <input type="range" id="c4" min="0" max="90" step="5" value="60">
+        </div>
+        <div class="calc-out">
+          <p class="co-v"><b id="o-night">5</b> 趟 · <b id="o-min">30</b> 分钟 · <b id="o-m">200</b> 米</p>
+          <p class="co-s">空跑 <b id="o-waste">3</b> 趟、<b id="o-wmin">18</b> 分钟白走；换车跑，人只确认。</p>
+          <p class="note">距离按 95 ㎡ 通道量取，趟耗含停稳取景；空跑占比按你棚里改。</p>
+        </div>
+      </div>
+
+      <h3 class="nsub">先派谁，不按告警等级排</h3>
+      <p class="nnote">等级只说「有多响」，不说「值不值得跑」。真排序是：<b>真异常的可能 × 这格苗的分量 ÷ 跑一趟要多久</b>。改一格，顺序就变。</p>
+      <div class="sched-top">
+        <label for="b1">这一夜给车 <output id="b1v" for="b1">20</output> 分钟</label>
+        <input type="range" id="b1" min="10" max="60" step="5" value="20">
+        <span class="note">拖着看：时间越少，先跑谁越不按告警等级来。</span>
+      </div>
+      <div class="sched-wrap">
+        <table class="sched">
+          <caption class="sr">同一夜 6 条告警的复核排序</caption>
+          <thead><tr><th scope="col">点位</th><th scope="col">告警</th><th scope="col">探头可信</th><th scope="col">苗的分量</th><th scope="col">路程</th><th scope="col">先派</th></tr></thead>
+          <tbody id="sched-body"></tbody>
+        </table>
+        <div class="sched-out" aria-live="polite">
+          <p class="co-v">这一夜，先跑 <b id="s-first">—</b>；装得下 <b id="s-ok">—</b> 条，剩下 <b id="s-left">—</b> 条明早第一件事。</p>
+          <p class="co-s" id="s-risk">—</p>
+          <p class="note">可信度按漂移历史与自检给，分量按生育期给；车行 0.3 m/s 保守取参。密度贪心排序，点位少时可穷举。</p>
+        </div>
+      </div>
+
+      <div class="bound bound3">
+        <div>
+          <h3 class="y">现在就能跑</h3>
+          <ul>
+            <li>本页与三维演示：单文件、断网能开，六步可点。</li>
+            <li>上面这台排序器：改参数即出结果。</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="y">到货就接</h3>
+          <ul>
+            <li>到货后接「到点—拍照—回传」，通道贴标走固定路线。</li>
+            <li>相机与本地算力先跑草稿，人只确认。</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="n">还没接</h3>
+          <ul>
+            <li>鸿蒙统一纳管、平台告警直连、无人值守：不写进工期。</li>
+            <li>现在仍是人工派单，夜间自动巡检属下一步。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note ntail">这套东西不会让棚里多长一茬菜。它省的是人夜里起来的次数，和「看见了但没留证据」那一部分损耗。离线包 405,110 字节，sha256 前 12 位 <span class="mono">96ad254c4bc9</span>。</p>
     </div>
   </section>
 
@@ -1054,7 +1162,7 @@
   <section class="sec" id="demo">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">02</span>
+        <span class="sec-no">03</span>
         <h2>在线演示</h2>
       </div>
       <p class="print-only">这一节是可直接操作的三维巡检页面，纸面不复现其画面。要现场演示，打开 medianigray.github.io/plant-factory-inspection-demo/index.html 即可（单文件，离线包同源）。</p>
@@ -1082,8 +1190,8 @@
         </div>
       </div>
       <div class="stage-foot">
-        <p class="note">可以点、可以拖、可以切到场景编辑。<b>演示里的巡检车与路线是三维模拟</b>，没有接实训车；点位编号、告警分级、图片与记录结构取自实训室手册。</p>
-        <p class="note">单文件、离线包同源，断网也能跑：解开离线包双击 <span class="mono">index.html</span> 即可。</p>
+        <p class="note">可以点、可以拖、可切到场景编辑；点位编号、告警分级、记录结构取自实训室手册。</p>
+        <p class="note">断网也能跑：解开离线包，双击 <span class="mono">index.html</span>。</p>
       </div>
       <div class="uistrip">
         <figure>
@@ -1105,22 +1213,10 @@
     </div>
   </section>
 
-  <figure class="fullband" aria-label="实训室三维场景全景">
-    <picture>
-      <source type="image/webp" srcset="assets/opt/agv-point-320.webp 320w, assets/opt/agv-point-480.webp 480w, assets/opt/agv-point-640.webp 640w, assets/opt/agv-point-960.webp 960w, assets/opt/agv-point.webp 1800w" sizes="100vw"/>
-      <img src="assets/opt/agv-point.jpg" srcset="assets/opt/agv-point-320.jpg 320w, assets/opt/agv-point-480.jpg 480w, assets/opt/agv-point-640.jpg 640w, assets/opt/agv-point-960.jpg 960w, assets/opt/agv-point.jpg 1800w" sizes="100vw" alt="巡检车停在架位前、相机正对叶片的三维渲染特写" width="1800" height="1581" loading="lazy" decoding="async"/>
-    </picture>
-    <figcaption>
-      <span class="fb-k">三维场景 · 3 行 × 5 列 · 15 个点位</span>
-      <p>架子挡住的是视线，不是问题。</p>
-      <span class="fb-s">多层高架叶菜棚，巡检车沿通道走，到点位停一次、拍一张。</span>
-    </figcaption>
-  </figure>
-
   <section class="sec" id="flow">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">03</span>
+        <span class="sec-no">04</span>
         <h2>从告警到确认，六步</h2>
         <span class="hint">每步都有落点<br/>不靠口头衔接</span>
       </div>
@@ -1163,12 +1259,12 @@
   <section class="sec alt" id="spec">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">04</span>
+        <span class="sec-no">05</span>
         <h2>参数，以及每个数字的出处</h2>
         <span class="hint">能标出处的一律标<br/>标不出的不写</span>
       </div>
       <div class="demo-tools" style="margin:-8px 0 20px">
-        <span class="note">12 行，右列为出处；默认显示 6 行，可展开，打印始终给全表。</span>
+        <span class="note">12 行，右列为出处；默认 6 行，可展开，打印给全表。</span>
         <button class="btn s" id="spec-more" type="button" aria-expanded="false" aria-controls="spec-table" style="margin-left:auto">展开其余 6 行 ↓</button>
         <button class="btn s" id="print-spec" type="button">打印参数页 P</button>
       </div>
@@ -1207,16 +1303,16 @@
   <section class="sec" id="stack">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">05</span>
+        <span class="sec-no">06</span>
         <h2>技术底座：五层，各层只做各层的事</h2>
         <span class="hint">沿用实训室既有平台<br/>本方案只在应用与智能体层加东西</span>
       </div>
       <div class="stackgrid" style="margin-top:0">
       <div class="chips">
-        <div><b>感知层</b><span>百叶箱四合一、光合有效、EC 与 pH、液温液位；固定摄像头补公共视野</span></div>
-        <div><b>传输层</b><span>边缘网关聚合，Modbus / MQTT 上行，4G DTU 兜底；断网缓存、恢复补传</span></div>
+        <div><b>感知层</b><span>四合一气象、光合有效、EC 与 pH、液温液位；固定摄像头补公共视野</span></div>
+        <div><b>传输层</b><span>边缘网关聚合，Modbus / MQTT 上行，4G DTU 兜底；断网缓存补传</span></div>
         <div><b>平台层</b><span>沿用既有平台：阈值、联动、日志、报表；<em>只读告警，不迁数据</em></span></div>
-        <div><b>应用层</b><span>巡检看板、派单、记录确认；在线与离线两个入口，同一份页面</span></div>
+        <div><b>应用层</b><span>巡检看板、派单、记录确认；在线与离线两个入口，同一份页</span></div>
         <div><b>智能体层</b><span><em>本方案新增</em>：告警翻成任务卡、画面整理成记录草稿，不控执行机构</span></div>
       </div>
       <figure class="plate" style="margin:0;max-width:100%">
@@ -1227,24 +1323,6 @@
         <figcaption><b>剖面示意。</b>自下而上：感知 → 传输 → 平台 → 应用 → 智能体，每层只做各层的事。</figcaption>
       </figure>
       </div>
-    </div>
-  </section>
-
-  <section class="sec" id="res">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-no">06</span>
-        <h2>四个载体，同一份内容</h2>
-        <span class="hint">都能当场打开<br/>不需要装软件</span>
-      </div>
-      <div class="res">
-        <div class="c" style="padding:20px 20px 18px"><span class="no">01</span><b>官网页</b><i>official.html</i><a href="official.html" style="margin-top:10px">当前页面</a></div>
-        <div class="c" style="padding:20px 20px 18px"><span class="no">02</span><b>在线演示</b><i>index.html</i><a href="index.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
-        <div class="c" style="padding:20px 20px 18px"><span class="no">03</span><b>离线包</b><i>1.6.0.zip · 396 KB</i><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:10px">下载 ↗</a><a href="https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" data-ch="download/plant-factory-demo-1.6.0.zip|https://raw.githubusercontent.com/MedianiGray/plant-factory-inspection-demo/main/download/plant-factory-demo-1.6.0.zip" style="margin-top:6px">仓库镜像</a></div>
-        <div class="c" style="padding:20px 20px 18px"><span class="no">04</span><b>网页版 PPT</b><i>slides.html · 10 页</i><a href="slides.html" target="_blank" rel="noopener" style="margin-top:10px">打开 ↗</a></div>
-      </div>
-      <p class="note" style="margin-top:14px">离线包 405,110 字节（约 396 KB），解压双击「启动演示.bat」，断网教室可用。下载前先用浏览器自带 SHA-256 核对，<b>对得上才存盘</b>，对不上或 503 自动换另一条。校验值 <span class="mono">96ad 254c 4bc9 5526…</span>。</p>
-      <p class="note dl-state" id="dl-state" aria-live="polite" style="display:none"></p>
     </div>
   </section>
 
@@ -1275,78 +1353,21 @@
       <div class="sec-head">
         <span class="sec-no">07</span>
         <h2>取与不取，真与模拟</h2>
-        <span class="hint">评审最容易问「你抄了多少、哪些是真的」<br/>答案提前摆在这里</span>
       </div>
       <table class="take">
         <thead><tr><th>来源</th><th>取</th><th>不取</th></tr></thead>
         <tbody>
-          <tr><td class="w">大象机器人</td><td class="a">车体比例、轴距、举升形态的叫法；到点 — 拍照 — 回传的动作顺序</td><td class="b">商品参数、价格与售后条款；官网摄影图与渲染图一概不用</td></tr>
-          <tr><td class="w">OpenHarmony · 开鸿</td><td class="a">分层讲法：各层只做各层的事；先场景、再能力、最后落地清单</td><td class="b">协议细节、板卡型号清单、企业案例与业绩数字</td></tr>
-          <tr><td class="w">校本材料与现场</td><td class="a">设备名、告警分级、联动口径；NFT 3–5 倍、25–40 天、≥1.7 m 等指标；95 ㎡、2026.03 建成、约 132 万元</td><td class="b">平台账号、内部截图、运维口令、未建成效果图；现场照片不上页面，留给汇报与答辩</td></tr>
+          <tr><td class="w">大象机器人</td><td class="a">车体比例、轴距、举升形态的叫法；到点—拍照—回传的顺序</td><td class="b">商品参数、价格、售后条款；官网图一概不用</td></tr>
+          <tr><td class="w">OpenHarmony · 开鸿</td><td class="a">分层讲法：各层只做各层的事；先场景、再能力、最后落地清单</td><td class="b">协议细节、板卡型号、企业案例与业绩数字</td></tr>
+          <tr><td class="w">校本材料与现场</td><td class="a">设备名、告警分级、联动口径；NFT 3–5 倍、25–40 天、≥1.7 m；95 ㎡、2026.03 建成、约 132 万元</td><td class="b">平台账号、内部截图、运维口令、效果图；现场照片不上页面</td></tr>
         </tbody>
       </table>
-      <div class="bound" style="margin-top:24px">
-        <div>
-          <h3 class="y">现在是真的</h3>
-          <ul>
-            <li>三维页面、派单逻辑、记录结构是可运行代码，不是视频。</li>
-            <li>设备名、告警分级、9 路 500 ms、NFT 与 3–5 倍等指标取自校本材料。</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="n">仍是模拟</h3>
-          <ul>
-            <li>巡检车与路线是三维演示，未接实训车，未做真实导航与避障。</li>
-            <li>点位编号与阈值按方案设定，未与平台对接，无人值守未验证。</li>
-          </ul>
-        </div>
+      <div class="qa3">
+        <p><b>固定监测够用吗，为什么还要一台车？</b>点位量的是棚里均值，层间与远端看不见，机位也不会转；车补这一眼，判断仍是人。</p>
+        <p><b>演示里的数字，哪些能当真？</b>体积、点位、六步、五层可当场核；车与路线、点位编号、阈值是方案设定，上表逐项列。</p>
+        <p><b>断网能演示吗，换个棚要不要重做？</b>断网能跑：单文件、外部依赖 0 项；换棚换点位表、阈值表、记录字段，三维场景按新棚尺寸重搭。</p>
       </div>
-      <p class="note" style="margin-top:20px">搬到另一个棚：点位表、阈值表、记录字段各换一份就能跑，只有三维场景要按新棚尺寸重搭（约 1–2 天）；真机对接不在这一版。</p>
-    </div>
-  </section>
 
-  <section class="sec" id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-no">08</span>
-        <h2>三个常问，直接答</h2>
-        <span class="hint">问的人最多的三条<br/>答完再谈要不要做</span>
-      </div>
-      <div class="faqwrap">
-      <div class="rows">
-        <div class="grow">
-          <div class="tag">Q1</div>
-          <b>固定监测够用吗，为什么还要一台车？</b>
-          <p>15 个固定点位按 3 行 5 列布，量到的是均值；层间与层内远端看不见，机位不会转。车补的就是这一段，判断仍由人做。</p>
-        </div>
-        <div class="grow">
-          <div class="tag">Q2</div>
-          <b>演示里的数字，哪些能当真？</b>
-          <p>体积、点位、六步、五层底座都可当场核对；巡检车与路线、点位编号、阈值是按方案设定的，第 07 节逐项列了。</p>
-        </div>
-        <div class="grow">
-          <div class="tag">Q3</div>
-          <b>断网还能演示吗？换个棚要不要重做？</b>
-          <p>断网能跑：单文件、渲染库内嵌、外部依赖 0 项。换棚三张表换掉即可，只有三维场景要按新棚尺寸重搭。</p>
-        </div>
-      </div>
-      <div class="faqside">
-      <figure class="faqfig">
-        <picture>
-          <source type="image/webp" srcset="assets/opt/record-tablet-640.webp 640w, assets/opt/record-tablet-960.webp 960w, assets/opt/record-tablet.webp 1800w" sizes="(max-width:900px) 100vw, 380px"/>
-          <img src="assets/opt/record-tablet.jpg" alt="现场用平板核对巡检记录的三维渲染示意：屏幕上是叶片照片与记录信息条" width="1800" height="1350" loading="lazy" decoding="async"/>
-        </picture>
-        <figcaption>记录草稿在平板上核对：照片、点位、时间、口径四栏。<b>三维渲染示意</b>，屏幕上不出现真实编号。</figcaption>
-      </figure>
-      <div class="quick">
-        <span class="qk">能当场打开的三样</span>
-        <a href="index.html"><span>三维巡检演示</span><i>1.5 MB 单文件，点一下就走完六步</i></a>
-        <a href="assets/opt/ui-record-960.jpg" target="_blank" rel="noopener"><span>记录与确认界面</span><i>界面截图，不是渲染图</i></a>
-        <a href="download/plant-factory-onepager-a4.pdf" download><span>一页方案 A4</span><i>PDF · 427 KB · 带二维码</i></a>
-      </div>
-      </div>
-      </div>
-      <p class="note" style="margin-top:22px">还有别的问题，写在下面联系卡里，连同棚型一起发过来。</p>
     </div>
   </section>
 
@@ -1368,13 +1389,10 @@
       </figure>
       <div class="log">
         <ol class="loglist">
-          <li><span class="d">2026-12-03</span><span class="t">02 补上演示自己的界面：记录与确认、场景编辑两张 1440×900 真实截图，占位框改用概览做背景</span><span class="g">界面</span></li>
-          <li><span class="d">2026-12-03</span><span class="t">纸面白字清零：打印前逐元素比字色，三处白底白字改掉，固定 5 页；图片重建，磁盘 8.6 → 4.5 MB</span><span class="g">纸面</span></li>
-          <li><span class="d">2026-12-03</span><span class="t">01 改三格图证：层间、告警、夜间三张 4:5，覆盖示意改白卡，手机横滑</span><span class="g">结构</span></li>
-          <li><span class="d">2026-12-02</span><span class="t">补六张视觉与三件网页独有能力：产品肖像、剖面线稿、记录板、值班室、双图带；加进度条、进场、灯箱</span><span class="g">图</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">全站瘦身：15 节并成 8 节，删数字带、装饰走廊与重复索引</span><span class="g">结构</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">出一页 A4 方案（二维码指向官网页，参数与第 04 节同口径），脚本可重建</span><span class="g">转化</span></li>
-          <li><span class="d">2026-12-01</span><span class="t">云端询盘后端落地：Worker + D1，校验/限流/CORS/落库已验证；配地址即切换</span><span class="g">云端</span></li>
+          <li><span class="d">2026-12-08</span><span class="t">新增 02「这一夜，谁被叫起来」：一张可调的一夜账、一台按「真异常可能 × 苗的分量 ÷ 到场时间」排序的复核器；同时删去两节重复内容</span><span class="g">论证</span></li>
+          <li><span class="d">2026-12-03</span><span class="t">02 补上演示自己的界面：记录与确认、场景编辑两张 1440×900 真实截图</span><span class="g">界面</span></li>
+          <li><span class="d">2026-12-03</span><span class="t">纸面白字清零，固定 5 页；图片重建，磁盘 8.6 → 4.5 MB</span><span class="g">纸面</span></li>
+          <li><span class="d">2026-12-02</span><span class="t">补六张视觉与三件网页独有能力：产品肖像、剖面线稿、记录板、值班室；加进度条、进场、灯箱</span><span class="g">图</span></li>
         </ol>
         <div class="contact" id="contact">
           <h3>项目与联系</h3>
@@ -1421,7 +1439,7 @@
     <div class="l">
       <b>数智植物工厂 · 固定监测 ＋ 移动复核</b>
       <span class="sub">PLANT FACTORY INSPECTION</span>
-      <p>官网页、在线演示、离线包、网页版 PPT 同源；参数标注出处，取与不取逐条列出。页面内所有图示为示意图，不使用现场照片。</p>
+      <p>官网页、演示、离线包、PPT 同源；参数标出处，取与不取逐条列。图示均为示意。</p>
       <div class="sign">
         广西农业职业技术大学 · 信息工程学院<br/>
         网络工程技术（本）2502 · 覃祖悦<br/>
@@ -1446,7 +1464,7 @@
       <div>
         <b>资料</b>
         <a href="#spec">参数与出处</a>
-        <a href="#faq">三个常问</a>
+        <a href="download/plant-factory-onepager-a4.pdf" download>一页方案 A4 · PDF</a>
         <a href="README.md">说明文档</a>
         <a href="https://github.com/MedianiGray/plant-factory-inspection-demo" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
       </div>
@@ -2093,6 +2111,62 @@ window.addEventListener('message', function(e){
     if (ev.target === dlg || ev.target.closest('.lb-close')) dlg.close();
   });
   dlg.addEventListener('close', () => { if (lastFocus) lastFocus.focus(); dImg.removeAttribute('src'); });
+})();
+</script>
+<script>
+(function(){
+  var g=function(i){return document.getElementById(i)}, num=function(i){return +g(i).value};
+  function bill(){
+    var k=num('c1'), d=num('c2'), m=num('c3'), r=num('c4')/100;
+    var w=Math.round(k*r);
+    g('c1v').textContent=k; g('c2v').textContent=d; g('c3v').textContent=m; g('c4v').textContent=num('c4');
+    g('o-night').textContent=k; g('o-min').textContent=k*m; g('o-m').textContent=k*d;
+    g('o-waste').textContent=w; g('o-wmin').textContent=w*m;
+  }
+  ['c1','c2','c3','c4'].forEach(function(i){ g(i).addEventListener('input',bill) });
+  bill();
+
+  var N=[['03','EC 偏低',35,5,46],['07','湿度低',80,2,12],['09','叶温高',55,4,28],
+         ['11','pH 偏碱',25,5,64],['14','摄像头遮挡',15,3,38],['15','光照偏低',70,1,20]];
+  var V=0.3, body=g('sched-body');
+  body.innerHTML=N.map(function(n,i){
+    return '<tr><td class="pt">'+n[0]+'</td><td class="al">'+n[1]+'</td>'
+      +'<td><span class="ctl"><input type="range" min="0" max="100" step="5" value="'+n[2]+'" data-i="'+i+'" data-k="h" aria-label="'+n[0]+' 号点位探头可信度"><span class="num">'+n[2]+'</span></span></td>'
+      +'<td><span class="ctl"><input type="range" min="1" max="5" step="1" value="'+n[3]+'" data-i="'+i+'" data-k="s" aria-label="'+n[0]+' 号点位苗的分量"><span class="num">'+n[3]+'</span></span></td>'
+      +'<td class="num">'+n[4]+' m</td><td class="rk">–</td></tr>';
+  }).join('');
+
+  function rank(){
+    var T=+g('b1').value; g('b1v').textContent=T;
+    var rows=[].slice.call(body.querySelectorAll('input')).reduce(function(acc,el){
+      var i=+el.dataset.i; acc[i]=acc[i]||{}; acc[i][el.dataset.k]=+el.value;
+      el.nextElementSibling.textContent=el.value; return acc;
+    },[]);
+    var list=N.map(function(n,i){
+      var h=rows[i].h/100, sp=rows[i].s;
+      var p=0.2+0.65*h, w=1+0.5*(sp-1), v=p*w;
+      var t=(2*n[4]/V)/60+1.5;
+      return {id:n[0], v:v, t:t, den:v/t};
+    }).sort(function(a,b){return b.den-a.den});
+    var used=0, got=[];
+    list.forEach(function(r){ if(used+r.t<=T){ used+=r.t; got.push(r.id) } });
+    var rest=list.filter(function(r){ return got.indexOf(r.id)<0 });
+    list.forEach(function(r){
+      var cell=body.querySelector('tr:nth-child('+(N.map(function(x){return x[0]}).indexOf(r.id)+1)+') .rk');
+      var k=got.indexOf(r.id), n=rest.indexOf(r)+1;
+      cell.textContent = k>=0 ? (k+1) : (got.length+n);
+      cell.className = 'rk' + (k===0 ? ' hot' : '');
+    });
+    g('s-first').textContent = got.length? got[0]+' 号' : '——';
+    g('s-ok').textContent = got.length;
+    g('s-left').textContent = rest.length;
+    g('s-risk').innerHTML = rest.length
+      ? '<b>'+rest[0].id+' 号</b>没排上——不是不重要，是这一趟装不下；它是剩下里最该先跑的，明早第一件。'
+      : '这一夜装得下，六条全跑完，不用留到明早。';
+  }
+  body.addEventListener('input',rank);
+  g('b1').addEventListener('input',rank);
+  rank();
 })();
 </script>
 </body>

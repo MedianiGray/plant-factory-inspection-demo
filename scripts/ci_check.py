@@ -52,7 +52,7 @@ else: bad(f'本地引用缺失: {missing}')
 
 # 5 体积预算
 size = len(src.encode())
-budget = 130_000
+budget = 133_000  # 02 新增可交互复核排序器约 +4.1 KB；同版删去「四个载体」「三个常问」两节与重复图带，正文字数净减
 if size <= budget: ok(f'页面 {size} B（预算 {budget}）')
 else: bad(f'页面 {size} B 超预算 {budget}')
 opt = os.path.join(ROOT, 'assets', 'opt')
