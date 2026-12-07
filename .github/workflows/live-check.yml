@@ -46,6 +46,12 @@ jobs:
         id: chrome
         if: inputs.quick != true
 
+      # live_perf.py 用 websocket 连 CDP 量首字节；ci.yml 装了，这里之前漏了，
+      # 导致每周体检都在 import 处崩、开出一条假 issue。
+      - name: 装体感体检的依赖
+        if: inputs.quick != true
+        run: pip install websocket-client
+
       - name: 体感体检（首次字节 / 静置不自启 / 整页重量）
         id: perf
         if: inputs.quick != true
